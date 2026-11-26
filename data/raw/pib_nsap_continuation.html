@@ -1,0 +1,1380 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head id="Head1"><title>
+	Press Release Page | Press Information Bureau
+</title><link href="css/style.css?v=1" rel="stylesheet" type="text/css" /><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><link rel="alternate stylesheet" href="css/change.css?v=1" media="screen" title="change" /><link rel="alternate stylesheet" href="css/green.css?v=1" media="screen" title="green" /><link rel="alternate stylesheet" href="css/yellow.css" media="screen" title="yellow" /><link rel="stylesheet" type="text/css" href="css/prtint.css" media="print" /><link rel="stylesheet" href="css/style3.1.css" type="text/css" /><link id="pibA11yCss" rel="stylesheet" href="/css/accessibility.css?v=7" type="text/css" />
+    <script type="text/javascript">
+        (function (d) {
+            var t = "";
+            try {
+                t = window.localStorage.getItem("pibStyle") || "";
+            } catch (e) {
+                t = "";
+            }
+            if (t === "orange") {
+                t = "yellow";
+            }
+            var c = t === "change" ? " pib-hc"
+                : t === "green" ? " pib-theme-green"
+                : t === "yellow" ? " pib-theme-yellow" : "";
+            d.documentElement.className += c + " pib-a11y-content";
+        }(document));
+    </script>
+
+    <script src="js/jquery.min.js" type="text/javascript"></script>
+    <script type="text/javascript" src="/js/accessibility.js?v=7"></script>
+
+    <script type="text/javascript">
+            $(document).ready(function () {
+                  function getParameterByName(name) {
+                        var url = window.location.href;
+                        name = name.replace(/[\[\]]/g, '\\$&');
+                        var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+                              results = regex.exec(url);
+                        if (!results) return null;
+                        if (!results[2]) return '';
+                        return decodeURIComponent(results[2].replace(/\+/g, ' '));
+                  }
+                  let prid = parseInt(getParameterByName('PRID'), 10);
+
+                  if (!isNaN(prid) && prid > 0) {
+                        $.ajax({
+                              type: "POST",
+                              url: "AjaxMethod.aspx/UpdatePRHitCount",
+                              async: false,
+                              data: JSON.stringify({ 'PermId': prid }),
+                              contentType: "application/json; charset=utf-8",
+                              dataType: "json",
+                              success: function (response) {
+                                    console.log(response);
+                              },
+                              error: function (error) {
+                                    console.log("Error in AJAX request", error);
+                              }
+                        });
+                  } else {
+                        console.log("Invalid parameters:", prid);
+                  }
+            });
+    </script>
+    <style type="text/css">
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #000;
+            color: #fff;
+            padding: 20px;
+        }
+
+        full-width {
+            width: 100%;
+        }
+
+        .logo-left, .logo-center, .countdown {
+            display: flex;
+            align-items: center;
+        }
+
+            .logo-left img, .logo-center img {
+                height: 70px;
+            }
+
+        .countdown {
+            text-align: center;
+            background-color: var(--dbim-text, #150202);
+            border-radius: 10px;
+            padding: 10px;
+            border: 2px solid grey;
+        }
+
+        .firstnumber {
+            color: #000000;
+            position: absolute;
+            top: 50px;
+            right: 90px;
+            font-size: 30px;
+        }
+
+        .secondnumber {
+            position: absolute;
+            color: #000000;
+            right: 45px;
+            top: 50px;
+            font-size: 30px;
+        }
+
+        .countdown .days {
+            font-size: 35px;
+            color: gold;
+        }
+
+        .countdown p {
+            margin: 0;
+        }
+
+        .countdown .text {
+            font-size: 16px;
+        }
+
+        a {
+            word-break: break-all;
+        }
+
+        iframe, img {
+            max-width: 100%;
+        }
+        .innner-page-main-about-us-content-right-part ul > li, .content-area ul > li {
+  /*list-style: none !important;*/
+}
+        /* === DBIM 3.0 Option 4 Separator Line & Reading Meta Styling === */
+        .pr-share--footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-top: 1px solid var(--dbim-border, #d1d5db);
+            padding-top: 16px;
+            margin-top: 24px;
+        }
+
+        .pr-share__left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .pr-reading-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            color: var(--dbim-text-secondary, #475569);
+            font-weight: 500;
+            white-space: nowrap;
+            margin-left: auto;
+        }
+
+        .pr-reading-meta__item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pr-reading-meta__divider {
+            color: var(--dbim-border, #cbd5e1);
+            font-weight: 300;
+        }
+
+        .pib-hc .pr-reading-meta,
+        .pib-hc .pr-reading-meta svg {
+            color: currentColor !important;
+        }
+
+        @media (max-width: 680px) {
+            .pr-share--footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .pr-reading-meta {
+                margin-left: 0;
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+
+        @media(max-width:1199px) {
+            .firstnumber {
+                top: 40px;
+                right: 72px;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 35px;
+                top: 40px;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:990px) {
+            .firstnumber {
+                top: 25px;
+                right: 54px;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 25px;
+                top: 25px;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:768px) {
+            .countdown, .days {
+                font-size: 12px !important;
+            }
+
+            .firstnumber {
+                top: 25%;
+                right: 8%;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 4.5%;
+                top: 25%;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:475px) {
+            .countdown, .days {
+                font-size: 10px !important;
+                top: 20%;
+            }
+
+            .bannerimgdiv {
+                padding: 0 !important;
+            }
+
+            .bannerimg {
+                width: 108% !important;
+            }
+        }
+    </style>
+    <script type="text/javascript">
+$(function () {
+    $("[id*=printPDF]").click(function () {
+        $("[id*=hfGridHtml]").val($("#PdfDiv").html());
+    });
+});
+$(function () {
+    $("[id*=printPDFEvent]").click(function () {
+        $("[id*=hfGridHtml]").val($("#PdfDiv").html());
+    });
+});
+</script>
+
+    <link id="pibConsentCss" href="/css/consent.css?v=8" rel="stylesheet" type="text/css" /><link id="pibFontsCss" href="/css/fonts-noto.css?v=6" rel="stylesheet" type="text/css" /><link id="pibDbimCss" href="/css/dbim.css?v=1120" rel="stylesheet" type="text/css" /><meta property="og:title" content="Cabinet approves continuation of the National Social Assistance Programme for five years from 2026-27 to 2030-31 " /><meta property="og:url" content="https://pib.gov.in/PressReleasePage.aspx?PRID=2323264" /><meta property="og:description" content="The Union Cabinet chaired by the Prime Minister Shri Narendra Modi has approved the proposal of the Department of Rural Development for Continuation of the National Social Assistance Programme (NSAP) " /><meta property="og:image" content="https://static.pib.gov.in/WriteReadData/specificdocs/photo/2026/sep/ph_9780_20260902_18024501.png" /><meta property="og:type" content="article" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://static.pib.gov.in/WriteReadData/specificdocs/photo/2026/sep/ph_9780_20260902_18024501.png" />
+                                <script>!function(e){var n="https://s.go-mpulse.net/boomerang/";if("False"=="True")e.BOOMR_config=e.BOOMR_config||{},e.BOOMR_config.PageParams=e.BOOMR_config.PageParams||{},e.BOOMR_config.PageParams.pci=!0,n="https://s2.go-mpulse.net/boomerang/";if(window.BOOMR_API_key="C4E7H-KSCMC-422L4-W3EM5-U36MF",function(){function e(){if(!i){var e=document.createElement("script");e.id="boomr-scr-as",e.src=window.BOOMR.url,e.async=!0,o.parentNode.appendChild(e),i=!0}}function t(e){i=!0;var n,t,a,r,d=document,O=window;if(window.BOOMR.snippetMethod=e?"if":"i",t=function(e,n){var t=d.createElement("script");t.id=n||"boomr-if-as",t.src=window.BOOMR.url,BOOMR_lstart=(new Date).getTime(),e=e||d.body,e.appendChild(t)},!window.addEventListener&&window.attachEvent&&navigator.userAgent.match(/MSIE [67]\./))return window.BOOMR.snippetMethod="s",void t(o.parentNode,"boomr-async");a=document.createElement("IFRAME"),a.src="about:blank",a.title="",a.role="presentation",a.loading="eager",r=(a.frameElement||a).style,r.width=0,r.height=0,r.border=0,r.display="none",o.parentNode.appendChild(a);try{O=a.contentWindow,d=O.document.open()}catch(_){n=document.domain,a.src="javascript:var d=document.open();d.domain='"+n+"';void(0);",O=a.contentWindow,d=O.document.open()}if(n)d._boomrl=function(){this.domain=n,t()},d.write("<bo"+"dy onload='document._boomrl();'>");else if(O._boomrl=function(){t()},O.addEventListener)O.addEventListener("load",O._boomrl,!1);else if(O.attachEvent)O.attachEvent("onload",O._boomrl);d.close()}function a(e){window.BOOMR_onload=e&&e.timeStamp||(new Date).getTime()}if(!window.BOOMR||!window.BOOMR.version&&!window.BOOMR.snippetExecuted){window.BOOMR=window.BOOMR||{},window.BOOMR.snippetStart=(new Date).getTime(),window.BOOMR.snippetExecuted=!0,window.BOOMR.snippetVersion=12,window.BOOMR.url=n+"C4E7H-KSCMC-422L4-W3EM5-U36MF";var o=document.currentScript||document.getElementsByTagName("script")[0],i=!1,r=document.createElement("link");if(r.relList&&"function"==typeof r.relList.supports&&r.relList.supports("preload")&&"as"in r)window.BOOMR.snippetMethod="p",r.href=window.BOOMR.url,r.rel="preload",r.as="script",r.addEventListener("load",e),r.addEventListener("error",function(){t(!0)}),setTimeout(function(){if(!i)t(!0)},3e3),BOOMR_lstart=(new Date).getTime(),o.parentNode.appendChild(r);else t(!1);if(window.addEventListener)window.addEventListener("load",a,!1);else if(window.attachEvent)window.attachEvent("onload",a)}}(),"".length>0)if(e&&"performance"in e&&e.performance&&"function"==typeof e.performance.setResourceTimingBufferSize)e.performance.setResourceTimingBufferSize();!function(){if(BOOMR=e.BOOMR||{},BOOMR.plugins=BOOMR.plugins||{},!BOOMR.plugins.AK){var n=""=="true"?1:0,t="",a="m6wmxraxh5khw2yht6hq-f-1402b9510-clientnsv4-s.akamaihd.net",o="false"=="true"?2:1,i={"ak.v":"41","ak.cp":"1825201","ak.ai":parseInt("1215205",10),"ak.ol":"0","ak.cr":4,"ak.ipv":4,"ak.proto":"http/1.1","ak.rid":"16059cf4","ak.r":43829,"ak.a2":n,"ak.m":"dscb","ak.n":"ff","ak.cport":28303,"ak.gh":"23.63.84.76","ak.quicv":"","ak.tlsv":"tls1.3","ak.0rtt":"","ak.0rtt.ed":"","ak.csrc":"-","ak.acc":"bbr","ak.t":"1795661711","ak.ak":"hOBiQwZUYzCg5VSAfCLimQ==kETczPIIQg8OqsOISKFZ5hgN2tUFDBIomLLAuwI6VttW7kIm231uIqaefsFEwrQl3SThONgWjqXVF20/bALFlPPVxArzKqWYWSQ5huFrM8hbFivlUWXAZpuO7go9giGKsITcEcvzq5z3DcJ4e9VTU135phHOu4jzboqMajL9U9QmvcZu6rD/H0y0K+rVLIoH1Gmf1ZBIFINBj9FqlMIVnrFh6WUNNKrXwKhOrTfjR3Ye2O1BvgyFpWSTpABZHdSlAKlGMUL39rgwDZX1nSUW8L4/aOBBPogZPrSLN3aOOOie974xbEdq0vcRVibl+hOSD7lv8Bf+eiCO8DiCWdkAX7UOZlydqulBw/wnjmlB7LLroDxusJvc+Cb8vL0J1JUmlE0jFuAru30QothkqQc98DznOzWAIUoq/j5t9HbuPSo=","ak.pv":"9","ak.dpoabenc":"","ak.tf":o};if(""!==t)i["ak.ruds"]=t;var r={i:!1,av:function(n){var t="http.initiator";if(n&&(!n[t]||"spa_hard"===n[t]))i["ak.feo"]=void 0!==e.aFeoApplied?1:0,BOOMR.addVar(i)},rv:function(){var e=["ak.cport","ak.cr","ak.csrc","ak.gh","ak.ipv","ak.m","ak.n","ak.ol","ak.proto","ak.quicv","ak.tlsv","ak.0rtt","ak.0rtt.ed","ak.r","ak.acc","ak.t","ak.tf"];BOOMR.removeVar(e)}};BOOMR.plugins.AK={akVars:i,akDNSPreFetchDomain:a,init:function(){if(!r.i){var e=BOOMR.subscribe;e("before_beacon",r.av,null,null),e("onbeacon",r.rv,null,null),r.i=!0}return this},is_complete:function(){return!0}}}}()}(window);</script></head>
+<body>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"
+     style="position:absolute;width:0;height:0;overflow:hidden" id="dbim-icon-sprite">
+    <defs>
+        <symbol id="icon-angle-double-left" viewBox="0 0 24 24"><path d="M11.6 4.6 4.2 12l7.4 7.4 2.2-2.2L8.6 12l5.2-5.2z"/><path d="M19 4.6 11.6 12 19 19.4l2.2-2.2L16 12l5.2-5.2z"/></symbol>
+        <symbol id="icon-angle-double-right" viewBox="0 0 24 24"><path d="M12.4 4.6 10.2 6.8 15.4 12l-5.2 5.2 2.2 2.2L19.8 12z"/><path d="M5 4.6 2.8 6.8 8 12l-5.2 5.2L5 19.4 12.4 12z"/></symbol>
+        <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="M20.8 10.6H9.6v2.8h11.2z"/><path d="M10.8 5.6 3.2 12l7.6 6.4z"/></symbol>
+        <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M3.2 10.6h11.2v2.8H3.2z"/><path d="M13.2 5.6 20.8 12l-7.6 6.4z"/></symbol>
+        <symbol id="icon-blogger" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6.4 2.4h11.2a4 4 0 0 1 4 4v11.2a4 4 0 0 1-4 4H6.4a4 4 0 0 1-4-4V6.4a4 4 0 0 1 4-4zm2.8 5.2a2 2 0 0 0 0 4h2.4a2 2 0 0 0 0-4zm0 5.6a2 2 0 0 0 0 4h5.6a2 2 0 0 0 0-4z"/></symbol>
+        <symbol id="icon-calendar" viewBox="0 0 24 24"><path d="M7.6 2.4H10v2.4H7.6z"/><path d="M14 2.4h2.4v2.4H14z"/><path fill-rule="evenodd" d="M4 4.8h16a1.6 1.6 0 0 1 1.6 1.6v13.2a1.6 1.6 0 0 1-1.6 1.6H4a1.6 1.6 0 0 1-1.6-1.6V6.4A1.6 1.6 0 0 1 4 4.8zm.4 5.6v8.4h15.2v-8.4z"/><path d="M6.4 12.4h3.2v3.2H6.4z"/></symbol>
+        <symbol id="icon-chevron-left" viewBox="0 0 24 24"><path d="M15.4 4.6 8 12l7.4 7.4 2.2-2.2L12.4 12l5.2-5.2z"/></symbol>
+        <symbol id="icon-chevron-right" viewBox="0 0 24 24"><path d="M8.6 4.6 6.4 6.8 11.6 12l-5.2 5.2 2.2 2.2L16 12z"/></symbol>
+        <symbol id="icon-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/></symbol>
+        <symbol id="icon-download" viewBox="0 0 24 24"><path d="M10.8 3h2.4v7.6h3.4L12 16.6l-4.6-6h3.4z"/><path d="M4 17.2h2.4v2.4h11.2v-2.4H20v3.2a1.4 1.4 0 0 1-1.4 1.4H5.4A1.4 1.4 0 0 1 4 20.4z"/></symbol>
+        <symbol id="icon-facebook" viewBox="0 0 24 24"><path d="M13.6 21.6v-8.4h2.8l.42-3.3h-3.22V7.8c0-.95.27-1.6 1.64-1.6h1.74V3.26a23 23 0 0 0-2.54-.13c-2.5 0-4.22 1.53-4.22 4.34v2.43H7.4v3.3h2.82v8.4z"/></symbol>
+        <symbol id="icon-fact-check" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4 3.6 5.6v6.2c0 4.6 3.4 8.6 8.4 9.8 5-1.2 8.4-5.2 8.4-9.8V5.6zm-1 13.2-3.6-3.6 1.7-1.7 1.9 1.9 4.5-4.5 1.7 1.7z"/></symbol>
+        <symbol id="icon-hashtag" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8.8 3h2.4l-1 6h3.2l1-6h2.4l-1 6h3.4v2.4h-3.8l-.6 3.2h3.6V17h-4l-1 5h-2.4l1-5h-3.2l-1 5H5.4l1-5H3V14.6h3.8l.6-3.2H3.8V9h4zm.6 8.4-.6 3.2h3.2l.6-3.2z"/></symbol>
+        <symbol id="icon-home" viewBox="0 0 24 24"><path d="M12 3.4 2.8 11.6h2.4v8.4a1 1 0 0 0 1 1h3.3v-5.4h5v5.4h3.3a1 1 0 0 0 1-1v-8.4h2.4z"/></symbol>
+        <symbol id="icon-instagram" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.6 2.4h8.8a5.2 5.2 0 0 1 5.2 5.2v8.8a5.2 5.2 0 0 1-5.2 5.2H7.6a5.2 5.2 0 0 1-5.2-5.2V7.6a5.2 5.2 0 0 1 5.2-5.2zm0 2.4a2.8 2.8 0 0 0-2.8 2.8v8.8a2.8 2.8 0 0 0 2.8 2.8h8.8a2.8 2.8 0 0 0 2.8-2.8V7.6a2.8 2.8 0 0 0-2.8-2.8z"/><path fill-rule="evenodd" d="M12 6.8a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4zm0 2.4a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6z"/><circle cx="17.3" cy="6.7" r="1.3"/></symbol>
+        <symbol id="icon-linkedin" viewBox="0 0 24 24"><path d="M4.8 8.8h3.6v12H4.8z"/><circle cx="6.6" cy="5.4" r="2.1"/><path d="M10.8 8.8h3.45v1.65h.05c.48-.9 1.65-1.85 3.4-1.85 3.63 0 4.3 2.35 4.3 5.4v6.6h-3.6v-5.85c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1v5.95h-3.6z"/></symbol>
+        <symbol id="icon-mail" viewBox="0 0 24 24"><path d="M2.4 7.6v9.2a1.6 1.6 0 0 0 1.6 1.6h16a1.6 1.6 0 0 0 1.6-1.6V7.6L12 14z"/><path d="M21.2 5.4H2.8L12 11.8z"/></symbol>
+        <symbol id="icon-mail-open" viewBox="0 0 24 24"><path d="M2.4 9.8h19.2v9.6A1.6 1.6 0 0 1 20 21H4a1.6 1.6 0 0 1-1.6-1.6z"/><path d="M12 2.6 21.6 9.2h-3.8L12 5.3 6.2 9.2H2.4z"/><path d="m3.9 11.2 8.1 5.4 8.1-5.4 1.5 1.3-9.6 6.4-9.6-6.4z"/></symbol>
+        <symbol id="icon-map-marker" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4a7 7 0 0 0-7 7c0 5.2 7 12.2 7 12.2s7-7 7-12.2a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></symbol>
+        <symbol id="icon-newspaper" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.8 4.4h14.8v15.2H2.8zm2 2v11.2h10.8V6.4z"/><path d="M6 7.6h8.4v1.6H6z"/><path d="M6 10.8h8.4v1.6H6z"/><path d="M6 14h5.2v1.6H6z"/><path d="M18.4 8.4h2.8v9.6a1.4 1.4 0 0 1-2.8 0z"/></symbol>
+        <symbol id="icon-pause" viewBox="0 0 24 24"><rect x="7.4" y="4" width="3.6" height="16" rx="0.9"/><rect x="13" y="4" width="3.6" height="16" rx="0.9"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="M8 4.5v15l12-7.5z"/></symbol>
+        <symbol id="icon-picture" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.4 5.2h19.2v13.6H2.4zm2 2v9.6h15.2V7.2z"/><path d="M5.6 16.4 10 11l2.6 3 2-2.2 4 4.6z"/><circle cx="8" cy="10.4" r="1.5"/></symbol>
+        <symbol id="icon-press-conference" viewBox="0 0 24 24"><circle cx="12" cy="5.2" r="2.6"/><path d="M7.6 12.2a4.4 4.4 0 0 1 8.8 0z"/><circle cx="4.9" cy="9.6" r="2.2"/><path d="M1.8 15.2a3.1 3.1 0 0 1 6.2 0z"/><circle cx="19.1" cy="9.6" r="2.2"/><path d="M16 15.2a3.1 3.1 0 0 1 6.2 0z"/><path d="M6.6 13.6h10.8l2.2 7.8H4.4z"/></symbol>
+        <symbol id="icon-print" viewBox="0 0 24 24"><path d="M6.4 2.8h11.2v4.4H6.4z"/><path d="M4 8.4h16a1.6 1.6 0 0 1 1.6 1.6v5.6a1.6 1.6 0 0 1-1.6 1.6h-1.6v-2.8H6v2.8H4a1.6 1.6 0 0 1-1.6-1.6V10A1.6 1.6 0 0 1 4 8.4z"/><path d="M7.2 15.6h9.6v5.6H7.2z"/></symbol>
+        <symbol id="icon-rss" viewBox="0 0 24 24"><circle cx="4.8" cy="19.2" r="2.4"/><path d="M2.4 11.2v3.2a6.4 6.4 0 0 1 6.4 6.4H12A9.6 9.6 0 0 0 2.4 11.2z"/><path d="M2.4 4.8V8A13.6 13.6 0 0 1 16 21.6h3.2A16.8 16.8 0 0 0 2.4 4.8z"/></symbol>
+        <symbol id="icon-search-plus" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10 2.8a7.2 7.2 0 1 0 0 14.4 7.2 7.2 0 0 0 0-14.4zm0 2.4a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6z"/><path d="M15.3 14.6 21.2 20.5l-1.5 1.5-5.9-5.9z"/><path d="M9.2 6.8h1.6v2.4h2.4v1.6h-2.4v2.4H9.2v-2.4H6.8V9.2h2.4z"/></symbol>
+        <symbol id="icon-share" viewBox="0 0 24 24"><circle cx="18" cy="5.6" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="18.4" r="3"/><path d="M8.3 10.9 15.7 7.2l.9 1.8-7.4 3.7z"/><path d="M9.2 13.1 16.6 16.8l-.9 1.8-7.4-3.7z"/></symbol>
+        <symbol id="icon-twitter" viewBox="0 0 24 24"><path d="M4.2 3h4.3l11.3 18h-4.3z"/><path d="M19.3 3h-2.6L4.2 21h2.6z"/></symbol>
+        <symbol id="icon-university" viewBox="0 0 24 24"><path d="M12 2.4 21.6 7.2v1.6H2.4V7.2z"/><path d="M4.8 10.4h2.4v8H4.8z"/><path d="M9.2 10.4h2.4v8H9.2z"/><path d="M13.4 10.4h2.4v8h-2.4z"/><path d="M17.6 10.4H20v8h-2.4z"/><path d="M3.2 19.8h17.6v1.8H3.2z"/></symbol>
+        <symbol id="icon-volume-up" viewBox="0 0 24 24"><path d="M3.2 9.2h3.3l5-4.2v14l-5-4.2H3.2z"/><path d="M14.6 8.4a5 5 0 0 1 0 7.2l1.6 1.6a7.2 7.2 0 0 0 0-10.4z"/><path d="M17.4 5.6a8.8 8.8 0 0 1 0 12.8l1.5 1.5a10.9 10.9 0 0 0 0-15.8z"/></symbol>
+        <symbol id="icon-whatsapp" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4a9.5 9.5 0 0 0-8.1 14.5L2.4 21.6l4.8-1.4A9.5 9.5 0 1 0 12 2.4zm0 2.2a7.3 7.3 0 1 1-3.8 13.5l-.4-.2-2.6.7.7-2.5-.3-.4A7.3 7.3 0 0 1 12 4.6z"/><path d="M9.4 7.8c-.2-.5-.4-.5-.6-.5h-.5a1 1 0 0 0-.7.3c-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.8 4.3 3.8 2.1.8 2.6.7 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3-1.6-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6 6 0 0 1-1.8-1.1 6.6 6.6 0 0 1-1.2-1.6c-.1-.2 0-.4.1-.5l.4-.5.3-.5v-.5z"/></symbol>
+        <symbol id="icon-youtube" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8zM10.2 15.1V8.9l5.1 3.1z"/></symbol>
+    </defs>
+</svg>
+
+    <form method="post" action="./PressReleasePage.aspx?PRID=2323264&amp;reg=39&amp;lang=1" id="form1">
+<div class="aspNetHidden">
+<input type="hidden" name="sc_HiddenField" id="sc_HiddenField" value="" />
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['form1'];
+if (!theForm) {
+    theForm = document.form1;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZPQet1wIx1Q48y3xJY2k25Y7qxH5RrQ9qQcN-OiTC9guZtri9w2&amp;t=639191042600000000" type="text/javascript"></script>
+
+
+<script src="/ScriptResource.axd?d=x6wALODbMJK5e0eRC_p1LdIxBJXt0U_WW5GWfJqHAqo6frgCmGRfEywglicTersO2OKrFhK1gAIp0Wk2al2YrpdR3uWqH6f4nfjBsCyRUfTUUVmb0&amp;t=ffffffffecf8d3f2" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=P5lTttoqSeZXoYRLQMIScH645UK3RD852IErF2548Wz9Ssv0rLjB4fhVKnHcMpqkaMHpNAGOeWY02Lf4aBYN9-dVBme_SNK5KJwmFQNpMixYDZ7M0&amp;t=ffffffffecf8d3f2" type="text/javascript"></script>
+<script src="/PressReleasePage.aspx?_TSM_HiddenField_=sc_HiddenField&amp;_TSM_CombinedScripts_=%3b%3bAjaxControlToolkit%2c+Version%3d3.5.7.123%2c+Culture%3dneutral%2c+PublicKeyToken%3d28f01b0e84b6d53e%3aen-US%3a5a4df314-b4a2-4da2-a207-9284f1b1e96c%3ade1feab2%3af2c8e708%3a8613aea7%3af9cec9bc%3a3202a5a2%3aab09e3fe%3a87104b7c%3a720a52bf%3a589eaa30%3aa67c2700%3abe6fb298" type="text/javascript"></script>
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="59B53027" />
+	<input type="hidden" name="__VIEWSTATEENCRYPTED" id="__VIEWSTATEENCRYPTED" value="" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="5hxag7sjhH3mxLBMv3wDE1ScO2477f1yTC4G9I4epru81Au1Bg6bUxJnGw1waR/IA0rJ7FvRSJUqKRaJAgsQdxfLEw6BZZop65fAssTQ8vF2ugZpZ5nn4U/4slt6AjrvRjN9d6hz0v0OQLBEMs+PecvkefSJrdfUNzjOQKM76KpBLU/DapnGEM4cuU5CcBPSZWQnwTsF5EgLB7Ur3PNw92UHf7YpnVGzqtEvWhN/CmwGxxkace5ch2nGaJVefYw8xSAu/NUYE8JJ/FamQC6j1OL9V5c=" />
+</div>
+        
+        <div id="templateCss"></div>
+        <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('sc', 'form1', ['tupdate12','update12'], [], [], 90, '');
+//]]>
+</script>
+
+        <input type="hidden" name="hfGridHtml" id="hfGridHtml" />
+        <div class="container" style='margin-bottom: 50px;'>
+            <div id="accessories">
+                
+                <div class="pull-right" style="display: flex">
+                    <div id="voll"></div>
+                    <div id="vollDT"></div>
+                    
+
+<span class="print-icons">
+<input type="image" name="Print1$print" id="Print1_print" aria-label="Print" src="images/printer_icon.png" alt="print page button" style="padding: 5px 10px 5px 10px;" />
+</span>
+                </div>
+            </div>
+            <input type="hidden" name="hydpermid" id="hydpermid" value="2323264" />
+            
+
+            <div class="innner-page-main-about-us-content-right-part">
+                <div id="MinistryName" class="MinistryNameSubhead text-center">
+                    Cabinet
+                </div>
+                <div id="lg_g"><div class='log_oo'>  <img src='https://static.pib.gov.in/WriteReadData/specificdocs/photo/2026/sep/ph_9768_20260902_10000501.png' alt='azadi ka amrit mahotsav' /> </div></div>
+
+                <div class="text-center event-heading-background">
+                    
+                    <h1 id="Titleh2">
+                        Cabinet approves continuation of the National Social Assistance Programme for five years from 2026-27 to 2030-31 
+                    </h1>
+                    <h3 id="Subtitleh3">
+                        <span id="ltrSubtitle"></span>
+                    </h3>
+                    
+                    
+                </div>
+
+                
+                
+
+                <div id="PrDateTime" class="ReleaseDateSubHeaddateTime text-center pt20">
+                    Posted On:
+                              14 OCT 2026 4:06PM by PIB Delhi
+                </div>
+                
+                <div class='pt20'>
+                </div>
+                <input type="hidden" name="hydphotoUrl" id="hydphotoUrl" />
+                
+
+                <!-- Release content wrapper for client-side zero-reflow word count -->
+                <div id="pibReleaseBody">
+                    <p style="text-align:justify"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif">The Union Cabinet chaired by the Prime Minister Shri Narendra Modi has approved the proposal of the Department of Rural Development for Continuation of the National Social Assistance Programme (NSAP) with total outlay of Rs. 53,428 crore for five years from 2026-27 to 2030-31 with (i) Renaming of the scheme &amp; sub-schemes (ii) Revision in eligibility criteria, coverage and rate of assistance for divyangjan pension and (iii) continuation of pension schemes for old aged &amp; widows and family benefit scheme in its existing form. </span></span></p>
+
+<p style="text-align:justify"><strong style="font-family:&quot;Times New Roman&quot;,Times,serif; font-size:16px">Details:</strong></p>
+
+<ol style="list-style-type:lower-roman">
+	<li style="text-align:justify"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif"><strong>Renaming of scheme and sub schemes:</strong></span></span></li>
+</ol>
+
+<table border="1" cellspacing="0" class="Table" style="border-collapse:collapse; border:solid windowtext 1.0pt">
+	<tbody>
+		<tr>
+			<td style="width:213.4pt">
+			<p style="margin-left:.75pt; margin-right:.75pt"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif"><span style="background-color:white"><strong><span style="color:black">Existing Name</span></strong></span></span></span></p>
+			</td>
+			<td style="width:234.65pt">
+			<p style="margin-left:.75pt; margin-right:.75pt"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif"><span style="background-color:white"><strong><span style="color:black">Approved name</span></strong></span></span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:213.4pt">
+			<p style="margin-left:.75pt; margin-right:.75pt; text-align:justify"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif"><span style="background-color:white"><span style="color:black">National Social Assistance Programme (NSAP)</span></span></span></span></p>
+			</td>
+			<td style="width:234.65pt">
+			<p style="margin-left:.75pt; margin-right:.75pt; text-align:justify"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif"><span style="background-color:white"><span style="color:black">Pradhan Mantri Samajik Sahayata Yojana(प्रधानमंत्री</span> <span style="color:black">सामाजिक</span> <span style="color:black">सहायता</span> <span style="color:black">योजना)</span></span></span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:213.4pt">
+			<p style="margin-left:.75pt; margin-right:.75pt; text-align:justify"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif"><span style="background-color:white"><span style="color:black">Indira Gandhi National Old Age Pension Scheme (IGNOAPS)</span></span></span></span></p>
+			</td>
+			<td style="width:234.65pt">
+			<p><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif">Pradhan Mantri Vridhavastha Pension Yojana (प्रधानमंत्री वृद्धावस्था पेंशन योजना)</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:213.4pt">
+			<p style="margin-left:.75pt; margin-right:.75pt; text-align:justify"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif"><span style="background-color:white"><span style="color:black">Indira Gandhi National Widow Pension Scheme (IGNWPS)</span></span></span></span></p>
+			</td>
+			<td style="width:234.65pt">
+			<p><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif">Pradhan Mantri Vidhawa Pension Yojana (प्रधानमंत्री विधवा पेंशन योजना)</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:213.4pt">
+			<p style="margin-left:.75pt; margin-right:.75pt; text-align:justify"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif"><span style="background-color:white"><span style="color:black">Indira Gandhi National Disability Pension Scheme (IGNDPS)</span></span></span></span></p>
+			</td>
+			<td style="width:234.65pt">
+			<p><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif">Pradhan Mantri Divyangjan Pension Yojana (प्रधानमंत्री दिव्यांगजन पेंशन योजना)</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:213.4pt">
+			<p style="margin-left:.75pt; margin-right:.75pt; text-align:justify"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif"><span style="background-color:white"><span style="color:black">National Family Benefit scheme</span></span></span></span></p>
+			</td>
+			<td style="width:234.65pt">
+			<p><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif">Pradhan Mantri Parivar Labh Yojana (प्रधानमंत्री पारिवार लाभ योजना)</span></span></p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<ol start="2" style="list-style-type:lower-roman">
+	<li style="text-align:justify"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif"><strong>Changes in disability pension:&nbsp; </strong></span></span></li>
+</ol>
+
+<p style="text-align:justify"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif">Amount of assistance under divyangjan pension scheme will now be Rs.375/- for the age group of 0-79 yrs and Rs.625/- for 80 yrs and above. The following changes have been made along with enhancement of rate of assistance under the scheme: </span></span></p>
+
+<p style="margin-left:1.0in; margin-right:0in; text-align:justify"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif">(a) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; The criteria for benchmark disability under the scheme will be 40% against 80% at present.</span></span></p>
+
+<p style="margin-left:1.0in; margin-right:0in; text-align:justify"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif">(b) &nbsp;&nbsp;&nbsp; Minimum age criterion for the disability pension will now be since birth.</span></span></p>
+
+<p style="margin-left:.5in; margin-right:0in; text-align:justify"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif"><strong>iii.</strong> Pension schemes for old aged &amp; widows and family benefit scheme will continue in its existing form.</span></span></p>
+
+<p><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif"><strong>Benefits:</strong></span></span></p>
+
+<p style="text-align:justify"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif">&nbsp;&nbsp;&nbsp;&nbsp; A total of 3.20 crore beneficiaries across all the 36 States/UTs will benefit from this approval.</span></span></p>
+
+<p><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif"><strong>Implementation strategy and target:</strong></span></span></p>
+
+<p style="margin-left:0in; margin-right:.25pt; text-align:justify"><span style="font-family:&quot;Times New Roman&quot;,Times,serif; font-size:16px">Guidelines consisting of the change in eligibility criteria, no. of beneficiaries and rate of assistance under divyangjan pension will be issued and implemented within three months.</span></p>
+
+<p style="margin-left:0in; margin-right:.25pt; text-align:justify"><strong style="font-family:&quot;Times New Roman&quot;,Times,serif; font-size:16px">Background:</strong></p>
+
+<p style="text-align:justify"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif">The National Social Assistance Programme (NSAP) was launched on 15th August, 1995 for assistance to poor households to fulfil the responsibility of the Central Government under the Directive Principles of State Policy in Article 41 of the Constitution of India.&nbsp; The intention in providing 100 per cent central assistance is to ensure that assistance to the beneficiaries everywhere in the country is uniformly available.</span></span></p>
+
+<p style="text-align:justify"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif">&nbsp;Rights of Persons with Disability Act 2016 has necessitated changes in the eligibility criteria for disability pension and linked it to the &lsquo;Benchmark Disability&rsquo; of 40%. In addition, it has also mandated the disability related assistance to be invariably 25% higher than similarly placed schemes being mooted for other categories. </span></span></p>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<p style="text-align:center"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif">****</span></span></p>
+
+<p style="text-align:justify"><strong><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif">MJPS</span></span></strong></p>
+
+                </div>
+
+                <div id="reel_pic">
+                </div>
+
+                <br />
+                <span id="ReleaseId">(Release ID: 2323264)</span>
+                <span id="lblViews">Visitor Counter : 8606</span>
+                <div>
+                    
+                </div>
+                
+
+                <span id="lblRefPhoto"></span>
+
+                <div class="BackgroundRelease">
+                    
+                </div>
+                <div>
+                    
+                </div>
+                <div class="ReleaseLang">Read this release in: 
+                
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2323307' target="_blank">
+                            Malayalam </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2323342' target="_blank">
+                            Urdu </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2323336' target="_blank">
+                            हिन्दी </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2323366' target="_blank">
+                            Marathi </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2323341' target="_blank">
+                            Bengali </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2323386' target="_blank">
+                            Bengali-TR </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2323695' target="_blank">
+                            Manipuri </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2323367' target="_blank">
+                            Assamese </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2323434' target="_blank">
+                            Punjabi </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2323284' target="_blank">
+                            Gujarati </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2323552' target="_blank">
+                            Odia </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2323347' target="_blank">
+                            Tamil </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2323352' target="_blank">
+                            Telugu </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2323379' target="_blank">
+                            Kannada </a>
+                    
+                </div>
+
+                
+                
+
+                <div class="RelTag">
+                    <ul>
+                        
+                    </ul>
+                </div>
+                <div class="clear">
+                </div>
+
+                <!-- DBIM 3.0 Option 4: Separator Line with Left Share Rail & Right Reading Metrics -->
+                <div class="pr-share pr-share--footer" role="region" aria-label="Share and reading details">
+                    <div class="pr-share__left">
+                        <span class="pr-share__label" aria-hidden="true">Share</span>
+                        <ul class="pr-share__list">
+                            <li><a class="pr-share__btn pr-share__btn--facebook"
+                                href="https://www.facebook.com/sharer/sharer.php?u=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2323264"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on Facebook">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-facebook" xlink:href="#icon-facebook"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--twitter"
+                                href="https://twitter.com/intent/tweet?url=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2323264"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on X">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-twitter" xlink:href="#icon-twitter"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--whatsapp"
+                                href="https://api.whatsapp.com/send?text=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2323264"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on WhatsApp">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-whatsapp" xlink:href="#icon-whatsapp"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--linkedin"
+                                href="https://www.linkedin.com/sharing/share-offsite/?url=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2323264"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on LinkedIn">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-linkedin" xlink:href="#icon-linkedin"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--mail"
+                                href="mailto:?subject=Press+release+from+PIB&amp;body=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2323264"
+                                aria-label="Share by email">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-mail" xlink:href="#icon-mail"></use>
+                                </svg>
+                            </a></li>
+                        </ul>
+                    </div>
+                    <div class="pr-reading-meta" id="prReadingMeta" aria-label="Reading statistics">
+                        <span class="pr-reading-meta__item">
+                            <!-- Modern Document / Word Count Icon -->
+                            <svg class="pr-reading-meta__icon" width="18" height="18" viewbox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5" />
+                                <path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" />
+                            </svg>
+                            <span id="prWordCount">-- words</span>
+                        </span>
+
+                        <span class="pr-reading-meta__divider" aria-hidden="true">|</span>
+
+                        <span class="pr-reading-meta__item">
+                            <!-- Modern Precision Clock / Read Time Icon -->
+                            <svg class="pr-reading-meta__icon" width="18" height="18" viewbox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z" />
+                                <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0" />
+                            </svg>
+                            <span id="prReadTime">-- min read</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div id="RelLink" class="RelLink">
+                    <ul>
+                        
+                    </ul>
+                </div>
+                <center>
+                    
+                </center>
+            </div>
+
+            <div id="update12">
+	
+                    
+                    <input type="hidden" name="Hidden" id="Hidden" />
+                    <div id="P_CategoryManagement" class="ModalWindow" style="border-width:0px;height:60%;width:60%;overflow:auto;display: none">
+		
+                        <div>
+                            <input type="image" name="btnClose" id="btnClose" src="images/close_flat_icon.png" />
+                        </div>
+                        <div id="description">
+                        </div>
+                        <div class="text-center">
+                            <h2>
+                                
+                                <br>
+                                
+                            </h2>
+                        </div>
+                        <br />
+                        <div class="clear">
+                        </div>
+                        
+                    
+	</div>
+                
+</div>
+        </div>
+
+        <div id="PdfDiv" style="display: none;">
+            <table width="100%">
+                <tr>
+                    <td style="font-weight: 200; text-align: center">
+                        Cabinet
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: center; font-size: 30px;">
+                            Cabinet approves continuation of the National Social Assistance Programme for five years from 2026-27 to 2030-31 
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: center; font-size: 30px;">
+                            
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="text-align: center; font-size: 14px;">
+                            Posted On:
+                                          14 OCT 2026 4:06PM by PIB Delhi
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: left; font-size: 16px;">
+                            <p style="text-align:justify"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif">The Union Cabinet chaired by the Prime Minister Shri Narendra Modi has approved the proposal of the Department of Rural Development for Continuation of the National Social Assistance Programme (NSAP) with total outlay of Rs. 53,428 crore for five years from 2026-27 to 2030-31 with (i) Renaming of the scheme &amp; sub-schemes (ii) Revision in eligibility criteria, coverage and rate of assistance for divyangjan pension and (iii) continuation of pension schemes for old aged &amp; widows and family benefit scheme in its existing form. </span></span></p>
+
+<p style="text-align:justify"><strong style="font-family:&quot;Times New Roman&quot;,Times,serif; font-size:16px">Details:</strong></p>
+
+<ol style="list-style-type:lower-roman">
+	<li style="text-align:justify"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif"><strong>Renaming of scheme and sub schemes:</strong></span></span></li>
+</ol>
+
+<table border="1" cellspacing="0" class="Table" style="border-collapse:collapse; border:solid windowtext 1.0pt">
+	<tbody>
+		<tr>
+			<td style="width:213.4pt">
+			<p style="margin-left:.75pt; margin-right:.75pt"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif"><span style="background-color:white"><strong><span style="color:black">Existing Name</span></strong></span></span></span></p>
+			</td>
+			<td style="width:234.65pt">
+			<p style="margin-left:.75pt; margin-right:.75pt"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif"><span style="background-color:white"><strong><span style="color:black">Approved name</span></strong></span></span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:213.4pt">
+			<p style="margin-left:.75pt; margin-right:.75pt; text-align:justify"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif"><span style="background-color:white"><span style="color:black">National Social Assistance Programme (NSAP)</span></span></span></span></p>
+			</td>
+			<td style="width:234.65pt">
+			<p style="margin-left:.75pt; margin-right:.75pt; text-align:justify"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif"><span style="background-color:white"><span style="color:black">Pradhan Mantri Samajik Sahayata Yojana(प्रधानमंत्री</span> <span style="color:black">सामाजिक</span> <span style="color:black">सहायता</span> <span style="color:black">योजना)</span></span></span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:213.4pt">
+			<p style="margin-left:.75pt; margin-right:.75pt; text-align:justify"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif"><span style="background-color:white"><span style="color:black">Indira Gandhi National Old Age Pension Scheme (IGNOAPS)</span></span></span></span></p>
+			</td>
+			<td style="width:234.65pt">
+			<p><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif">Pradhan Mantri Vridhavastha Pension Yojana (प्रधानमंत्री वृद्धावस्था पेंशन योजना)</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:213.4pt">
+			<p style="margin-left:.75pt; margin-right:.75pt; text-align:justify"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif"><span style="background-color:white"><span style="color:black">Indira Gandhi National Widow Pension Scheme (IGNWPS)</span></span></span></span></p>
+			</td>
+			<td style="width:234.65pt">
+			<p><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif">Pradhan Mantri Vidhawa Pension Yojana (प्रधानमंत्री विधवा पेंशन योजना)</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:213.4pt">
+			<p style="margin-left:.75pt; margin-right:.75pt; text-align:justify"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif"><span style="background-color:white"><span style="color:black">Indira Gandhi National Disability Pension Scheme (IGNDPS)</span></span></span></span></p>
+			</td>
+			<td style="width:234.65pt">
+			<p><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif">Pradhan Mantri Divyangjan Pension Yojana (प्रधानमंत्री दिव्यांगजन पेंशन योजना)</span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="width:213.4pt">
+			<p style="margin-left:.75pt; margin-right:.75pt; text-align:justify"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif"><span style="background-color:white"><span style="color:black">National Family Benefit scheme</span></span></span></span></p>
+			</td>
+			<td style="width:234.65pt">
+			<p><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif">Pradhan Mantri Parivar Labh Yojana (प्रधानमंत्री पारिवार लाभ योजना)</span></span></p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<ol start="2" style="list-style-type:lower-roman">
+	<li style="text-align:justify"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif"><strong>Changes in disability pension:&nbsp; </strong></span></span></li>
+</ol>
+
+<p style="text-align:justify"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif">Amount of assistance under divyangjan pension scheme will now be Rs.375/- for the age group of 0-79 yrs and Rs.625/- for 80 yrs and above. The following changes have been made along with enhancement of rate of assistance under the scheme: </span></span></p>
+
+<p style="margin-left:1.0in; margin-right:0in; text-align:justify"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif">(a) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; The criteria for benchmark disability under the scheme will be 40% against 80% at present.</span></span></p>
+
+<p style="margin-left:1.0in; margin-right:0in; text-align:justify"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif">(b) &nbsp;&nbsp;&nbsp; Minimum age criterion for the disability pension will now be since birth.</span></span></p>
+
+<p style="margin-left:.5in; margin-right:0in; text-align:justify"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif"><strong>iii.</strong> Pension schemes for old aged &amp; widows and family benefit scheme will continue in its existing form.</span></span></p>
+
+<p><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif"><strong>Benefits:</strong></span></span></p>
+
+<p style="text-align:justify"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif">&nbsp;&nbsp;&nbsp;&nbsp; A total of 3.20 crore beneficiaries across all the 36 States/UTs will benefit from this approval.</span></span></p>
+
+<p><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif"><strong>Implementation strategy and target:</strong></span></span></p>
+
+<p style="margin-left:0in; margin-right:.25pt; text-align:justify"><span style="font-family:&quot;Times New Roman&quot;,Times,serif; font-size:16px">Guidelines consisting of the change in eligibility criteria, no. of beneficiaries and rate of assistance under divyangjan pension will be issued and implemented within three months.</span></p>
+
+<p style="margin-left:0in; margin-right:.25pt; text-align:justify"><strong style="font-family:&quot;Times New Roman&quot;,Times,serif; font-size:16px">Background:</strong></p>
+
+<p style="text-align:justify"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif">The National Social Assistance Programme (NSAP) was launched on 15th August, 1995 for assistance to poor households to fulfil the responsibility of the Central Government under the Directive Principles of State Policy in Article 41 of the Constitution of India.&nbsp; The intention in providing 100 per cent central assistance is to ensure that assistance to the beneficiaries everywhere in the country is uniformly available.</span></span></p>
+
+<p style="text-align:justify"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif">&nbsp;Rights of Persons with Disability Act 2016 has necessitated changes in the eligibility criteria for disability pension and linked it to the &lsquo;Benchmark Disability&rsquo; of 40%. In addition, it has also mandated the disability related assistance to be invariably 25% higher than similarly placed schemes being mooted for other categories. </span></span></p>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<p style="text-align:center"><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif">****</span></span></p>
+
+<p style="text-align:justify"><strong><span style="font-size:16px"><span style="font-family:Times New Roman,Times,serif">MJPS</span></span></strong></p>
+
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 100; text-align: left; font-size: 16px;">
+                            (Release ID: 2323264)
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 200; text-align: center; font-size: 24px;"></td>
+                </tr>
+            </table>
+        </div>
+        <div class="clearfix">
+        </div>
+
+        <div class="section1">
+            <div id="frst_t">
+                <div id="arr_rm"><div class='sticky-social_mb'><ul class='social_mb'><a href='http://www.facebook.com/share.php?u=https://pib.gov.in/PressReleasePage.aspx?PRID=2323264' target='_blank'><li class='fb_b'   ></li></a><a href='https://twitter.com/intent/tweet?url=https://pib.gov.in/PressReleasePage.aspx?PRID=2323264&text=Cabinet approves continuation of the National Social Assistance Programme for five years from 2026-27 to 2030-31 ' target='_blank'><li class='twitter_r'  > </li></a><a href='https://api.whatsapp.com/send?text=https://pib.gov.in/PressReleasePage.aspx?PRID=2323264' target='_blank'><li class='whatsapp_r'  ></li></a><a href='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=&su=Cabinet approves continuation of the National Social Assistance Programme for five years from 2026-27 to 2030-31 &body=https://pib.gov.in/PressReleasePage.aspx?PRID=2323264&ui=2&tf=1&pli=1' title='Share by Email' target='_blank'><li class='fa-envelope_r' ></li></a><a href='https://www.linkedin.com/shareArticle?mini=true&url=https://pib.gov.in/PressReleasePage.aspx?PRID=2323264&title=Cabinet approves continuation of the National Social Assistance Programme for five years from 2026-27 to 2030-31 &summary=My%20favorite%20developer%20program&source=LinkedIn' target='_blank'><li class='fa-linkedin_r'  ></li></a></ul></div></div>
+            </div>
+            <div id="second_t">
+                <div id="sndr_rm"><div class='sticky-social'><ul class='social'><a href='http://www.facebook.com/share.php?u=https://pib.gov.in/PressReleasePage.aspx?PRID=2323264' target='_blank'><li class='fb_b'   ></li></a><a href='https://twitter.com/intent/tweet?url=https://pib.gov.in/PressReleasePage.aspx?PRID=2323264&text=Cabinet approves continuation of the National Social Assistance Programme for five years from 2026-27 to 2030-31 ' target='_blank'><li class='twitter_r'  > </li></a><a href='https://api.whatsapp.com/send?text=https://pib.gov.in/PressReleasePage.aspx?PRID=2323264' target='_blank'><li class='whatsapp_r'  ></li></a><a href='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=&su=Cabinet approves continuation of the National Social Assistance Programme for five years from 2026-27 to 2030-31 &body=https://pib.gov.in/PressReleasePage.aspx?PRID=2323264&ui=2&tf=1&pli=1' title='Share by Email' target='_blank'><li class='fa-envelope_r' ></li></a><a href='https://www.linkedin.com/shareArticle?mini=true&url=https://pib.gov.in/PressReleasePage.aspx?PRID=2323264&title=Cabinet approves continuation of the National Social Assistance Programme for five years from 2026-27 to 2030-31 &summary=My%20favorite%20developer%20program&source=LinkedIn' target='_blank'><li class='fa-linkedin_r'  ></li></a></ul></div></div>
+            </div>
+        </div>
+        <input type="hidden" name="ltrTitlee" id="ltrTitlee" value="Cabinet approves continuation of the National Social Assistance Programme for five years from 2026-27 to 2030-31 " />
+        <input type="hidden" name="ltrSubtitlee" id="ltrSubtitlee" />
+        <input type="hidden" name="ltrDescriptionn" id="ltrDescriptionn" value="&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>The Union Cabinet chaired by the Prime Minister Shri Narendra Modi has approved the proposal of the Department of Rural Development for Continuation of the National Social Assistance Programme (NSAP) with total outlay of Rs. 53,428 crore for five years from 2026-27 to 2030-31 with (i) Renaming of the scheme &amp;amp; sub-schemes (ii) Revision in eligibility criteria, coverage and rate of assistance for divyangjan pension and (iii) continuation of pension schemes for old aged &amp;amp; widows and family benefit scheme in its existing form. &lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;strong style=&quot;font-family:&amp;quot;Times New Roman&amp;quot;,Times,serif; font-size:16px&quot;>Details:&lt;/strong>&lt;/p>
+
+
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;strong>Renaming of scheme and sub schemes:&lt;/strong>&lt;/span>&lt;/span>&lt;/li>
+
+
+&lt;table border=&quot;1&quot; cellspacing=&quot;0&quot; class=&quot;Table&quot; style=&quot;border-collapse:collapse; border:solid windowtext 1.0pt&quot;>
+	&lt;tbody>
+		&lt;tr>
+			&lt;td style=&quot;width:213.4pt&quot;>
+			&lt;p style=&quot;margin-left:.75pt; margin-right:.75pt&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;background-color:white&quot;>&lt;strong>&lt;span style=&quot;color:black&quot;>Existing Name&lt;/span>&lt;/strong>&lt;/span>&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:234.65pt&quot;>
+			&lt;p style=&quot;margin-left:.75pt; margin-right:.75pt&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;background-color:white&quot;>&lt;strong>&lt;span style=&quot;color:black&quot;>Approved name&lt;/span>&lt;/strong>&lt;/span>&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:213.4pt&quot;>
+			&lt;p style=&quot;margin-left:.75pt; margin-right:.75pt; text-align:justify&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;background-color:white&quot;>&lt;span style=&quot;color:black&quot;>National Social Assistance Programme (NSAP)&lt;/span>&lt;/span>&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:234.65pt&quot;>
+			&lt;p style=&quot;margin-left:.75pt; margin-right:.75pt; text-align:justify&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;background-color:white&quot;>&lt;span style=&quot;color:black&quot;>Pradhan Mantri Samajik Sahayata Yojana(प्रधानमंत्री&lt;/span> &lt;span style=&quot;color:black&quot;>सामाजिक&lt;/span> &lt;span style=&quot;color:black&quot;>सहायता&lt;/span> &lt;span style=&quot;color:black&quot;>योजना)&lt;/span>&lt;/span>&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:213.4pt&quot;>
+			&lt;p style=&quot;margin-left:.75pt; margin-right:.75pt; text-align:justify&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;background-color:white&quot;>&lt;span style=&quot;color:black&quot;>Indira Gandhi National Old Age Pension Scheme (IGNOAPS)&lt;/span>&lt;/span>&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:234.65pt&quot;>
+			&lt;p>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>Pradhan Mantri Vridhavastha Pension Yojana (प्रधानमंत्री वृद्धावस्था पेंशन योजना)&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:213.4pt&quot;>
+			&lt;p style=&quot;margin-left:.75pt; margin-right:.75pt; text-align:justify&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;background-color:white&quot;>&lt;span style=&quot;color:black&quot;>Indira Gandhi National Widow Pension Scheme (IGNWPS)&lt;/span>&lt;/span>&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:234.65pt&quot;>
+			&lt;p>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>Pradhan Mantri Vidhawa Pension Yojana (प्रधानमंत्री विधवा पेंशन योजना)&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:213.4pt&quot;>
+			&lt;p style=&quot;margin-left:.75pt; margin-right:.75pt; text-align:justify&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;background-color:white&quot;>&lt;span style=&quot;color:black&quot;>Indira Gandhi National Disability Pension Scheme (IGNDPS)&lt;/span>&lt;/span>&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:234.65pt&quot;>
+			&lt;p>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>Pradhan Mantri Divyangjan Pension Yojana (प्रधानमंत्री दिव्यांगजन पेंशन योजना)&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+		&lt;tr>
+			&lt;td style=&quot;width:213.4pt&quot;>
+			&lt;p style=&quot;margin-left:.75pt; margin-right:.75pt; text-align:justify&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;background-color:white&quot;>&lt;span style=&quot;color:black&quot;>National Family Benefit scheme&lt;/span>&lt;/span>&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+			&lt;td style=&quot;width:234.65pt&quot;>
+			&lt;p>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>Pradhan Mantri Parivar Labh Yojana (प्रधानमंत्री पारिवार लाभ योजना)&lt;/span>&lt;/span>&lt;/p>
+			&lt;/td>
+		&lt;/tr>
+	&lt;/tbody>
+&lt;/table>
+
+
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;strong>Changes in disability pension:&amp;nbsp; &lt;/strong>&lt;/span>&lt;/span>&lt;/li>
+
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>Amount of assistance under divyangjan pension scheme will now be Rs.375/- for the age group of 0-79 yrs and Rs.625/- for 80 yrs and above. The following changes have been made along with enhancement of rate of assistance under the scheme: &lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:1.0in; margin-right:0in; text-align:justify&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>(a) &amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; The criteria for benchmark disability under the scheme will be 40% against 80% at present.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:1.0in; margin-right:0in; text-align:justify&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>(b) &amp;nbsp;&amp;nbsp;&amp;nbsp; Minimum age criterion for the disability pension will now be since birth.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:.5in; margin-right:0in; text-align:justify&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;strong>iii.&lt;/strong> Pension schemes for old aged &amp;amp; widows and family benefit scheme will continue in its existing form.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;strong>Benefits:&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; A total of 3.20 crore beneficiaries across all the 36 States/UTs will benefit from this approval.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;strong>Implementation strategy and target:&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0in; margin-right:.25pt; text-align:justify&quot;>&lt;span style=&quot;font-family:&amp;quot;Times New Roman&amp;quot;,Times,serif; font-size:16px&quot;>Guidelines consisting of the change in eligibility criteria, no. of beneficiaries and rate of assistance under divyangjan pension will be issued and implemented within three months.&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0in; margin-right:.25pt; text-align:justify&quot;>&lt;strong style=&quot;font-family:&amp;quot;Times New Roman&amp;quot;,Times,serif; font-size:16px&quot;>Background:&lt;/strong>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>The National Social Assistance Programme (NSAP) was launched on 15th August, 1995 for assistance to poor households to fulfil the responsibility of the Central Government under the Directive Principles of State Policy in Article 41 of the Constitution of India.&amp;nbsp; The intention in providing 100 per cent central assistance is to ensure that assistance to the beneficiaries everywhere in the country is uniformly available.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&amp;nbsp;Rights of Persons with Disability Act 2016 has necessitated changes in the eligibility criteria for disability pension and linked it to the &amp;lsquo;Benchmark Disability&amp;rsquo; of 40%. In addition, it has also mandated the disability related assistance to be invariably 25% higher than similarly placed schemes being mooted for other categories. &lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&amp;nbsp;&lt;/p>
+
+&lt;p style=&quot;text-align:center&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>****&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;strong>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>MJPS&lt;/span>&lt;/span>&lt;/strong>&lt;/p>
+" />
+        <script type="text/javascript">
+                  var mPlayer = document.getElementById("background_music");
+                  var mPlayAction = document.getElementById("playbutton");
+                  var isPlaying = false;
+
+                  function playAudio() {
+                        mPlayer.play();
+                        isPlaying = true;
+                        document.getElementById('stopA').style.display = "block";
+                        document.getElementById('playA').style.display = "none";
+                  }
+
+                  function pauseAudio() {
+                        mPlayer.pause();
+                        isPlaying = false;
+                        document.getElementById('playA').style.display = "block";
+                        document.getElementById('stopA').style.display = "none";
+                  }
+        </script>
+        <script type="text/javascript">
+                  var synth = window.speechSynthesis;
+
+                  function CleanHtml(html) {
+                        html = html.replace(/<script[\s\S]*?<\/script>/gi, '');
+                        return html;
+                  }
+                  function stripHtml(html) {
+                        let tmp = document.createElement("DIV");
+                        tmp.innerHTML = CleanHtml(html);
+                        return tmp.textContent || tmp.innerText || "";
+                  }
+        </script>
+        <script type="text/javascript">
+                  $(document).ready(function () {
+                        $("table").each(function () {
+                              if (!$(this).closest(".table-responsive").length) {
+                                    $(this).wrap("<div class='table-responsive'></div>");
+                              }
+                        });
+
+                        var width = $(window).width();
+                        if (width < 768) {
+                              document.getElementById('frst_t').style.display = "block";
+                              document.getElementById('second_t').style.display = "none";
+                        } else if (width < 991) {
+                              document.getElementById('frst_t').style.display = "block";
+                              document.getElementById('second_t').style.display = "none";
+                        } else if (width < 1199) {
+                              document.getElementById('frst_t').style.display = "none";
+                              document.getElementById('second_t').style.display = "block";
+                        } else {
+                              document.getElementById('frst_t').style.display = "none";
+                              document.getElementById('second_t').style.display = "block";
+                        }
+                  });
+        </script>
+        <style type="text/css">
+            @media print {
+                .sticky-social, .sticky-social_mb, .pull-right, #printPDF {
+                    display: none !important;
+                }
+            }
+
+            .f_vl {
+                padding-right: 30px;
+                font-size: 17px;
+                cursor: pointer;
+            }
+
+            .log_oo {
+                display: flex;
+                justify-content: space-between;
+            }
+
+                .log_oo img {
+                    width: 150px;
+                }
+
+            .sticky-social_mb {
+                position: fixed;
+                bottom: 0px;
+                padding: 0px;
+                margin: 0px;
+                width: 100%;
+            }
+
+            .social_mb {
+                list-style: none;
+                display: flex;
+                width: 100%;
+                margin-bottom: -8px;
+            }
+
+                .social_mb a {
+                    padding: 8px 0px;
+                    font-size: 30px;
+                    transition: all 0.8s ease-in-out;
+                    width: 20% !important;
+                    text-align: center;
+                }
+        </style>
+        <style type="text/css">
+            .section1 {
+                position: relative;
+                padding: 10px 0px;
+                width: 100%;
+            }
+
+            .sticky-social {
+                position: fixed;
+                top: 20px;
+                left: 0px;
+                padding: 0px;
+                margin: 0px;
+            }
+
+            .social {
+                list-style: none;
+            }
+
+                .social a li {
+                    padding: 8px 12px;
+                    font-size: 25px;
+                    transition: all 0.8s ease-in-out;
+                }
+
+                    .social a li:hover {
+                        margin-right: -30px;
+                        box-shadow: 2px 5px 10px grey;
+                    }
+
+                        .social a li:hover .fa {
+                            margin-left: 20px;
+                        }
+
+            .fb_b {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .twitter_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .whatsapp_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .fa-envelope_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .fa-linkedin_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+        </style>
+        <style type="text/css">
+            @media only screen and (max-device-width: 767px) {
+                p span img {
+                    max-width: 90% !important;
+                    height: auto !important;
+                }
+
+                p img {
+                    max-width: 90% !important;
+                    height: auto !important;
+                }
+
+                h2 {
+                    font-size: var(--dbim-h2, 20px);
+                    font-weight: 600 !important;
+                }
+
+                h3 {
+                    font-size: var(--dbim-h3, 16px);
+                    font-weight: 600 !important;
+                }
+            }
+        </style>
+        <style type="text/css">
+            .film-roll-badge {
+                position: absolute;
+                top: 82%;
+                right: 20px;
+                width: 230px;
+                height: 70px;
+                background: repeating-linear-gradient( to right, var(--dbim-green-key, #0F5757) 0px, var(--dbim-green-key, #0F5757) 18px, var(--dbim-text, #150202) 18px, var(--dbim-text, #150202) 36px );
+                border-top: 8px solid var(--dbim-green-key, #0F5757);
+                border-bottom: 8px solid var(--dbim-green-key, #0F5757);
+                border-radius: 8px;
+                overflow: hidden;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+                animation: moveFilm 8s linear infinite;
+                z-index: 10;
+            }
+
+                .film-roll-badge::before,
+                .film-roll-badge::after {
+                    content: "";
+                    position: absolute;
+                    width: 100%;
+                    height: 10px;
+                    background: repeating-linear-gradient( to right, var(--dbim-green-key, #0F5757) 0px, var(--dbim-green-key, #0F5757) 10px, #fff 10px, #fff 20px );
+                    left: 0;
+                    z-index: 2;
+                }
+
+                .film-roll-badge::before {
+                    top: -4px;
+                }
+
+                .film-roll-badge::after {
+                    bottom: -4px;
+                }
+
+            .film-roll-inner {
+                position: relative;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                animation: flicker 2s infinite ease-in-out;
+            }
+
+            .countdown-text {
+                font-size: 1.3rem;
+                font-weight: 700;
+                color: #fff;
+                text-shadow: 0 0 6px rgba(255, 255, 255, 0.4), 0 0 10px #000;
+                white-space: nowrap;
+            }
+
+            @keyframes moveFilm {
+                0% {
+                    background-position: 0 0;
+                }
+
+                100% {
+                    background-position: 120px 0;
+                }
+            }
+
+            @keyframes flicker {
+                0%, 100% {
+                    opacity: 1;
+                }
+
+                50% {
+                    opacity: 0.9;
+                }
+
+                25% {
+                    opacity: 0.95;
+                }
+
+                75% {
+                    opacity: 0.85;
+                }
+            }
+
+            @media (max-width: 1500px) {
+                .film-roll-badge {
+                    top: 68%;
+                    right: 18px;
+                    height: 65px;
+                    font-size: 0.85rem;
+                }
+
+                .press-section {
+                    margin-top: 35px;
+                }
+            }
+
+            @media (max-width: 992px) {
+                .film-roll-badge {
+                    top: 52%;
+                    right: 10px;
+                    width: 200px;
+                    height: 60px;
+                }
+            }
+
+            @media (max-width: 768px) {
+                .film-roll-badge {
+                    top: 56%;
+                    right: 10px;
+                    width: 124px;
+                    height: 55px;
+                }
+
+                .countdown-text {
+                    font-size: 0.9rem;
+                }
+            }
+
+            @media (max-width: 576px) {
+                .film-roll-badge {
+                    top: 59%;
+                    right: 5px;
+                    height: 50px;
+                }
+
+                .countdown-text {
+                    font-size: 0.85rem;
+                }
+            }
+        </style>
+        <script type="text/javascript">
+                  const festivalStart = new Date("2025-11-20T00:00:00").getTime();
+                  const festivalEnd = new Date("2025-11-28T23:59:59").getTime();
+                  const countdownElement = document.getElementById("countdown");
+
+                  if (countdownElement) {
+                        const interval = setInterval(() => {
+                              const now = new Date().getTime();
+
+                              if (now < festivalStart) {
+                                    const diff = festivalStart - now;
+                                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                                    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+                                    countdownElement.innerHTML = `${days} Day${days !== 1 ? 's' : ''} ${hours} Hour${hours !== 1 ? 's' : ''} to go`;
+                              } else if (now >= festivalStart && now <= festivalEnd) {
+                                    const dayNumber = Math.floor((now - festivalStart) / (1000 * 60 * 60 * 24)) + 1;
+                                    countdownElement.innerHTML = `56th IFFI - Day ${dayNumber}`;
+                              } else {
+                                    countdownElement.innerHTML = `✨ IFFI closes but never ends…`;
+                                    const elements = document.querySelectorAll('.film-roll-badge');
+                                    elements.forEach(el => el.style.width = "350px");
+                                    clearInterval(interval);
+                              }
+                        }, 1000);
+                  }
+        </script>
+        <script type="text/javascript">
+                  const miffStart = new Date("2026-06-15T00:00:00").getTime();
+                  const miffEnd = new Date("2026-06-15T23:59:59").getTime();
+                  const miffElement = document.getElementById("miff");
+
+                  if (miffElement) {
+                        const miffInterval = setInterval(() => {
+                              const now = new Date().getTime();
+
+                              if (now < miffStart) {
+                                    const diff = miffStart - now;
+                                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                                    miffElement.innerHTML = `${days} Day${days === 1 ? '' : 's'} to MIFF ...`;
+                              } else if (now >= miffStart && now <= miffEnd) {
+                                    const dayNumber = Math.floor((now - miffStart) / (1000 * 60 * 60 * 24)) + 1;
+                                    miffElement.innerHTML = `19th MIFF - Day ${dayNumber}`;
+                              } else {
+                                    miffElement.innerHTML = `✨ MIFF concludes, cinema lives on...`;
+                                    document.querySelectorAll('.film-roll-badge').forEach(el => el.style.width = "350px");
+                                    clearInterval(miffInterval);
+                              }
+                        }, 1000);
+                  }
+        </script>
+    
+
+<script type="text/javascript">
+//<![CDATA[
+(function() {var fn = function() {$get("sc_HiddenField").value = '';Sys.Application.remove_init(fn);};Sys.Application.add_init(fn);})();Sys.Application.add_init(function() {
+    $create(Sys.Extended.UI.ModalPopupBehavior, {"BackgroundCssClass":"modalBackground","PopupControlID":"P_CategoryManagement","dynamicServicePath":"/PressReleasePage.aspx","id":"mpe"}, null, null, $get("Hidden"));
+});
+//]]>
+</script>
+</form>
+    
+
+<script type="application/json" id="pibConsentConfig">{"ga4Id":"G-Q414Y0X6EE,G-QJJ6LZ8LHV","policyUrl":"/CookiePolicy.aspx","text":{"bannerLabel":"Cookie consent","title":"Cookies on this website","body":"We use essential cookies to make this website work. We also set analytics cookies when you arrive, so we can see how the site is used and improve it - you can switch these off below or at any time from the Cookie Policy page. Cookies from embedded social media content are set only if you allow them.","policyLink":"Read our Cookie Policy","accept":"Accept all","reject":"Reject optional","customize":"Customise","prefsTitle":"Cookie preferences","prefsIntro":"Choose which cookies this website may set. Essential cookies cannot be switched off because the site does not work without them. Analytics cookies are on unless you turn them off. Social media cookies stay off until you allow them. You can change these choices at any time from the Cookie Policy page.","essentialName":"Essential cookies","essentialDesc":"Needed for the site to function. These remember your session, your language and region, your text size and colour theme, and verify the security check on forms. They are always on.","analyticsName":"Analytics cookies","analyticsDesc":"Help us understand how visitors use the site - which pages are read and how long people stay - so it can be improved. The information is collected in a form that does not directly identify you. These are on when you arrive; switching them off here stops them and deletes the ones already set.","socialName":"Social media cookies","socialDesc":"Set by content embedded from X, Facebook and YouTube, such as timelines and videos. These platforms may use them to track you across websites. They stay off until you allow them.","save":"Save preferences","cancel":"Cancel"}}</script>
+<script type="text/javascript" src='/js/consent.js?v=10'></script>
+
+<script type="text/javascript" src='/js/consent-embeds.js?v=10'></script>
+
+
+    <!-- Minimal O(N) Time and O(1) Auxiliary Space Word Count & Read Time Calculation -->
+    <script type="text/javascript">
+            (function () {
+                  function calculateReadingStats() {
+                        var bodyEl = document.getElementById("pibReleaseBody");
+                        if (!bodyEl) return;
+
+                        // textContent extracts text without triggering expensive layout/reflow computations
+                        var text = bodyEl.textContent || "";
+                        var words = 0;
+                        var inWord = false;
+
+                        // O(N) single pass character code scan: achieves O(1) space with zero array allocations
+                        for (var i = 0, len = text.length; i < len; i++) {
+                              var code = text.charCodeAt(i);
+                              // Delimits on ASCII whitespace, control characters, tabs, newlines, and non-breaking spaces (160)
+                              if (code <= 32 || code === 160) {
+                                    inWord = false;
+                              } else if (!inWord) {
+                                    inWord = true;
+                                    words++;
+                              }
+                        }
+
+                        // Standard 250 WPM reading speed (e.g., 612 words yields 2 min read)
+                        var minutes = Math.max(1, Math.round(words / 250));
+
+                        var elWords = document.getElementById("prWordCount");
+                        var elTime = document.getElementById("prReadTime");
+
+                        if (elWords) elWords.textContent = words + (words === 1 ? " word" : " words");
+                        if (elTime) elTime.textContent = minutes + " min read";
+                  }
+
+                  if (document.readyState === "loading") {
+                        document.addEventListener("DOMContentLoaded", calculateReadingStats);
+                  } else {
+                        calculateReadingStats();
+                  }
+            })();
+    </script>
+
+    <script type="text/javascript">
+(function () {
+    try {
+        if (window.self === window.top) { return; }
+    } catch (e) { return; }
+    var s = document.createElement("style");
+    s.textContent = ".sticky-social, .sticky-social_mb { display: none !important; }";
+    (document.head || document.documentElement).appendChild(s);
+}());
+    </script>
+</body>
+</html>
