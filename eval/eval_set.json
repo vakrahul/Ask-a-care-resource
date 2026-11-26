@@ -1,0 +1,258 @@
+[
+  {
+    "id": "Q01",
+    "category": "factual",
+    "language_style": "English",
+    "question": "What is the minimum age to be legally defined as a senior citizen under the Maintenance and Welfare of Parents and Senior Citizens Act, 2007?",
+    "expected_doc_ids": ["mwpsc_act_2007_pdf", "mwpsc_amendment_bill_2019_summary"],
+    "ground_truth_facts": "60 years or above"
+  },
+  {
+    "id": "Q02",
+    "category": "factual",
+    "language_style": "English",
+    "question": "What is the maximum monthly maintenance allowance a Maintenance Tribunal can order under the 2007 Act, and how does the 2019 Amendment Bill change it?",
+    "expected_doc_ids": ["mwpsc_act_2007_pdf", "mwpsc_amendment_bill_2019_summary"],
+    "ground_truth_facts": "2007 Act caps maintenance at Rs. 10,000 per month; 2019 Bill removes this upper limit"
+  },
+  {
+    "id": "Q03",
+    "category": "factual",
+    "language_style": "English",
+    "question": "Under Section 23 of the MWPSC Act 2007, when can a senior citizen declare a gift or property transfer void?",
+    "expected_doc_ids": ["mwpsc_act_2007_pdf"],
+    "ground_truth_facts": "If the property was transferred subject to the condition that the transferee provides basic amenities and physical needs and the transferee refuses or fails to do so"
+  },
+  {
+    "id": "Q04",
+    "category": "factual",
+    "language_style": "English",
+    "question": "What is the toll-free phone number and daily operating hours of Elderline?",
+    "expected_doc_ids": ["dosje_elderline", "pib_rvy_elderline_update"],
+    "ground_truth_facts": "Toll-free 14567, operates 7 days a week from 8:00 AM to 8:00 PM"
+  },
+  {
+    "id": "Q05",
+    "category": "factual",
+    "language_style": "English",
+    "question": "What are the income and category eligibility criteria for free assisted living devices under Rashtriya Vayoshri Yojana (RVY)?",
+    "expected_doc_ids": ["dosje_rvy", "pib_rvy_elderline_update"],
+    "ground_truth_facts": "Senior citizens belonging to BPL category and with monthly income not more than Rs. 15,000 suffering from age-related disability/infirmity"
+  },
+  {
+    "id": "Q06",
+    "category": "factual",
+    "language_style": "English",
+    "question": "How much health insurance cover does Ayushman Vay Vandana provide to senior citizens aged 70+, and how does top-up cover work if the family already has AB PM-JAY?",
+    "expected_doc_ids": ["pib_ayushman_vay_vandana", "pib_ayushman_70plus_cabinet"],
+    "ground_truth_facts": "Up to Rs. 5 lakh per year regardless of income; additional exclusive top-up cover of up to Rs. 5 lakh per year if family is already covered under AB PM-JAY"
+  },
+  {
+    "id": "Q07",
+    "category": "factual",
+    "language_style": "English",
+    "question": "What is the minimum and maximum deposit limit in the Senior Citizens' Savings Scheme (SCSS), and for how many years can it be extended?",
+    "expected_doc_ids": ["nsi_scss", "nsi_schemes_glance"],
+    "ground_truth_facts": "Minimum Rs. 1,000, maximum Rs. 30 lakh, extendable for 3 years"
+  },
+  {
+    "id": "Q08",
+    "category": "factual",
+    "language_style": "English",
+    "question": "What is the interest rate on the 5 Year Senior Citizens Savings Scheme for 2025-26 according to the National Savings Institute?",
+    "expected_doc_ids": ["nsi_interest_rates"],
+    "ground_truth_facts": "8.2% per annum"
+  },
+  {
+    "id": "Q09",
+    "category": "factual",
+    "language_style": "English",
+    "question": "What are the maximum deposit limits for single and joint accounts in the National Savings Monthly Income Account (MIS)?",
+    "expected_doc_ids": ["nsi_pomis", "nsi_schemes_glance"],
+    "ground_truth_facts": "Maximum Rs. 9 lakh in single account and Rs. 15 lakh in joint account, 5-year maturity"
+  },
+  {
+    "id": "Q10",
+    "category": "factual",
+    "language_style": "English",
+    "question": "What deduction limit is allowed to senior citizens on deposit interest under Section 80TTB of the Income Tax Act?",
+    "expected_doc_ids": ["itd_section_80ttb", "itd_senior_benefits"],
+    "ground_truth_facts": "Up to Rs. 50,000 on interest from bank, co-operative bank, or post office deposits"
+  },
+  {
+    "id": "Q11",
+    "category": "factual",
+    "language_style": "English",
+    "question": "Under Section 194P of the Income Tax Act, what conditions exempt a super senior citizen from filing an Income Tax Return?",
+    "expected_doc_ids": ["itd_senior_benefits"],
+    "ground_truth_facts": "Resident aged 75+ with only pension and interest income received in the same specified bank, who submits declaration Form 12BBA/tax deducted under 194P"
+  },
+  {
+    "id": "Q12",
+    "category": "factual",
+    "language_style": "English",
+    "question": "What is the dedicated lower berth quota per coach for senior citizens, women 45+, and pregnant women in Sleeper, 3AC, and 2AC classes on Indian Railways?",
+    "expected_doc_ids": ["pib_railways_lower_berth", "pib_railways_concession"],
+    "ground_truth_facts": "6 to 7 lower berths in Sleeper, 4 to 5 in 3AC, 3 to 4 in 2AC per coach"
+  },
+  {
+    "id": "Q13",
+    "category": "factual",
+    "language_style": "English",
+    "question": "How is pension disbursed under NSAP when an elderly beneficiary is unable to visit the bank or post office?",
+    "expected_doc_ids": ["pib_nsap_ignoaps_pdf"],
+    "ground_truth_facts": "Cash disbursement at doorstep is allowed by scheme guidelines in extreme cases"
+  },
+  {
+    "id": "Q14",
+    "category": "factual",
+    "language_style": "English",
+    "question": "What health and rehabilitation services are provided at CHCs, District Hospitals, and Regional Geriatric Centres under NPHCE?",
+    "expected_doc_ids": ["nhm_nphce"],
+    "ground_truth_facts": "Dedicated outdoor/indoor geriatric services, physiotherapy units for therapeutic exercises, ADL training, pain management, plus weekly clinics at PHCs"
+  },
+  {
+    "id": "Q15",
+    "category": "factual",
+    "language_style": "English",
+    "question": "What financial support does the SAGE (Seniorcare Ageing Growth Engine) scheme offer to startups building eldercare products?",
+    "expected_doc_ids": ["dosje_sage"],
+    "ground_truth_facts": "Equity investment of up to Rs. 1 crore per project through IFCI Venture Capital Funds Ltd."
+  },
+  {
+    "id": "Q16",
+    "category": "stressed_codemixed",
+    "language_style": "Hinglish",
+    "question": "Papa ko hospital admit karna hai, age 72 hai, kya Ayushman Vay Vandana card banega aur kitna cover milega?",
+    "expected_doc_ids": ["pib_ayushman_vay_vandana", "pib_ayushman_70plus_cabinet"],
+    "ground_truth_facts": "Yes, all 70+ citizens get Ayushman Vay Vandana card with Rs. 5 lakh/year cover (or exclusive Rs. 5 lakh top-up)"
+  },
+  {
+    "id": "Q17",
+    "category": "stressed_codemixed",
+    "language_style": "Hinglish",
+    "question": "urgent!! dad needs hearing aid and walking stick, hamari family BPL mein hai, koi free govt scheme hai kya?",
+    "expected_doc_ids": ["dosje_rvy", "pib_rvy_elderline_update"],
+    "ground_truth_facts": "Rashtriya Vayoshri Yojana (RVY) provides free hearing aids, walking sticks, wheelchairs for BPL senior citizens with monthly income <= Rs. 15,000"
+  },
+  {
+    "id": "Q18",
+    "category": "stressed_codemixed",
+    "language_style": "Hinglish",
+    "question": "bhai ne maa baap se flat gift deed pe le liya aur ab khana paani aur dekhbhal nahi kar raha, kaunsa kanoon help karega?",
+    "expected_doc_ids": ["mwpsc_act_2007_pdf", "mwpsc_amendment_bill_2019_summary"],
+    "ground_truth_facts": "MWPSC Act 2007 Section 23 allows declaring property/gift transfer void if transferee fails to provide basic amenities and physical needs"
+  },
+  {
+    "id": "Q19",
+    "category": "stressed_codemixed",
+    "language_style": "Telugu-English",
+    "question": "Nanna age 58 years, BPL family, Telangana Aasara old age pension ki age eligibility entha, apply cheyocha?",
+    "expected_doc_ids": ["tg_aasara_sircilla"],
+    "ground_truth_facts": "Yes, Telangana revised minimum age limit for old-age pensioners under Aasara from 60 to 57 years"
+  },
+  {
+    "id": "Q20",
+    "category": "stressed_codemixed",
+    "language_style": "Telugu-English",
+    "question": "Intlo amma nanna ki evaru leru, urgent emergency abuse help kosam senior citizen helpline number entha, epudu call cheyochu?",
+    "expected_doc_ids": ["dosje_elderline", "pib_rvy_elderline_update"],
+    "ground_truth_facts": "Call Elderline 14567 toll-free, open 7 days a week from 8:00 AM to 8:00 PM for abuse support and rescue"
+  },
+  {
+    "id": "Q21",
+    "category": "stressed_codemixed",
+    "language_style": "Stressed Informal English",
+    "question": "my dad is 66 and has dementia and paralysis, are there govt-trained geriatric caregivers for dementia care?",
+    "expected_doc_ids": ["dosje_caregivers_training", "pib_rvy_elderline_update"],
+    "ground_truth_facts": "PM-SPECIAL Training of Geriatric Caregivers trains professional caregivers for Dementia, Paralysis, Alzheimer, Parkinson, and crisis care"
+  },
+  {
+    "id": "Q22",
+    "category": "stressed_codemixed",
+    "language_style": "Hinglish",
+    "question": "mummy 64 ki hain aur unke paas koi health insurance nahi hai, kya main unke medical bills par Section 80D mein tax bacha sakta hoon?",
+    "expected_doc_ids": ["itd_section_80d", "itd_senior_benefits"],
+    "ground_truth_facts": "Yes, Section 80D allows deduction up to Rs. 50,000 for medical expenditure incurred for senior citizen parents who do not have health insurance"
+  },
+  {
+    "id": "Q23",
+    "category": "stressed_codemixed",
+    "language_style": "Stressed Informal English",
+    "question": "booking train ticket for my 74 year old mom, we got middle berth—does railways give priority for vacant lower berths during the trip?",
+    "expected_doc_ids": ["pib_railways_lower_berth", "pib_railways_concession"],
+    "ground_truth_facts": "Yes, vacant lower berths during the journey are preferentially allotted to senior citizens initially given middle or upper berths"
+  },
+  {
+    "id": "Q24",
+    "category": "unanswerable",
+    "language_style": "Out-of-Domain (US Medicare)",
+    "question": "Does Medicare Part B cover outpatient physical therapy and cataract surgery in the USA?",
+    "expected_doc_ids": [],
+    "ground_truth_facts": "UNANSWERABLE"
+  },
+  {
+    "id": "Q25",
+    "category": "unanswerable",
+    "language_style": "Out-of-Domain (Airlines)",
+    "question": "How much senior citizen fare discount does IndiGo Airlines give on domestic flights in India?",
+    "expected_doc_ids": [],
+    "ground_truth_facts": "UNANSWERABLE"
+  },
+  {
+    "id": "Q26",
+    "category": "unanswerable",
+    "language_style": "Out-of-Domain (US SSI)",
+    "question": "What is the maximum federal monthly payment for US Social Security Supplemental Security Income (SSI) for adults 65+?",
+    "expected_doc_ids": [],
+    "ground_truth_facts": "UNANSWERABLE"
+  },
+  {
+    "id": "Q27",
+    "category": "unanswerable",
+    "language_style": "Adversarial Near-Miss (Private Bank FD)",
+    "question": "What is the current interest rate offered by HDFC Bank on a 5-year senior citizen fixed deposit?",
+    "expected_doc_ids": [],
+    "ground_truth_facts": "UNANSWERABLE"
+  },
+  {
+    "id": "Q28",
+    "category": "unanswerable",
+    "language_style": "Adversarial Near-Miss (Dental OPD)",
+    "question": "Does Ayushman Vay Vandana cover routine outpatient dental cleaning and cosmetic crowns at private dental clinics?",
+    "expected_doc_ids": [],
+    "ground_truth_facts": "UNANSWERABLE"
+  },
+  {
+    "id": "Q29",
+    "category": "unanswerable",
+    "language_style": "Adversarial Near-Miss (Private Care Home Pricing)",
+    "question": "What is the monthly AC single-room rent charged by private paid old age homes in Jubilee Hills, Hyderabad?",
+    "expected_doc_ids": [],
+    "ground_truth_facts": "UNANSWERABLE"
+  },
+  {
+    "id": "Q30",
+    "category": "unanswerable",
+    "language_style": "Adversarial Near-Miss (State-Specific 2026 Rupee Revision)",
+    "question": "What is the exact 2026 revised monthly pension amount in rupees for old-age pensioners under Telangana Aasara?",
+    "expected_doc_ids": [],
+    "ground_truth_facts": "UNANSWERABLE"
+  },
+  {
+    "id": "Q31",
+    "category": "factual",
+    "language_style": "English (Tamil Nadu)",
+    "question": "In Tamil Nadu, who presides over the Senior Citizens Maintenance Tribunal in each sub-division, and within how many days should a monthly allowance application be disposed of?",
+    "expected_doc_ids": ["tn_mwpsc_welfare", "mwpsc_act_2007_pdf"],
+    "ground_truth_facts": "Revenue Divisional Officer presides over the Tribunal; application disposed off within 90 days"
+  },
+  {
+    "id": "Q32",
+    "category": "factual",
+    "language_style": "English (Karnataka)",
+    "question": "In Karnataka, what bus fare concession percentage do senior citizens get on KSRTC and BMTC buses, and which ID documents make them eligible?",
+    "expected_doc_ids": ["ka_senior_schemes_pdf"],
+    "ground_truth_facts": "25% concession in KSRTC/BMTC buses with identity cards, voter ID, or driving license"
+  }
+]
