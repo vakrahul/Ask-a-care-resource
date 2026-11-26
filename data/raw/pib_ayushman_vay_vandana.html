@@ -1,0 +1,1146 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head id="Head1"><title>
+	Press Release Page | Press Information Bureau
+</title><link href="css/style.css?v=1" rel="stylesheet" type="text/css" /><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><link rel="alternate stylesheet" href="css/change.css?v=1" media="screen" title="change" /><link rel="alternate stylesheet" href="css/green.css?v=1" media="screen" title="green" /><link rel="alternate stylesheet" href="css/yellow.css" media="screen" title="yellow" /><link rel="stylesheet" type="text/css" href="css/prtint.css" media="print" /><link rel="stylesheet" href="css/style3.1.css" type="text/css" /><link id="pibA11yCss" rel="stylesheet" href="/css/accessibility.css?v=7" type="text/css" />
+    <script type="text/javascript">
+        (function (d) {
+            var t = "";
+            try {
+                t = window.localStorage.getItem("pibStyle") || "";
+            } catch (e) {
+                t = "";
+            }
+            if (t === "orange") {
+                t = "yellow";
+            }
+            var c = t === "change" ? " pib-hc"
+                : t === "green" ? " pib-theme-green"
+                : t === "yellow" ? " pib-theme-yellow" : "";
+            d.documentElement.className += c + " pib-a11y-content";
+        }(document));
+    </script>
+
+    <script src="js/jquery.min.js" type="text/javascript"></script>
+    <script type="text/javascript" src="/js/accessibility.js?v=7"></script>
+
+    <script type="text/javascript">
+            $(document).ready(function () {
+                  function getParameterByName(name) {
+                        var url = window.location.href;
+                        name = name.replace(/[\[\]]/g, '\\$&');
+                        var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+                              results = regex.exec(url);
+                        if (!results) return null;
+                        if (!results[2]) return '';
+                        return decodeURIComponent(results[2].replace(/\+/g, ' '));
+                  }
+                  let prid = parseInt(getParameterByName('PRID'), 10);
+
+                  if (!isNaN(prid) && prid > 0) {
+                        $.ajax({
+                              type: "POST",
+                              url: "AjaxMethod.aspx/UpdatePRHitCount",
+                              async: false,
+                              data: JSON.stringify({ 'PermId': prid }),
+                              contentType: "application/json; charset=utf-8",
+                              dataType: "json",
+                              success: function (response) {
+                                    console.log(response);
+                              },
+                              error: function (error) {
+                                    console.log("Error in AJAX request", error);
+                              }
+                        });
+                  } else {
+                        console.log("Invalid parameters:", prid);
+                  }
+            });
+    </script>
+    <style type="text/css">
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #000;
+            color: #fff;
+            padding: 20px;
+        }
+
+        full-width {
+            width: 100%;
+        }
+
+        .logo-left, .logo-center, .countdown {
+            display: flex;
+            align-items: center;
+        }
+
+            .logo-left img, .logo-center img {
+                height: 70px;
+            }
+
+        .countdown {
+            text-align: center;
+            background-color: var(--dbim-text, #150202);
+            border-radius: 10px;
+            padding: 10px;
+            border: 2px solid grey;
+        }
+
+        .firstnumber {
+            color: #000000;
+            position: absolute;
+            top: 50px;
+            right: 90px;
+            font-size: 30px;
+        }
+
+        .secondnumber {
+            position: absolute;
+            color: #000000;
+            right: 45px;
+            top: 50px;
+            font-size: 30px;
+        }
+
+        .countdown .days {
+            font-size: 35px;
+            color: gold;
+        }
+
+        .countdown p {
+            margin: 0;
+        }
+
+        .countdown .text {
+            font-size: 16px;
+        }
+
+        a {
+            word-break: break-all;
+        }
+
+        iframe, img {
+            max-width: 100%;
+        }
+        .innner-page-main-about-us-content-right-part ul > li, .content-area ul > li {
+  /*list-style: none !important;*/
+}
+        /* === DBIM 3.0 Option 4 Separator Line & Reading Meta Styling === */
+        .pr-share--footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-top: 1px solid var(--dbim-border, #d1d5db);
+            padding-top: 16px;
+            margin-top: 24px;
+        }
+
+        .pr-share__left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .pr-reading-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            color: var(--dbim-text-secondary, #475569);
+            font-weight: 500;
+            white-space: nowrap;
+            margin-left: auto;
+        }
+
+        .pr-reading-meta__item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pr-reading-meta__divider {
+            color: var(--dbim-border, #cbd5e1);
+            font-weight: 300;
+        }
+
+        .pib-hc .pr-reading-meta,
+        .pib-hc .pr-reading-meta svg {
+            color: currentColor !important;
+        }
+
+        @media (max-width: 680px) {
+            .pr-share--footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .pr-reading-meta {
+                margin-left: 0;
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+
+        @media(max-width:1199px) {
+            .firstnumber {
+                top: 40px;
+                right: 72px;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 35px;
+                top: 40px;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:990px) {
+            .firstnumber {
+                top: 25px;
+                right: 54px;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 25px;
+                top: 25px;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:768px) {
+            .countdown, .days {
+                font-size: 12px !important;
+            }
+
+            .firstnumber {
+                top: 25%;
+                right: 8%;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 4.5%;
+                top: 25%;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:475px) {
+            .countdown, .days {
+                font-size: 10px !important;
+                top: 20%;
+            }
+
+            .bannerimgdiv {
+                padding: 0 !important;
+            }
+
+            .bannerimg {
+                width: 108% !important;
+            }
+        }
+    </style>
+    <script type="text/javascript">
+$(function () {
+    $("[id*=printPDF]").click(function () {
+        $("[id*=hfGridHtml]").val($("#PdfDiv").html());
+    });
+});
+$(function () {
+    $("[id*=printPDFEvent]").click(function () {
+        $("[id*=hfGridHtml]").val($("#PdfDiv").html());
+    });
+});
+</script>
+
+    <link id="pibConsentCss" href="/css/consent.css?v=8" rel="stylesheet" type="text/css" /><link id="pibFontsCss" href="/css/fonts-noto.css?v=6" rel="stylesheet" type="text/css" /><link id="pibDbimCss" href="/css/dbim.css?v=1120" rel="stylesheet" type="text/css" /><meta property="og:title" content="Advancing Universal and Inclusive Senior Care: Ayushman Vay Vandana Marks Two Years of Transforming Healthcare for Elderly Citizens" /><meta property="og:url" content="https://pib.gov.in/PressReleasePage.aspx?PRID=2330009" /><meta property="og:description" content="Driven by the continuous efforts and relentless dedication of the Government of India towards building an inclusive, accessible and world-class healthcare system, Ayushman Vay Vandana has successfully" /><meta property="og:image" content="https://static.pib.gov.in/WriteReadData/userfiles/image/2026/oct/image001_20261029153510_f79158.jpg" /><meta property="og:type" content="article" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://static.pib.gov.in/WriteReadData/userfiles/image/2026/oct/image001_20261029153510_f79158.jpg" />
+                                <script>!function(e){var n="https://s.go-mpulse.net/boomerang/";if("False"=="True")e.BOOMR_config=e.BOOMR_config||{},e.BOOMR_config.PageParams=e.BOOMR_config.PageParams||{},e.BOOMR_config.PageParams.pci=!0,n="https://s2.go-mpulse.net/boomerang/";if(window.BOOMR_API_key="C4E7H-KSCMC-422L4-W3EM5-U36MF",function(){function e(){if(!i){var e=document.createElement("script");e.id="boomr-scr-as",e.src=window.BOOMR.url,e.async=!0,o.parentNode.appendChild(e),i=!0}}function t(e){i=!0;var n,t,a,r,d=document,O=window;if(window.BOOMR.snippetMethod=e?"if":"i",t=function(e,n){var t=d.createElement("script");t.id=n||"boomr-if-as",t.src=window.BOOMR.url,BOOMR_lstart=(new Date).getTime(),e=e||d.body,e.appendChild(t)},!window.addEventListener&&window.attachEvent&&navigator.userAgent.match(/MSIE [67]\./))return window.BOOMR.snippetMethod="s",void t(o.parentNode,"boomr-async");a=document.createElement("IFRAME"),a.src="about:blank",a.title="",a.role="presentation",a.loading="eager",r=(a.frameElement||a).style,r.width=0,r.height=0,r.border=0,r.display="none",o.parentNode.appendChild(a);try{O=a.contentWindow,d=O.document.open()}catch(_){n=document.domain,a.src="javascript:var d=document.open();d.domain='"+n+"';void(0);",O=a.contentWindow,d=O.document.open()}if(n)d._boomrl=function(){this.domain=n,t()},d.write("<bo"+"dy onload='document._boomrl();'>");else if(O._boomrl=function(){t()},O.addEventListener)O.addEventListener("load",O._boomrl,!1);else if(O.attachEvent)O.attachEvent("onload",O._boomrl);d.close()}function a(e){window.BOOMR_onload=e&&e.timeStamp||(new Date).getTime()}if(!window.BOOMR||!window.BOOMR.version&&!window.BOOMR.snippetExecuted){window.BOOMR=window.BOOMR||{},window.BOOMR.snippetStart=(new Date).getTime(),window.BOOMR.snippetExecuted=!0,window.BOOMR.snippetVersion=12,window.BOOMR.url=n+"C4E7H-KSCMC-422L4-W3EM5-U36MF";var o=document.currentScript||document.getElementsByTagName("script")[0],i=!1,r=document.createElement("link");if(r.relList&&"function"==typeof r.relList.supports&&r.relList.supports("preload")&&"as"in r)window.BOOMR.snippetMethod="p",r.href=window.BOOMR.url,r.rel="preload",r.as="script",r.addEventListener("load",e),r.addEventListener("error",function(){t(!0)}),setTimeout(function(){if(!i)t(!0)},3e3),BOOMR_lstart=(new Date).getTime(),o.parentNode.appendChild(r);else t(!1);if(window.addEventListener)window.addEventListener("load",a,!1);else if(window.attachEvent)window.attachEvent("onload",a)}}(),"".length>0)if(e&&"performance"in e&&e.performance&&"function"==typeof e.performance.setResourceTimingBufferSize)e.performance.setResourceTimingBufferSize();!function(){if(BOOMR=e.BOOMR||{},BOOMR.plugins=BOOMR.plugins||{},!BOOMR.plugins.AK){var n=""=="true"?1:0,t="",a="m6wmxraxh5khw2yht6ia-f-46b7cd097-clientnsv4-s.akamaihd.net",o="false"=="true"?2:1,i={"ak.v":"41","ak.cp":"1825201","ak.ai":parseInt("1215205",10),"ak.ol":"0","ak.cr":23,"ak.ipv":4,"ak.proto":"http/1.1","ak.rid":"16059dac","ak.r":43829,"ak.a2":n,"ak.m":"dscb","ak.n":"ff","ak.cport":28361,"ak.gh":"23.63.84.76","ak.quicv":"","ak.tlsv":"tls1.3","ak.0rtt":"","ak.0rtt.ed":"","ak.csrc":"-","ak.acc":"bbr","ak.t":"1795661712","ak.ak":"hOBiQwZUYzCg5VSAfCLimQ==4ICoz7xLn0hCtidefc11VU+CUePssRXo6mTDVc8ipkq+S13nr32ij5HvhA2dwz1+y6e3D7RPACS+6/UQy5gW0ijP7LNlH1/9IPnL/37h89H2INTOmAm29QpPliDJ3cHf9/1NXnev3540Gxs0qNkrnjRvj4AnPDvmct10MlLjsRkr5a8NnUEKbJadZdP9nzlffePrH8GCU4R23Sw6BkGaX3n7SovrLrBm367/Y0bNMmUR2orP50cgHFlACodvXzIurkk8FSxC4ASc+ghVbv9X5oxds9YuJNezJSMIQbAdBCGGvOHxEFFXaNEFNinr8z6RCvro7odAQ4cnEJoBUUTe4HbsWUaoSEuUE1OwobKXKJeEvIoFZ33zQKwxv0cgTaQLyIoR/VHy1pqcYFyp5vIu8zpLDFEYnSGgaFy8r8E/wL0=","ak.pv":"9","ak.dpoabenc":"","ak.tf":o};if(""!==t)i["ak.ruds"]=t;var r={i:!1,av:function(n){var t="http.initiator";if(n&&(!n[t]||"spa_hard"===n[t]))i["ak.feo"]=void 0!==e.aFeoApplied?1:0,BOOMR.addVar(i)},rv:function(){var e=["ak.cport","ak.cr","ak.csrc","ak.gh","ak.ipv","ak.m","ak.n","ak.ol","ak.proto","ak.quicv","ak.tlsv","ak.0rtt","ak.0rtt.ed","ak.r","ak.acc","ak.t","ak.tf"];BOOMR.removeVar(e)}};BOOMR.plugins.AK={akVars:i,akDNSPreFetchDomain:a,init:function(){if(!r.i){var e=BOOMR.subscribe;e("before_beacon",r.av,null,null),e("onbeacon",r.rv,null,null),r.i=!0}return this},is_complete:function(){return!0}}}}()}(window);</script></head>
+<body>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"
+     style="position:absolute;width:0;height:0;overflow:hidden" id="dbim-icon-sprite">
+    <defs>
+        <symbol id="icon-angle-double-left" viewBox="0 0 24 24"><path d="M11.6 4.6 4.2 12l7.4 7.4 2.2-2.2L8.6 12l5.2-5.2z"/><path d="M19 4.6 11.6 12 19 19.4l2.2-2.2L16 12l5.2-5.2z"/></symbol>
+        <symbol id="icon-angle-double-right" viewBox="0 0 24 24"><path d="M12.4 4.6 10.2 6.8 15.4 12l-5.2 5.2 2.2 2.2L19.8 12z"/><path d="M5 4.6 2.8 6.8 8 12l-5.2 5.2L5 19.4 12.4 12z"/></symbol>
+        <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="M20.8 10.6H9.6v2.8h11.2z"/><path d="M10.8 5.6 3.2 12l7.6 6.4z"/></symbol>
+        <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M3.2 10.6h11.2v2.8H3.2z"/><path d="M13.2 5.6 20.8 12l-7.6 6.4z"/></symbol>
+        <symbol id="icon-blogger" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6.4 2.4h11.2a4 4 0 0 1 4 4v11.2a4 4 0 0 1-4 4H6.4a4 4 0 0 1-4-4V6.4a4 4 0 0 1 4-4zm2.8 5.2a2 2 0 0 0 0 4h2.4a2 2 0 0 0 0-4zm0 5.6a2 2 0 0 0 0 4h5.6a2 2 0 0 0 0-4z"/></symbol>
+        <symbol id="icon-calendar" viewBox="0 0 24 24"><path d="M7.6 2.4H10v2.4H7.6z"/><path d="M14 2.4h2.4v2.4H14z"/><path fill-rule="evenodd" d="M4 4.8h16a1.6 1.6 0 0 1 1.6 1.6v13.2a1.6 1.6 0 0 1-1.6 1.6H4a1.6 1.6 0 0 1-1.6-1.6V6.4A1.6 1.6 0 0 1 4 4.8zm.4 5.6v8.4h15.2v-8.4z"/><path d="M6.4 12.4h3.2v3.2H6.4z"/></symbol>
+        <symbol id="icon-chevron-left" viewBox="0 0 24 24"><path d="M15.4 4.6 8 12l7.4 7.4 2.2-2.2L12.4 12l5.2-5.2z"/></symbol>
+        <symbol id="icon-chevron-right" viewBox="0 0 24 24"><path d="M8.6 4.6 6.4 6.8 11.6 12l-5.2 5.2 2.2 2.2L16 12z"/></symbol>
+        <symbol id="icon-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/></symbol>
+        <symbol id="icon-download" viewBox="0 0 24 24"><path d="M10.8 3h2.4v7.6h3.4L12 16.6l-4.6-6h3.4z"/><path d="M4 17.2h2.4v2.4h11.2v-2.4H20v3.2a1.4 1.4 0 0 1-1.4 1.4H5.4A1.4 1.4 0 0 1 4 20.4z"/></symbol>
+        <symbol id="icon-facebook" viewBox="0 0 24 24"><path d="M13.6 21.6v-8.4h2.8l.42-3.3h-3.22V7.8c0-.95.27-1.6 1.64-1.6h1.74V3.26a23 23 0 0 0-2.54-.13c-2.5 0-4.22 1.53-4.22 4.34v2.43H7.4v3.3h2.82v8.4z"/></symbol>
+        <symbol id="icon-fact-check" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4 3.6 5.6v6.2c0 4.6 3.4 8.6 8.4 9.8 5-1.2 8.4-5.2 8.4-9.8V5.6zm-1 13.2-3.6-3.6 1.7-1.7 1.9 1.9 4.5-4.5 1.7 1.7z"/></symbol>
+        <symbol id="icon-hashtag" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8.8 3h2.4l-1 6h3.2l1-6h2.4l-1 6h3.4v2.4h-3.8l-.6 3.2h3.6V17h-4l-1 5h-2.4l1-5h-3.2l-1 5H5.4l1-5H3V14.6h3.8l.6-3.2H3.8V9h4zm.6 8.4-.6 3.2h3.2l.6-3.2z"/></symbol>
+        <symbol id="icon-home" viewBox="0 0 24 24"><path d="M12 3.4 2.8 11.6h2.4v8.4a1 1 0 0 0 1 1h3.3v-5.4h5v5.4h3.3a1 1 0 0 0 1-1v-8.4h2.4z"/></symbol>
+        <symbol id="icon-instagram" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.6 2.4h8.8a5.2 5.2 0 0 1 5.2 5.2v8.8a5.2 5.2 0 0 1-5.2 5.2H7.6a5.2 5.2 0 0 1-5.2-5.2V7.6a5.2 5.2 0 0 1 5.2-5.2zm0 2.4a2.8 2.8 0 0 0-2.8 2.8v8.8a2.8 2.8 0 0 0 2.8 2.8h8.8a2.8 2.8 0 0 0 2.8-2.8V7.6a2.8 2.8 0 0 0-2.8-2.8z"/><path fill-rule="evenodd" d="M12 6.8a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4zm0 2.4a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6z"/><circle cx="17.3" cy="6.7" r="1.3"/></symbol>
+        <symbol id="icon-linkedin" viewBox="0 0 24 24"><path d="M4.8 8.8h3.6v12H4.8z"/><circle cx="6.6" cy="5.4" r="2.1"/><path d="M10.8 8.8h3.45v1.65h.05c.48-.9 1.65-1.85 3.4-1.85 3.63 0 4.3 2.35 4.3 5.4v6.6h-3.6v-5.85c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1v5.95h-3.6z"/></symbol>
+        <symbol id="icon-mail" viewBox="0 0 24 24"><path d="M2.4 7.6v9.2a1.6 1.6 0 0 0 1.6 1.6h16a1.6 1.6 0 0 0 1.6-1.6V7.6L12 14z"/><path d="M21.2 5.4H2.8L12 11.8z"/></symbol>
+        <symbol id="icon-mail-open" viewBox="0 0 24 24"><path d="M2.4 9.8h19.2v9.6A1.6 1.6 0 0 1 20 21H4a1.6 1.6 0 0 1-1.6-1.6z"/><path d="M12 2.6 21.6 9.2h-3.8L12 5.3 6.2 9.2H2.4z"/><path d="m3.9 11.2 8.1 5.4 8.1-5.4 1.5 1.3-9.6 6.4-9.6-6.4z"/></symbol>
+        <symbol id="icon-map-marker" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4a7 7 0 0 0-7 7c0 5.2 7 12.2 7 12.2s7-7 7-12.2a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></symbol>
+        <symbol id="icon-newspaper" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.8 4.4h14.8v15.2H2.8zm2 2v11.2h10.8V6.4z"/><path d="M6 7.6h8.4v1.6H6z"/><path d="M6 10.8h8.4v1.6H6z"/><path d="M6 14h5.2v1.6H6z"/><path d="M18.4 8.4h2.8v9.6a1.4 1.4 0 0 1-2.8 0z"/></symbol>
+        <symbol id="icon-pause" viewBox="0 0 24 24"><rect x="7.4" y="4" width="3.6" height="16" rx="0.9"/><rect x="13" y="4" width="3.6" height="16" rx="0.9"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="M8 4.5v15l12-7.5z"/></symbol>
+        <symbol id="icon-picture" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.4 5.2h19.2v13.6H2.4zm2 2v9.6h15.2V7.2z"/><path d="M5.6 16.4 10 11l2.6 3 2-2.2 4 4.6z"/><circle cx="8" cy="10.4" r="1.5"/></symbol>
+        <symbol id="icon-press-conference" viewBox="0 0 24 24"><circle cx="12" cy="5.2" r="2.6"/><path d="M7.6 12.2a4.4 4.4 0 0 1 8.8 0z"/><circle cx="4.9" cy="9.6" r="2.2"/><path d="M1.8 15.2a3.1 3.1 0 0 1 6.2 0z"/><circle cx="19.1" cy="9.6" r="2.2"/><path d="M16 15.2a3.1 3.1 0 0 1 6.2 0z"/><path d="M6.6 13.6h10.8l2.2 7.8H4.4z"/></symbol>
+        <symbol id="icon-print" viewBox="0 0 24 24"><path d="M6.4 2.8h11.2v4.4H6.4z"/><path d="M4 8.4h16a1.6 1.6 0 0 1 1.6 1.6v5.6a1.6 1.6 0 0 1-1.6 1.6h-1.6v-2.8H6v2.8H4a1.6 1.6 0 0 1-1.6-1.6V10A1.6 1.6 0 0 1 4 8.4z"/><path d="M7.2 15.6h9.6v5.6H7.2z"/></symbol>
+        <symbol id="icon-rss" viewBox="0 0 24 24"><circle cx="4.8" cy="19.2" r="2.4"/><path d="M2.4 11.2v3.2a6.4 6.4 0 0 1 6.4 6.4H12A9.6 9.6 0 0 0 2.4 11.2z"/><path d="M2.4 4.8V8A13.6 13.6 0 0 1 16 21.6h3.2A16.8 16.8 0 0 0 2.4 4.8z"/></symbol>
+        <symbol id="icon-search-plus" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10 2.8a7.2 7.2 0 1 0 0 14.4 7.2 7.2 0 0 0 0-14.4zm0 2.4a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6z"/><path d="M15.3 14.6 21.2 20.5l-1.5 1.5-5.9-5.9z"/><path d="M9.2 6.8h1.6v2.4h2.4v1.6h-2.4v2.4H9.2v-2.4H6.8V9.2h2.4z"/></symbol>
+        <symbol id="icon-share" viewBox="0 0 24 24"><circle cx="18" cy="5.6" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="18.4" r="3"/><path d="M8.3 10.9 15.7 7.2l.9 1.8-7.4 3.7z"/><path d="M9.2 13.1 16.6 16.8l-.9 1.8-7.4-3.7z"/></symbol>
+        <symbol id="icon-twitter" viewBox="0 0 24 24"><path d="M4.2 3h4.3l11.3 18h-4.3z"/><path d="M19.3 3h-2.6L4.2 21h2.6z"/></symbol>
+        <symbol id="icon-university" viewBox="0 0 24 24"><path d="M12 2.4 21.6 7.2v1.6H2.4V7.2z"/><path d="M4.8 10.4h2.4v8H4.8z"/><path d="M9.2 10.4h2.4v8H9.2z"/><path d="M13.4 10.4h2.4v8h-2.4z"/><path d="M17.6 10.4H20v8h-2.4z"/><path d="M3.2 19.8h17.6v1.8H3.2z"/></symbol>
+        <symbol id="icon-volume-up" viewBox="0 0 24 24"><path d="M3.2 9.2h3.3l5-4.2v14l-5-4.2H3.2z"/><path d="M14.6 8.4a5 5 0 0 1 0 7.2l1.6 1.6a7.2 7.2 0 0 0 0-10.4z"/><path d="M17.4 5.6a8.8 8.8 0 0 1 0 12.8l1.5 1.5a10.9 10.9 0 0 0 0-15.8z"/></symbol>
+        <symbol id="icon-whatsapp" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4a9.5 9.5 0 0 0-8.1 14.5L2.4 21.6l4.8-1.4A9.5 9.5 0 1 0 12 2.4zm0 2.2a7.3 7.3 0 1 1-3.8 13.5l-.4-.2-2.6.7.7-2.5-.3-.4A7.3 7.3 0 0 1 12 4.6z"/><path d="M9.4 7.8c-.2-.5-.4-.5-.6-.5h-.5a1 1 0 0 0-.7.3c-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.8 4.3 3.8 2.1.8 2.6.7 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3-1.6-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6 6 0 0 1-1.8-1.1 6.6 6.6 0 0 1-1.2-1.6c-.1-.2 0-.4.1-.5l.4-.5.3-.5v-.5z"/></symbol>
+        <symbol id="icon-youtube" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8zM10.2 15.1V8.9l5.1 3.1z"/></symbol>
+    </defs>
+</svg>
+
+    <form method="post" action="./PressReleasePage.aspx?PRID=2330009&amp;reg=48&amp;lang=2" id="form1">
+<div class="aspNetHidden">
+<input type="hidden" name="sc_HiddenField" id="sc_HiddenField" value="" />
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['form1'];
+if (!theForm) {
+    theForm = document.form1;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZPQet1wIx1Q48y3xJY2k25Y7qxH5RrQ9qQcN-OiTC9guZtri9w2&amp;t=639191042600000000" type="text/javascript"></script>
+
+
+<script src="/ScriptResource.axd?d=x6wALODbMJK5e0eRC_p1LdIxBJXt0U_WW5GWfJqHAqo6frgCmGRfEywglicTersO2OKrFhK1gAIp0Wk2al2YrpdR3uWqH6f4nfjBsCyRUfTUUVmb0&amp;t=ffffffffecf8d3f2" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=P5lTttoqSeZXoYRLQMIScH645UK3RD852IErF2548Wz9Ssv0rLjB4fhVKnHcMpqkaMHpNAGOeWY02Lf4aBYN9-dVBme_SNK5KJwmFQNpMixYDZ7M0&amp;t=ffffffffecf8d3f2" type="text/javascript"></script>
+<script src="/PressReleasePage.aspx?_TSM_HiddenField_=sc_HiddenField&amp;_TSM_CombinedScripts_=%3b%3bAjaxControlToolkit%2c+Version%3d3.5.7.123%2c+Culture%3dneutral%2c+PublicKeyToken%3d28f01b0e84b6d53e%3aen-US%3a5a4df314-b4a2-4da2-a207-9284f1b1e96c%3ade1feab2%3af2c8e708%3a8613aea7%3af9cec9bc%3a3202a5a2%3aab09e3fe%3a87104b7c%3a720a52bf%3a589eaa30%3aa67c2700%3abe6fb298" type="text/javascript"></script>
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="59B53027" />
+	<input type="hidden" name="__VIEWSTATEENCRYPTED" id="__VIEWSTATEENCRYPTED" value="" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="OatiOhsv1ylhx7rZ5Ze1zu7NHdIgL3/e0mZAFWXCh8x0f6Wf1ebCDjJxAeEaIQZyTywmC6auI7ca4S4OJe38sOmJlpEsJ63g2oufFp2qcgoDbjRR7e8w8yP061ip5cgBAJyA3mj9DfT9SU8NTVrEDqhYEEdytu+AM69NU4kdiRj27E9rbWMlTsaI+fQhIfodCzvIHjqRoIuZRx2glMx4BA4vPR0nIEPsQCdzB2gYyPEjNKLPxfjv02fzMpXhIlbTTCN2NSBKEsJHgtmda6ZiJZtJzhA=" />
+</div>
+        
+        <div id="templateCss"></div>
+        <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('sc', 'form1', ['tupdate12','update12'], [], [], 90, '');
+//]]>
+</script>
+
+        <input type="hidden" name="hfGridHtml" id="hfGridHtml" />
+        <div class="container" style='margin-bottom: 50px;'>
+            <div id="accessories">
+                
+                <div class="pull-right" style="display: flex">
+                    <div id="voll"></div>
+                    <div id="vollDT"></div>
+                    
+
+<span class="print-icons">
+<input type="image" name="Print1$print" id="Print1_print" aria-label="Print" src="images/printer_icon.png" alt="print page button" style="padding: 5px 10px 5px 10px;" />
+</span>
+                </div>
+            </div>
+            <input type="hidden" name="hydpermid" id="hydpermid" value="2330009" />
+            
+
+            <div class="innner-page-main-about-us-content-right-part">
+                <div id="MinistryName" class="MinistryNameSubhead text-center">
+                    Ministry of Health and Family Welfare
+                </div>
+                <div id="lg_g"><div class='log_oo'>  <img src='https://static.pib.gov.in/WriteReadData/specificdocs/photo/2026/sep/ph_9768_20260902_10000501.png' alt='azadi ka amrit mahotsav' /> </div></div>
+
+                <div class="text-center event-heading-background">
+                    
+                    <h1 id="Titleh2">
+                        Advancing Universal and Inclusive Senior Care: Ayushman Vay Vandana Marks Two Years of Transforming Healthcare for Elderly Citizens
+                    </h1>
+                    <h3 id="Subtitleh3">
+                        <span id="ltrSubtitle"><br/>6 Crore Senior Citizens Aged 70 Years and Above Empowered with Dignified, Cashless Healthcare Coverage, Irrespective of Socio-Economic Status<br/><br/>Ayushman Vay Vandana Provided 23.46 Lakh Hospital Admissions Valued at ₹5,668.80 Crore in Two Years<br/><br/>From Cataract Surgery to Cardiac Care: Ayushman Vay Vandana Facilitates Access to Cashless Hospital Treatment for Senior Citizens Aged 70 Years and Above&#160;<br/><br/>Transforming Senior Cardiac Care: Over ₹649 Crore Sanctioned for Advanced Heart Interventions</span>
+                    </h3>
+                    
+                    
+                </div>
+
+                
+                
+
+                <div id="PrDateTime" class="ReleaseDateSubHeaddateTime text-center pt20">
+                    Posted On:
+                              29 OCT 2026 3:33PM by PIB Delhi
+                </div>
+                
+                <div class='pt20'>
+                </div>
+                <input type="hidden" name="hydphotoUrl" id="hydphotoUrl" />
+                
+
+                <!-- Release content wrapper for client-side zero-reflow word count -->
+                <div id="pibReleaseBody">
+                    <p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Driven by the continuous efforts and relentless dedication of the Government of India towards building an inclusive, accessible and world-class healthcare system, Ayushman Vay Vandana has successfully completed two years today. Launched by the Hon&rsquo;ble Prime Minister on 29<sup>th</sup> October 2024, this transformative initiative extends the benefits of the landmark Ayushman Bharat- Pradhan Mantri Jan Arogya Yojana (AB PM-JAY) to every citizen aged 70 years and above, irrespective of their socio-economic status.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Implemented by the National Health Authority (NHA) under the aegis of the Ministry of Health and Family Welfare, the initiative marks an important step towards extending health coverage and strengthening financial protection for approximately 6 crore senior citizens, belonging to around 4.5 crore families, across the country.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Under Ayushman Vay Vandana, all senior citizens aged 70 years and above are eligible for health coverage of up to ₹5 lakh per family per year for secondary and tertiary care hospitalisation.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">For senior citizens aged 70 years and above, belonging to families already covered under AB PM-JAY, an additional top-up cover of up to ₹5 lakh per year is available exclusively for themselves, separate from the cover available to other family members below 70 years of age. This provision extends the scheme&rsquo;s financial protection to eligible senior citizens aged 70 years and above, while preserving the coverage available to other family members.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:center"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><img src="https://static.pib.gov.in/WriteReadData/userfiles/image/2026/oct/image001_20261029153510_f79158.jpg" style="height:744px; width:596px" /></span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">As on 20 October 2026, the initiative has recorded <strong>23.46 lakh authorised hospital admissions</strong>, reflecting the utilisation of hospital services by eligible senior citizens aged 70 years and above, under the scheme. The total value of these admissions stands at <strong>₹5,668.80 crore</strong>, representing the value of hospital care authorised under the scheme.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Cataract surgery is the most frequently availed procedure, with 4.71 lakh treatments constituting approximately 20.1 per cent of all authorised treatments. The volume of these procedures indicates that the initiative is addressing a long-standing gap in access to eye care among the elderly.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Chronic haemodialysis ranks next, with approximately 2.90 lakh treatments, providing sustained support to beneficiaries who require regular hospital-based care for kidney disease.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">In terms of authorised value,<strong> Percutaneous Transluminal Coronary Angioplasty (PTCA) accounts for the largest share, at approximately ₹649 crore</strong>. This underlines the role of the initiative in safeguarding beneficiaries against the high cost of specialised cardiac care.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Other prominent treatment categories include total knee replacement, management of acute exacerbation of Chronic Obstructive Pulmonary Disease (COPD), acute febrile illness, and acute kidney injury and renal failure. Taken together, these procedures span the continuum of hospital care, from routine surgical interventions to the management of complex and critical conditions.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Speaking on the occasion, Dr. Sunil Kumar Barnwal, CEO, National Health Authority, said, &ldquo;Ayushman Vay Vandana embodies our commitment to ensuring that senior citizens aged 70 years and above, can access healthcare with dignity, security and peace of mind. By extending AB PM-JAY coverage to all eligible citizens aged 70 years and above, irrespective of socio-economic status, the initiative strengthens financial protection for the elderly families. It is an important step towards building a more inclusive healthcare system that recognises the needs of our senior citizens and ensures that financial constraints do not stand in the way of essential hospital care.&rdquo;</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">By extending the benefits of AB PM-JAY to all eligible senior citizens, irrespective of socio-economic status, Ayushman Vay Vandana reinforces the commitment of the Government of India to inclusive healthcare and financial protection in old age. As the initiative enters its third year, it will continue to widen the reach of publicly funded health coverage and to reduce the financial burden of hospitalisation on senior citizens and their families.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:center"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">***</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><span style="color:black">SR</span></strong></span></span></p>
+
+<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><span style="color:black">HFW/</span>Ayushman Vay Vandana Completes Two Years/<span style="color:black">29<sup>th</sup> October2026/1</span></strong></span></span></p>
+
+                </div>
+
+                <div id="reel_pic">
+                </div>
+
+                <br />
+                <span id="ReleaseId">(Release ID: 2330009)</span>
+                <span id="lblViews">Visitor Counter : 1894</span>
+                <div>
+                    
+                </div>
+                
+
+                <span id="lblRefPhoto"></span>
+
+                <div class="BackgroundRelease">
+                    
+                </div>
+                <div>
+                    
+                </div>
+                <div class="ReleaseLang">Read this release in: 
+                
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2330048' target="_blank">
+                            Urdu </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2330113' target="_blank">
+                            हिन्दी </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2330459' target="_blank">
+                            Punjabi </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2330188' target="_blank">
+                            Tamil </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2330112' target="_blank">
+                            Kannada </a>
+                    
+                </div>
+
+                
+                
+
+                <div class="RelTag">
+                    <ul>
+                        
+                    </ul>
+                </div>
+                <div class="clear">
+                </div>
+
+                <!-- DBIM 3.0 Option 4: Separator Line with Left Share Rail & Right Reading Metrics -->
+                <div class="pr-share pr-share--footer" role="region" aria-label="Share and reading details">
+                    <div class="pr-share__left">
+                        <span class="pr-share__label" aria-hidden="true">Share</span>
+                        <ul class="pr-share__list">
+                            <li><a class="pr-share__btn pr-share__btn--facebook"
+                                href="https://www.facebook.com/sharer/sharer.php?u=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2330009"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on Facebook">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-facebook" xlink:href="#icon-facebook"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--twitter"
+                                href="https://twitter.com/intent/tweet?url=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2330009"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on X">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-twitter" xlink:href="#icon-twitter"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--whatsapp"
+                                href="https://api.whatsapp.com/send?text=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2330009"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on WhatsApp">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-whatsapp" xlink:href="#icon-whatsapp"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--linkedin"
+                                href="https://www.linkedin.com/sharing/share-offsite/?url=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2330009"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on LinkedIn">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-linkedin" xlink:href="#icon-linkedin"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--mail"
+                                href="mailto:?subject=Press+release+from+PIB&amp;body=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2330009"
+                                aria-label="Share by email">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-mail" xlink:href="#icon-mail"></use>
+                                </svg>
+                            </a></li>
+                        </ul>
+                    </div>
+                    <div class="pr-reading-meta" id="prReadingMeta" aria-label="Reading statistics">
+                        <span class="pr-reading-meta__item">
+                            <!-- Modern Document / Word Count Icon -->
+                            <svg class="pr-reading-meta__icon" width="18" height="18" viewbox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5" />
+                                <path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" />
+                            </svg>
+                            <span id="prWordCount">-- words</span>
+                        </span>
+
+                        <span class="pr-reading-meta__divider" aria-hidden="true">|</span>
+
+                        <span class="pr-reading-meta__item">
+                            <!-- Modern Precision Clock / Read Time Icon -->
+                            <svg class="pr-reading-meta__icon" width="18" height="18" viewbox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z" />
+                                <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0" />
+                            </svg>
+                            <span id="prReadTime">-- min read</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div id="RelLink" class="RelLink">
+                    <ul>
+                        
+                    </ul>
+                </div>
+                <center>
+                    
+                </center>
+            </div>
+
+            <div id="update12">
+	
+                    
+                    <input type="hidden" name="Hidden" id="Hidden" />
+                    <div id="P_CategoryManagement" class="ModalWindow" style="border-width:0px;height:60%;width:60%;overflow:auto;display: none">
+		
+                        <div>
+                            <input type="image" name="btnClose" id="btnClose" src="images/close_flat_icon.png" />
+                        </div>
+                        <div id="description">
+                        </div>
+                        <div class="text-center">
+                            <h2>
+                                
+                                <br>
+                                
+                            </h2>
+                        </div>
+                        <br />
+                        <div class="clear">
+                        </div>
+                        
+                    
+	</div>
+                
+</div>
+        </div>
+
+        <div id="PdfDiv" style="display: none;">
+            <table width="100%">
+                <tr>
+                    <td style="font-weight: 200; text-align: center">
+                        Ministry of Health and Family Welfare
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: center; font-size: 30px;">
+                            Advancing Universal and Inclusive Senior Care: Ayushman Vay Vandana Marks Two Years of Transforming Healthcare for Elderly Citizens
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: center; font-size: 30px;">
+                            <div style='height:30px;width:100%;'></div>6 Crore Senior Citizens Aged 70 Years and Above Empowered with Dignified, Cashless Healthcare Coverage, Irrespective of Socio-Economic Status<div style='height:30px;width:100%;'></div><div style='height:30px;width:100%;'></div>Ayushman Vay Vandana Provided 23.46 Lakh Hospital Admissions Valued at ₹5,668.80 Crore in Two Years<div style='height:30px;width:100%;'></div><div style='height:30px;width:100%;'></div>From Cataract Surgery to Cardiac Care: Ayushman Vay Vandana Facilitates Access to Cashless Hospital Treatment for Senior Citizens Aged 70 Years and Above&#160;<div style='height:30px;width:100%;'></div><div style='height:30px;width:100%;'></div>Transforming Senior Cardiac Care: Over ₹649 Crore Sanctioned for Advanced Heart Interventions
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="text-align: center; font-size: 14px;">
+                            Posted On:
+                                          29 OCT 2026 3:33PM by PIB Delhi
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: left; font-size: 16px;">
+                            <p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Driven by the continuous efforts and relentless dedication of the Government of India towards building an inclusive, accessible and world-class healthcare system, Ayushman Vay Vandana has successfully completed two years today. Launched by the Hon&rsquo;ble Prime Minister on 29<sup>th</sup> October 2024, this transformative initiative extends the benefits of the landmark Ayushman Bharat- Pradhan Mantri Jan Arogya Yojana (AB PM-JAY) to every citizen aged 70 years and above, irrespective of their socio-economic status.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Implemented by the National Health Authority (NHA) under the aegis of the Ministry of Health and Family Welfare, the initiative marks an important step towards extending health coverage and strengthening financial protection for approximately 6 crore senior citizens, belonging to around 4.5 crore families, across the country.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Under Ayushman Vay Vandana, all senior citizens aged 70 years and above are eligible for health coverage of up to ₹5 lakh per family per year for secondary and tertiary care hospitalisation.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">For senior citizens aged 70 years and above, belonging to families already covered under AB PM-JAY, an additional top-up cover of up to ₹5 lakh per year is available exclusively for themselves, separate from the cover available to other family members below 70 years of age. This provision extends the scheme&rsquo;s financial protection to eligible senior citizens aged 70 years and above, while preserving the coverage available to other family members.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:center"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><img src="https://static.pib.gov.in/WriteReadData/userfiles/image/2026/oct/image001_20261029153510_f79158.jpg" style="height:744px; width:596px" /></span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">As on 20 October 2026, the initiative has recorded <strong>23.46 lakh authorised hospital admissions</strong>, reflecting the utilisation of hospital services by eligible senior citizens aged 70 years and above, under the scheme. The total value of these admissions stands at <strong>₹5,668.80 crore</strong>, representing the value of hospital care authorised under the scheme.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Cataract surgery is the most frequently availed procedure, with 4.71 lakh treatments constituting approximately 20.1 per cent of all authorised treatments. The volume of these procedures indicates that the initiative is addressing a long-standing gap in access to eye care among the elderly.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Chronic haemodialysis ranks next, with approximately 2.90 lakh treatments, providing sustained support to beneficiaries who require regular hospital-based care for kidney disease.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">In terms of authorised value,<strong> Percutaneous Transluminal Coronary Angioplasty (PTCA) accounts for the largest share, at approximately ₹649 crore</strong>. This underlines the role of the initiative in safeguarding beneficiaries against the high cost of specialised cardiac care.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Other prominent treatment categories include total knee replacement, management of acute exacerbation of Chronic Obstructive Pulmonary Disease (COPD), acute febrile illness, and acute kidney injury and renal failure. Taken together, these procedures span the continuum of hospital care, from routine surgical interventions to the management of complex and critical conditions.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Speaking on the occasion, Dr. Sunil Kumar Barnwal, CEO, National Health Authority, said, &ldquo;Ayushman Vay Vandana embodies our commitment to ensuring that senior citizens aged 70 years and above, can access healthcare with dignity, security and peace of mind. By extending AB PM-JAY coverage to all eligible citizens aged 70 years and above, irrespective of socio-economic status, the initiative strengthens financial protection for the elderly families. It is an important step towards building a more inclusive healthcare system that recognises the needs of our senior citizens and ensures that financial constraints do not stand in the way of essential hospital care.&rdquo;</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">By extending the benefits of AB PM-JAY to all eligible senior citizens, irrespective of socio-economic status, Ayushman Vay Vandana reinforces the commitment of the Government of India to inclusive healthcare and financial protection in old age. As the initiative enters its third year, it will continue to widen the reach of publicly funded health coverage and to reduce the financial burden of hospitalisation on senior citizens and their families.</span></span></p>
+
+<p style="margin-left:0cm; margin-right:0cm; text-align:center"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">***</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><span style="color:black">SR</span></strong></span></span></p>
+
+<p><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong><span style="color:black">HFW/</span>Ayushman Vay Vandana Completes Two Years/<span style="color:black">29<sup>th</sup> October2026/1</span></strong></span></span></p>
+
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 100; text-align: left; font-size: 16px;">
+                            (Release ID: 2330009)
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 200; text-align: center; font-size: 24px;"></td>
+                </tr>
+            </table>
+        </div>
+        <div class="clearfix">
+        </div>
+
+        <div class="section1">
+            <div id="frst_t">
+                <div id="arr_rm"><div class='sticky-social_mb'><ul class='social_mb'><a href='http://www.facebook.com/share.php?u=https://pib.gov.in/PressReleasePage.aspx?PRID=2330009' target='_blank'><li class='fb_b'   ></li></a><a href='https://twitter.com/intent/tweet?url=https://pib.gov.in/PressReleasePage.aspx?PRID=2330009&text=Advancing Universal and Inclusive Senior Care: Ayushman Vay Vandana Marks Two Years of Transforming Healthcare for Elderly Citizens' target='_blank'><li class='twitter_r'  > </li></a><a href='https://api.whatsapp.com/send?text=https://pib.gov.in/PressReleasePage.aspx?PRID=2330009' target='_blank'><li class='whatsapp_r'  ></li></a><a href='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=&su=Advancing Universal and Inclusive Senior Care: Ayushman Vay Vandana Marks Two Years of Transforming Healthcare for Elderly Citizens&body=https://pib.gov.in/PressReleasePage.aspx?PRID=2330009&ui=2&tf=1&pli=1' title='Share by Email' target='_blank'><li class='fa-envelope_r' ></li></a><a href='https://www.linkedin.com/shareArticle?mini=true&url=https://pib.gov.in/PressReleasePage.aspx?PRID=2330009&title=Advancing Universal and Inclusive Senior Care: Ayushman Vay Vandana Marks Two Years of Transforming Healthcare for Elderly Citizens&summary=My%20favorite%20developer%20program&source=LinkedIn' target='_blank'><li class='fa-linkedin_r'  ></li></a></ul></div></div>
+            </div>
+            <div id="second_t">
+                <div id="sndr_rm"><div class='sticky-social'><ul class='social'><a href='http://www.facebook.com/share.php?u=https://pib.gov.in/PressReleasePage.aspx?PRID=2330009' target='_blank'><li class='fb_b'   ></li></a><a href='https://twitter.com/intent/tweet?url=https://pib.gov.in/PressReleasePage.aspx?PRID=2330009&text=Advancing Universal and Inclusive Senior Care: Ayushman Vay Vandana Marks Two Years of Transforming Healthcare for Elderly Citizens' target='_blank'><li class='twitter_r'  > </li></a><a href='https://api.whatsapp.com/send?text=https://pib.gov.in/PressReleasePage.aspx?PRID=2330009' target='_blank'><li class='whatsapp_r'  ></li></a><a href='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=&su=Advancing Universal and Inclusive Senior Care: Ayushman Vay Vandana Marks Two Years of Transforming Healthcare for Elderly Citizens&body=https://pib.gov.in/PressReleasePage.aspx?PRID=2330009&ui=2&tf=1&pli=1' title='Share by Email' target='_blank'><li class='fa-envelope_r' ></li></a><a href='https://www.linkedin.com/shareArticle?mini=true&url=https://pib.gov.in/PressReleasePage.aspx?PRID=2330009&title=Advancing Universal and Inclusive Senior Care: Ayushman Vay Vandana Marks Two Years of Transforming Healthcare for Elderly Citizens&summary=My%20favorite%20developer%20program&source=LinkedIn' target='_blank'><li class='fa-linkedin_r'  ></li></a></ul></div></div>
+            </div>
+        </div>
+        <input type="hidden" name="ltrTitlee" id="ltrTitlee" value="Advancing Universal and Inclusive Senior Care: Ayushman Vay Vandana Marks Two Years of Transforming Healthcare for Elderly Citizens" />
+        <input type="hidden" name="ltrSubtitlee" id="ltrSubtitlee" value="&lt;br/>6 Crore Senior Citizens Aged 70 Years and Above Empowered with Dignified, Cashless Healthcare Coverage, Irrespective of Socio-Economic Status&lt;br/>&lt;br/>Ayushman Vay Vandana Provided 23.46 Lakh Hospital Admissions Valued at ₹5,668.80 Crore in Two Years&lt;br/>&lt;br/>From Cataract Surgery to Cardiac Care: Ayushman Vay Vandana Facilitates Access to Cashless Hospital Treatment for Senior Citizens Aged 70 Years and Above&amp;#160;&lt;br/>&lt;br/>Transforming Senior Cardiac Care: Over ₹649 Crore Sanctioned for Advanced Heart Interventions" />
+        <input type="hidden" name="ltrDescriptionn" id="ltrDescriptionn" value="&lt;p style=&quot;margin-left:0cm; margin-right:0cm; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Driven by the continuous efforts and relentless dedication of the Government of India towards building an inclusive, accessible and world-class healthcare system, Ayushman Vay Vandana has successfully completed two years today. Launched by the Hon&amp;rsquo;ble Prime Minister on 29th October 2024, this transformative initiative extends the benefits of the landmark Ayushman Bharat- Pradhan Mantri Jan Arogya Yojana (AB PM-JAY) to every citizen aged 70 years and above, irrespective of their socio-economic status.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0cm; margin-right:0cm; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Implemented by the National Health Authority (NHA) under the aegis of the Ministry of Health and Family Welfare, the initiative marks an important step towards extending health coverage and strengthening financial protection for approximately 6 crore senior citizens, belonging to around 4.5 crore families, across the country.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0cm; margin-right:0cm; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Under Ayushman Vay Vandana, all senior citizens aged 70 years and above are eligible for health coverage of up to ₹5 lakh per family per year for secondary and tertiary care hospitalisation.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0cm; margin-right:0cm; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>For senior citizens aged 70 years and above, belonging to families already covered under AB PM-JAY, an additional top-up cover of up to ₹5 lakh per year is available exclusively for themselves, separate from the cover available to other family members below 70 years of age. This provision extends the scheme&amp;rsquo;s financial protection to eligible senior citizens aged 70 years and above, while preserving the coverage available to other family members.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0cm; margin-right:0cm; text-align:center&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;img src=&quot;https://static.pib.gov.in/WriteReadData/userfiles/image/2026/oct/image001_20261029153510_f79158.jpg&quot; style=&quot;height:744px; width:596px&quot; />&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0cm; margin-right:0cm; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>As on 20 October 2026, the initiative has recorded &lt;strong>23.46 lakh authorised hospital admissions&lt;/strong>, reflecting the utilisation of hospital services by eligible senior citizens aged 70 years and above, under the scheme. The total value of these admissions stands at &lt;strong>₹5,668.80 crore&lt;/strong>, representing the value of hospital care authorised under the scheme.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0cm; margin-right:0cm; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Cataract surgery is the most frequently availed procedure, with 4.71 lakh treatments constituting approximately 20.1 per cent of all authorised treatments. The volume of these procedures indicates that the initiative is addressing a long-standing gap in access to eye care among the elderly.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0cm; margin-right:0cm; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Chronic haemodialysis ranks next, with approximately 2.90 lakh treatments, providing sustained support to beneficiaries who require regular hospital-based care for kidney disease.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0cm; margin-right:0cm; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>In terms of authorised value,&lt;strong> Percutaneous Transluminal Coronary Angioplasty (PTCA) accounts for the largest share, at approximately ₹649 crore&lt;/strong>. This underlines the role of the initiative in safeguarding beneficiaries against the high cost of specialised cardiac care.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0cm; margin-right:0cm; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Other prominent treatment categories include total knee replacement, management of acute exacerbation of Chronic Obstructive Pulmonary Disease (COPD), acute febrile illness, and acute kidney injury and renal failure. Taken together, these procedures span the continuum of hospital care, from routine surgical interventions to the management of complex and critical conditions.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0cm; margin-right:0cm; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Speaking on the occasion, Dr. Sunil Kumar Barnwal, CEO, National Health Authority, said, &amp;ldquo;Ayushman Vay Vandana embodies our commitment to ensuring that senior citizens aged 70 years and above, can access healthcare with dignity, security and peace of mind. By extending AB PM-JAY coverage to all eligible citizens aged 70 years and above, irrespective of socio-economic status, the initiative strengthens financial protection for the elderly families. It is an important step towards building a more inclusive healthcare system that recognises the needs of our senior citizens and ensures that financial constraints do not stand in the way of essential hospital care.&amp;rdquo;&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0cm; margin-right:0cm; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>By extending the benefits of AB PM-JAY to all eligible senior citizens, irrespective of socio-economic status, Ayushman Vay Vandana reinforces the commitment of the Government of India to inclusive healthcare and financial protection in old age. As the initiative enters its third year, it will continue to widen the reach of publicly funded health coverage and to reduce the financial burden of hospitalisation on senior citizens and their families.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:0cm; margin-right:0cm; text-align:center&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>***&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>&lt;span style=&quot;color:black&quot;>SR&lt;/span>&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>&lt;span style=&quot;color:black&quot;>HFW/&lt;/span>Ayushman Vay Vandana Completes Two Years/&lt;span style=&quot;color:black&quot;>29th October2026/1&lt;/span>&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+" />
+        <script type="text/javascript">
+                  var mPlayer = document.getElementById("background_music");
+                  var mPlayAction = document.getElementById("playbutton");
+                  var isPlaying = false;
+
+                  function playAudio() {
+                        mPlayer.play();
+                        isPlaying = true;
+                        document.getElementById('stopA').style.display = "block";
+                        document.getElementById('playA').style.display = "none";
+                  }
+
+                  function pauseAudio() {
+                        mPlayer.pause();
+                        isPlaying = false;
+                        document.getElementById('playA').style.display = "block";
+                        document.getElementById('stopA').style.display = "none";
+                  }
+        </script>
+        <script type="text/javascript">
+                  var synth = window.speechSynthesis;
+
+                  function CleanHtml(html) {
+                        html = html.replace(/<script[\s\S]*?<\/script>/gi, '');
+                        return html;
+                  }
+                  function stripHtml(html) {
+                        let tmp = document.createElement("DIV");
+                        tmp.innerHTML = CleanHtml(html);
+                        return tmp.textContent || tmp.innerText || "";
+                  }
+        </script>
+        <script type="text/javascript">
+                  $(document).ready(function () {
+                        $("table").each(function () {
+                              if (!$(this).closest(".table-responsive").length) {
+                                    $(this).wrap("<div class='table-responsive'></div>");
+                              }
+                        });
+
+                        var width = $(window).width();
+                        if (width < 768) {
+                              document.getElementById('frst_t').style.display = "block";
+                              document.getElementById('second_t').style.display = "none";
+                        } else if (width < 991) {
+                              document.getElementById('frst_t').style.display = "block";
+                              document.getElementById('second_t').style.display = "none";
+                        } else if (width < 1199) {
+                              document.getElementById('frst_t').style.display = "none";
+                              document.getElementById('second_t').style.display = "block";
+                        } else {
+                              document.getElementById('frst_t').style.display = "none";
+                              document.getElementById('second_t').style.display = "block";
+                        }
+                  });
+        </script>
+        <style type="text/css">
+            @media print {
+                .sticky-social, .sticky-social_mb, .pull-right, #printPDF {
+                    display: none !important;
+                }
+            }
+
+            .f_vl {
+                padding-right: 30px;
+                font-size: 17px;
+                cursor: pointer;
+            }
+
+            .log_oo {
+                display: flex;
+                justify-content: space-between;
+            }
+
+                .log_oo img {
+                    width: 150px;
+                }
+
+            .sticky-social_mb {
+                position: fixed;
+                bottom: 0px;
+                padding: 0px;
+                margin: 0px;
+                width: 100%;
+            }
+
+            .social_mb {
+                list-style: none;
+                display: flex;
+                width: 100%;
+                margin-bottom: -8px;
+            }
+
+                .social_mb a {
+                    padding: 8px 0px;
+                    font-size: 30px;
+                    transition: all 0.8s ease-in-out;
+                    width: 20% !important;
+                    text-align: center;
+                }
+        </style>
+        <style type="text/css">
+            .section1 {
+                position: relative;
+                padding: 10px 0px;
+                width: 100%;
+            }
+
+            .sticky-social {
+                position: fixed;
+                top: 20px;
+                left: 0px;
+                padding: 0px;
+                margin: 0px;
+            }
+
+            .social {
+                list-style: none;
+            }
+
+                .social a li {
+                    padding: 8px 12px;
+                    font-size: 25px;
+                    transition: all 0.8s ease-in-out;
+                }
+
+                    .social a li:hover {
+                        margin-right: -30px;
+                        box-shadow: 2px 5px 10px grey;
+                    }
+
+                        .social a li:hover .fa {
+                            margin-left: 20px;
+                        }
+
+            .fb_b {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .twitter_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .whatsapp_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .fa-envelope_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .fa-linkedin_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+        </style>
+        <style type="text/css">
+            @media only screen and (max-device-width: 767px) {
+                p span img {
+                    max-width: 90% !important;
+                    height: auto !important;
+                }
+
+                p img {
+                    max-width: 90% !important;
+                    height: auto !important;
+                }
+
+                h2 {
+                    font-size: var(--dbim-h2, 20px);
+                    font-weight: 600 !important;
+                }
+
+                h3 {
+                    font-size: var(--dbim-h3, 16px);
+                    font-weight: 600 !important;
+                }
+            }
+        </style>
+        <style type="text/css">
+            .film-roll-badge {
+                position: absolute;
+                top: 82%;
+                right: 20px;
+                width: 230px;
+                height: 70px;
+                background: repeating-linear-gradient( to right, var(--dbim-green-key, #0F5757) 0px, var(--dbim-green-key, #0F5757) 18px, var(--dbim-text, #150202) 18px, var(--dbim-text, #150202) 36px );
+                border-top: 8px solid var(--dbim-green-key, #0F5757);
+                border-bottom: 8px solid var(--dbim-green-key, #0F5757);
+                border-radius: 8px;
+                overflow: hidden;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+                animation: moveFilm 8s linear infinite;
+                z-index: 10;
+            }
+
+                .film-roll-badge::before,
+                .film-roll-badge::after {
+                    content: "";
+                    position: absolute;
+                    width: 100%;
+                    height: 10px;
+                    background: repeating-linear-gradient( to right, var(--dbim-green-key, #0F5757) 0px, var(--dbim-green-key, #0F5757) 10px, #fff 10px, #fff 20px );
+                    left: 0;
+                    z-index: 2;
+                }
+
+                .film-roll-badge::before {
+                    top: -4px;
+                }
+
+                .film-roll-badge::after {
+                    bottom: -4px;
+                }
+
+            .film-roll-inner {
+                position: relative;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                animation: flicker 2s infinite ease-in-out;
+            }
+
+            .countdown-text {
+                font-size: 1.3rem;
+                font-weight: 700;
+                color: #fff;
+                text-shadow: 0 0 6px rgba(255, 255, 255, 0.4), 0 0 10px #000;
+                white-space: nowrap;
+            }
+
+            @keyframes moveFilm {
+                0% {
+                    background-position: 0 0;
+                }
+
+                100% {
+                    background-position: 120px 0;
+                }
+            }
+
+            @keyframes flicker {
+                0%, 100% {
+                    opacity: 1;
+                }
+
+                50% {
+                    opacity: 0.9;
+                }
+
+                25% {
+                    opacity: 0.95;
+                }
+
+                75% {
+                    opacity: 0.85;
+                }
+            }
+
+            @media (max-width: 1500px) {
+                .film-roll-badge {
+                    top: 68%;
+                    right: 18px;
+                    height: 65px;
+                    font-size: 0.85rem;
+                }
+
+                .press-section {
+                    margin-top: 35px;
+                }
+            }
+
+            @media (max-width: 992px) {
+                .film-roll-badge {
+                    top: 52%;
+                    right: 10px;
+                    width: 200px;
+                    height: 60px;
+                }
+            }
+
+            @media (max-width: 768px) {
+                .film-roll-badge {
+                    top: 56%;
+                    right: 10px;
+                    width: 124px;
+                    height: 55px;
+                }
+
+                .countdown-text {
+                    font-size: 0.9rem;
+                }
+            }
+
+            @media (max-width: 576px) {
+                .film-roll-badge {
+                    top: 59%;
+                    right: 5px;
+                    height: 50px;
+                }
+
+                .countdown-text {
+                    font-size: 0.85rem;
+                }
+            }
+        </style>
+        <script type="text/javascript">
+                  const festivalStart = new Date("2025-11-20T00:00:00").getTime();
+                  const festivalEnd = new Date("2025-11-28T23:59:59").getTime();
+                  const countdownElement = document.getElementById("countdown");
+
+                  if (countdownElement) {
+                        const interval = setInterval(() => {
+                              const now = new Date().getTime();
+
+                              if (now < festivalStart) {
+                                    const diff = festivalStart - now;
+                                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                                    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+                                    countdownElement.innerHTML = `${days} Day${days !== 1 ? 's' : ''} ${hours} Hour${hours !== 1 ? 's' : ''} to go`;
+                              } else if (now >= festivalStart && now <= festivalEnd) {
+                                    const dayNumber = Math.floor((now - festivalStart) / (1000 * 60 * 60 * 24)) + 1;
+                                    countdownElement.innerHTML = `56th IFFI - Day ${dayNumber}`;
+                              } else {
+                                    countdownElement.innerHTML = `✨ IFFI closes but never ends…`;
+                                    const elements = document.querySelectorAll('.film-roll-badge');
+                                    elements.forEach(el => el.style.width = "350px");
+                                    clearInterval(interval);
+                              }
+                        }, 1000);
+                  }
+        </script>
+        <script type="text/javascript">
+                  const miffStart = new Date("2026-06-15T00:00:00").getTime();
+                  const miffEnd = new Date("2026-06-15T23:59:59").getTime();
+                  const miffElement = document.getElementById("miff");
+
+                  if (miffElement) {
+                        const miffInterval = setInterval(() => {
+                              const now = new Date().getTime();
+
+                              if (now < miffStart) {
+                                    const diff = miffStart - now;
+                                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                                    miffElement.innerHTML = `${days} Day${days === 1 ? '' : 's'} to MIFF ...`;
+                              } else if (now >= miffStart && now <= miffEnd) {
+                                    const dayNumber = Math.floor((now - miffStart) / (1000 * 60 * 60 * 24)) + 1;
+                                    miffElement.innerHTML = `19th MIFF - Day ${dayNumber}`;
+                              } else {
+                                    miffElement.innerHTML = `✨ MIFF concludes, cinema lives on...`;
+                                    document.querySelectorAll('.film-roll-badge').forEach(el => el.style.width = "350px");
+                                    clearInterval(miffInterval);
+                              }
+                        }, 1000);
+                  }
+        </script>
+    
+
+<script type="text/javascript">
+//<![CDATA[
+(function() {var fn = function() {$get("sc_HiddenField").value = '';Sys.Application.remove_init(fn);};Sys.Application.add_init(fn);})();Sys.Application.add_init(function() {
+    $create(Sys.Extended.UI.ModalPopupBehavior, {"BackgroundCssClass":"modalBackground","PopupControlID":"P_CategoryManagement","dynamicServicePath":"/PressReleasePage.aspx","id":"mpe"}, null, null, $get("Hidden"));
+});
+//]]>
+</script>
+<input type="hidden" name="__ncforminfo" value="k5CWR2ubDxPS-DNR3cAzJyfoCiYJuZUCvmbCKwMLB3WT4X5fHi5rbgGvwVjaje2Uj03WQNMKmAjWAHaKMWB3cl3LTPyWAtJw6GXDk-KmrLNJDmOGnwFjKA=="/></form>
+    
+
+<script type="application/json" id="pibConsentConfig">{"ga4Id":"G-Q414Y0X6EE,G-QJJ6LZ8LHV","policyUrl":"/CookiePolicy.aspx","text":{"bannerLabel":"Cookie consent","title":"Cookies on this website","body":"We use essential cookies to make this website work. We also set analytics cookies when you arrive, so we can see how the site is used and improve it - you can switch these off below or at any time from the Cookie Policy page. Cookies from embedded social media content are set only if you allow them.","policyLink":"Read our Cookie Policy","accept":"Accept all","reject":"Reject optional","customize":"Customise","prefsTitle":"Cookie preferences","prefsIntro":"Choose which cookies this website may set. Essential cookies cannot be switched off because the site does not work without them. Analytics cookies are on unless you turn them off. Social media cookies stay off until you allow them. You can change these choices at any time from the Cookie Policy page.","essentialName":"Essential cookies","essentialDesc":"Needed for the site to function. These remember your session, your language and region, your text size and colour theme, and verify the security check on forms. They are always on.","analyticsName":"Analytics cookies","analyticsDesc":"Help us understand how visitors use the site - which pages are read and how long people stay - so it can be improved. The information is collected in a form that does not directly identify you. These are on when you arrive; switching them off here stops them and deletes the ones already set.","socialName":"Social media cookies","socialDesc":"Set by content embedded from X, Facebook and YouTube, such as timelines and videos. These platforms may use them to track you across websites. They stay off until you allow them.","save":"Save preferences","cancel":"Cancel"}}</script>
+<script type="text/javascript" src='/js/consent.js?v=10'></script>
+
+<script type="text/javascript" src='/js/consent-embeds.js?v=10'></script>
+
+
+    <!-- Minimal O(N) Time and O(1) Auxiliary Space Word Count & Read Time Calculation -->
+    <script type="text/javascript">
+            (function () {
+                  function calculateReadingStats() {
+                        var bodyEl = document.getElementById("pibReleaseBody");
+                        if (!bodyEl) return;
+
+                        // textContent extracts text without triggering expensive layout/reflow computations
+                        var text = bodyEl.textContent || "";
+                        var words = 0;
+                        var inWord = false;
+
+                        // O(N) single pass character code scan: achieves O(1) space with zero array allocations
+                        for (var i = 0, len = text.length; i < len; i++) {
+                              var code = text.charCodeAt(i);
+                              // Delimits on ASCII whitespace, control characters, tabs, newlines, and non-breaking spaces (160)
+                              if (code <= 32 || code === 160) {
+                                    inWord = false;
+                              } else if (!inWord) {
+                                    inWord = true;
+                                    words++;
+                              }
+                        }
+
+                        // Standard 250 WPM reading speed (e.g., 612 words yields 2 min read)
+                        var minutes = Math.max(1, Math.round(words / 250));
+
+                        var elWords = document.getElementById("prWordCount");
+                        var elTime = document.getElementById("prReadTime");
+
+                        if (elWords) elWords.textContent = words + (words === 1 ? " word" : " words");
+                        if (elTime) elTime.textContent = minutes + " min read";
+                  }
+
+                  if (document.readyState === "loading") {
+                        document.addEventListener("DOMContentLoaded", calculateReadingStats);
+                  } else {
+                        calculateReadingStats();
+                  }
+            })();
+    </script>
+
+    <script type="text/javascript">
+(function () {
+    try {
+        if (window.self === window.top) { return; }
+    } catch (e) { return; }
+    var s = document.createElement("style");
+    s.textContent = ".sticky-social, .sticky-social_mb { display: none !important; }";
+    (document.head || document.documentElement).appendChild(s);
+}());
+    </script>
+</body>
+</html>
