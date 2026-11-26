@@ -215,3 +215,17 @@ cd ui && npm install && npm run dev
 | 30 | Helplines & Care | Indian Railways Senior Citizen Concession Status | https://www.pib.gov.in/PressReleasePage.aspx?PRID=2238430&reg=3&lang=2 |
 | 31 | Helplines & Care | Indian Railways Lower Berth Quota for Seniors | https://www.pib.gov.in/PressReleasePage.aspx?PRID=2112957&reg=48&lang=2 |
 | 32 | Helplines & Care | Karnataka Programmes for Welfare of Senior Citizens (PDF) | https://dwdsc.karnataka.gov.in/storage/pdf-files/SCENIOR%20CITIZEN%20SCHEME.pdf |
+
+---
+
+## What I Would Do Next With More Time
+
+1. **Cross-Encoder Reranking (`ms-marco-MiniLM-L-6-v2`):** Retrieve `top_k=15` candidates via Hybrid RRF without an early per-doc cutoff, then cross-encode to `top_k=4` so statutory definition sections (`Section 2(h)` / `Section 23` in MWPSC 2007) consistently outrank general preamble clauses.
+2. **Parent-Section Window Expansion:** Expand retrieved statutory PDF matches to return their full enclosing section instead of isolated `650`-character chunks.
+3. **Typed Table Extraction:** Parse recurring rate/pension schedules (NSI interest tables and state pension slabs) into structured JSON schemas for deterministic numeric lookup.
+
+---
+
+## AI Tools Used
+
+* **UI Design Only:** AI assistance was used solely for drafting and styling the React + CSS frontend layout (`ui/`). All corpus curation, Python ingestion, Hybrid RRF retrieval logic, ML abstention calibration, and evaluation tooling were engineered and verified directly against raw documents.
