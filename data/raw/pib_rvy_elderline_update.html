@@ -1,0 +1,1153 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head id="Head1"><title>
+	Press Release Page | Press Information Bureau
+</title><link href="css/style.css?v=1" rel="stylesheet" type="text/css" /><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><link rel="alternate stylesheet" href="css/change.css?v=1" media="screen" title="change" /><link rel="alternate stylesheet" href="css/green.css?v=1" media="screen" title="green" /><link rel="alternate stylesheet" href="css/yellow.css" media="screen" title="yellow" /><link rel="stylesheet" type="text/css" href="css/prtint.css" media="print" /><link rel="stylesheet" href="css/style3.1.css" type="text/css" /><link id="pibA11yCss" rel="stylesheet" href="/css/accessibility.css?v=7" type="text/css" />
+    <script type="text/javascript">
+        (function (d) {
+            var t = "";
+            try {
+                t = window.localStorage.getItem("pibStyle") || "";
+            } catch (e) {
+                t = "";
+            }
+            if (t === "orange") {
+                t = "yellow";
+            }
+            var c = t === "change" ? " pib-hc"
+                : t === "green" ? " pib-theme-green"
+                : t === "yellow" ? " pib-theme-yellow" : "";
+            d.documentElement.className += c + " pib-a11y-content";
+        }(document));
+    </script>
+
+    <script src="js/jquery.min.js" type="text/javascript"></script>
+    <script type="text/javascript" src="/js/accessibility.js?v=7"></script>
+
+    <script type="text/javascript">
+            $(document).ready(function () {
+                  function getParameterByName(name) {
+                        var url = window.location.href;
+                        name = name.replace(/[\[\]]/g, '\\$&');
+                        var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+                              results = regex.exec(url);
+                        if (!results) return null;
+                        if (!results[2]) return '';
+                        return decodeURIComponent(results[2].replace(/\+/g, ' '));
+                  }
+                  let prid = parseInt(getParameterByName('PRID'), 10);
+
+                  if (!isNaN(prid) && prid > 0) {
+                        $.ajax({
+                              type: "POST",
+                              url: "AjaxMethod.aspx/UpdatePRHitCount",
+                              async: false,
+                              data: JSON.stringify({ 'PermId': prid }),
+                              contentType: "application/json; charset=utf-8",
+                              dataType: "json",
+                              success: function (response) {
+                                    console.log(response);
+                              },
+                              error: function (error) {
+                                    console.log("Error in AJAX request", error);
+                              }
+                        });
+                  } else {
+                        console.log("Invalid parameters:", prid);
+                  }
+            });
+    </script>
+    <style type="text/css">
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #000;
+            color: #fff;
+            padding: 20px;
+        }
+
+        full-width {
+            width: 100%;
+        }
+
+        .logo-left, .logo-center, .countdown {
+            display: flex;
+            align-items: center;
+        }
+
+            .logo-left img, .logo-center img {
+                height: 70px;
+            }
+
+        .countdown {
+            text-align: center;
+            background-color: var(--dbim-text, #150202);
+            border-radius: 10px;
+            padding: 10px;
+            border: 2px solid grey;
+        }
+
+        .firstnumber {
+            color: #000000;
+            position: absolute;
+            top: 50px;
+            right: 90px;
+            font-size: 30px;
+        }
+
+        .secondnumber {
+            position: absolute;
+            color: #000000;
+            right: 45px;
+            top: 50px;
+            font-size: 30px;
+        }
+
+        .countdown .days {
+            font-size: 35px;
+            color: gold;
+        }
+
+        .countdown p {
+            margin: 0;
+        }
+
+        .countdown .text {
+            font-size: 16px;
+        }
+
+        a {
+            word-break: break-all;
+        }
+
+        iframe, img {
+            max-width: 100%;
+        }
+        .innner-page-main-about-us-content-right-part ul > li, .content-area ul > li {
+  /*list-style: none !important;*/
+}
+        /* === DBIM 3.0 Option 4 Separator Line & Reading Meta Styling === */
+        .pr-share--footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-top: 1px solid var(--dbim-border, #d1d5db);
+            padding-top: 16px;
+            margin-top: 24px;
+        }
+
+        .pr-share__left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .pr-reading-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            color: var(--dbim-text-secondary, #475569);
+            font-weight: 500;
+            white-space: nowrap;
+            margin-left: auto;
+        }
+
+        .pr-reading-meta__item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pr-reading-meta__divider {
+            color: var(--dbim-border, #cbd5e1);
+            font-weight: 300;
+        }
+
+        .pib-hc .pr-reading-meta,
+        .pib-hc .pr-reading-meta svg {
+            color: currentColor !important;
+        }
+
+        @media (max-width: 680px) {
+            .pr-share--footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .pr-reading-meta {
+                margin-left: 0;
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+
+        @media(max-width:1199px) {
+            .firstnumber {
+                top: 40px;
+                right: 72px;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 35px;
+                top: 40px;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:990px) {
+            .firstnumber {
+                top: 25px;
+                right: 54px;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 25px;
+                top: 25px;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:768px) {
+            .countdown, .days {
+                font-size: 12px !important;
+            }
+
+            .firstnumber {
+                top: 25%;
+                right: 8%;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 4.5%;
+                top: 25%;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:475px) {
+            .countdown, .days {
+                font-size: 10px !important;
+                top: 20%;
+            }
+
+            .bannerimgdiv {
+                padding: 0 !important;
+            }
+
+            .bannerimg {
+                width: 108% !important;
+            }
+        }
+    </style>
+    <script type="text/javascript">
+$(function () {
+    $("[id*=printPDF]").click(function () {
+        $("[id*=hfGridHtml]").val($("#PdfDiv").html());
+    });
+});
+$(function () {
+    $("[id*=printPDFEvent]").click(function () {
+        $("[id*=hfGridHtml]").val($("#PdfDiv").html());
+    });
+});
+</script>
+
+    <link id="pibConsentCss" href="/css/consent.css?v=8" rel="stylesheet" type="text/css" /><link id="pibFontsCss" href="/css/fonts-noto.css?v=6" rel="stylesheet" type="text/css" /><link id="pibDbimCss" href="/css/dbim.css?v=1120" rel="stylesheet" type="text/css" /><meta property="og:title" content="Assistive Devices, Elderline and Trained Caregivers Strengthen Support for Senior Citizens" /><meta property="og:url" content="https://pib.gov.in/PressReleasePage.aspx?PRID=2313057" /><meta property="og:description" content="The Ministry of Social Justice And Empowerment is promoting greater mobility, independent living and timely assistance for senior citizens under the Atal Vayo Abhyudaya Yojana (AVYAY) through the comp" /><meta property="og:image" content="https://static.pib.gov.in/WriteReadData/userfiles/image/2026/sep/image001_20260921171103_1d21e8.jpg" /><meta property="og:type" content="article" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://static.pib.gov.in/WriteReadData/userfiles/image/2026/sep/image001_20260921171103_1d21e8.jpg" />
+                                <script>!function(e){var n="https://s.go-mpulse.net/boomerang/";if("False"=="True")e.BOOMR_config=e.BOOMR_config||{},e.BOOMR_config.PageParams=e.BOOMR_config.PageParams||{},e.BOOMR_config.PageParams.pci=!0,n="https://s2.go-mpulse.net/boomerang/";if(window.BOOMR_API_key="C4E7H-KSCMC-422L4-W3EM5-U36MF",function(){function e(){if(!i){var e=document.createElement("script");e.id="boomr-scr-as",e.src=window.BOOMR.url,e.async=!0,o.parentNode.appendChild(e),i=!0}}function t(e){i=!0;var n,t,a,r,d=document,O=window;if(window.BOOMR.snippetMethod=e?"if":"i",t=function(e,n){var t=d.createElement("script");t.id=n||"boomr-if-as",t.src=window.BOOMR.url,BOOMR_lstart=(new Date).getTime(),e=e||d.body,e.appendChild(t)},!window.addEventListener&&window.attachEvent&&navigator.userAgent.match(/MSIE [67]\./))return window.BOOMR.snippetMethod="s",void t(o.parentNode,"boomr-async");a=document.createElement("IFRAME"),a.src="about:blank",a.title="",a.role="presentation",a.loading="eager",r=(a.frameElement||a).style,r.width=0,r.height=0,r.border=0,r.display="none",o.parentNode.appendChild(a);try{O=a.contentWindow,d=O.document.open()}catch(_){n=document.domain,a.src="javascript:var d=document.open();d.domain='"+n+"';void(0);",O=a.contentWindow,d=O.document.open()}if(n)d._boomrl=function(){this.domain=n,t()},d.write("<bo"+"dy onload='document._boomrl();'>");else if(O._boomrl=function(){t()},O.addEventListener)O.addEventListener("load",O._boomrl,!1);else if(O.attachEvent)O.attachEvent("onload",O._boomrl);d.close()}function a(e){window.BOOMR_onload=e&&e.timeStamp||(new Date).getTime()}if(!window.BOOMR||!window.BOOMR.version&&!window.BOOMR.snippetExecuted){window.BOOMR=window.BOOMR||{},window.BOOMR.snippetStart=(new Date).getTime(),window.BOOMR.snippetExecuted=!0,window.BOOMR.snippetVersion=12,window.BOOMR.url=n+"C4E7H-KSCMC-422L4-W3EM5-U36MF";var o=document.currentScript||document.getElementsByTagName("script")[0],i=!1,r=document.createElement("link");if(r.relList&&"function"==typeof r.relList.supports&&r.relList.supports("preload")&&"as"in r)window.BOOMR.snippetMethod="p",r.href=window.BOOMR.url,r.rel="preload",r.as="script",r.addEventListener("load",e),r.addEventListener("error",function(){t(!0)}),setTimeout(function(){if(!i)t(!0)},3e3),BOOMR_lstart=(new Date).getTime(),o.parentNode.appendChild(r);else t(!1);if(window.addEventListener)window.addEventListener("load",a,!1);else if(window.attachEvent)window.attachEvent("onload",a)}}(),"".length>0)if(e&&"performance"in e&&e.performance&&"function"==typeof e.performance.setResourceTimingBufferSize)e.performance.setResourceTimingBufferSize();!function(){if(BOOMR=e.BOOMR||{},BOOMR.plugins=BOOMR.plugins||{},!BOOMR.plugins.AK){var n=""=="true"?1:0,t="",a="m6wmxraxh5kfa2yht6sa-f-5a73b41ca-clientnsv4-s.akamaihd.net",o="false"=="true"?2:1,i={"ak.v":"41","ak.cp":"1825201","ak.ai":parseInt("1215205",10),"ak.ol":"0","ak.cr":19,"ak.ipv":4,"ak.proto":"http/1.1","ak.rid":"1605a690","ak.r":43829,"ak.a2":n,"ak.m":"dscb","ak.n":"ff","ak.cport":28066,"ak.gh":"23.63.84.76","ak.quicv":"","ak.tlsv":"tls1.3","ak.0rtt":"","ak.0rtt.ed":"","ak.csrc":"-","ak.acc":"bbr","ak.t":"1795661732","ak.ak":"hOBiQwZUYzCg5VSAfCLimQ==E133fNmPdUB4ah6Ffhlk2D7NUi9cQiCsudRFi+iuuyuRzIWOpRj+0vBURYhKi1zdPdmzXiX1mWJ4lvlbVK7BNT3vIOBzw8bTfXpxG+jtSjPuBHfSsvvvKG30B3P+rjWVhqPfpkchpi6d2X8eGIjd9qgncQcbM/zL/clV8u2i3CXotCXgm32UClZU9/kJpZ7FjEQdVPfjO0MFOdeSABIZf5DPxHQYjkoLAiwsCaQtG6KCaGO+4EbwlQKAhVnfINqIt2HCNG9attpd/lZSNDU9Xzu2g7xWriLZBpnqN/cQPXwl5MHQhEO7ewLIUA2HLu7JGjxBGmMWSU2XmD+ROvCRar9vJprWr94ViLqln/oQJ63rRjnEqTX+it+6/T86c77iChL+o+lcgibRxwcwcpCXT6/And4O6wbZ3LFF2PiDes8=","ak.pv":"9","ak.dpoabenc":"","ak.tf":o};if(""!==t)i["ak.ruds"]=t;var r={i:!1,av:function(n){var t="http.initiator";if(n&&(!n[t]||"spa_hard"===n[t]))i["ak.feo"]=void 0!==e.aFeoApplied?1:0,BOOMR.addVar(i)},rv:function(){var e=["ak.cport","ak.cr","ak.csrc","ak.gh","ak.ipv","ak.m","ak.n","ak.ol","ak.proto","ak.quicv","ak.tlsv","ak.0rtt","ak.0rtt.ed","ak.r","ak.acc","ak.t","ak.tf"];BOOMR.removeVar(e)}};BOOMR.plugins.AK={akVars:i,akDNSPreFetchDomain:a,init:function(){if(!r.i){var e=BOOMR.subscribe;e("before_beacon",r.av,null,null),e("onbeacon",r.rv,null,null),r.i=!0}return this},is_complete:function(){return!0}}}}()}(window);</script></head>
+<body>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"
+     style="position:absolute;width:0;height:0;overflow:hidden" id="dbim-icon-sprite">
+    <defs>
+        <symbol id="icon-angle-double-left" viewBox="0 0 24 24"><path d="M11.6 4.6 4.2 12l7.4 7.4 2.2-2.2L8.6 12l5.2-5.2z"/><path d="M19 4.6 11.6 12 19 19.4l2.2-2.2L16 12l5.2-5.2z"/></symbol>
+        <symbol id="icon-angle-double-right" viewBox="0 0 24 24"><path d="M12.4 4.6 10.2 6.8 15.4 12l-5.2 5.2 2.2 2.2L19.8 12z"/><path d="M5 4.6 2.8 6.8 8 12l-5.2 5.2L5 19.4 12.4 12z"/></symbol>
+        <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="M20.8 10.6H9.6v2.8h11.2z"/><path d="M10.8 5.6 3.2 12l7.6 6.4z"/></symbol>
+        <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M3.2 10.6h11.2v2.8H3.2z"/><path d="M13.2 5.6 20.8 12l-7.6 6.4z"/></symbol>
+        <symbol id="icon-blogger" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6.4 2.4h11.2a4 4 0 0 1 4 4v11.2a4 4 0 0 1-4 4H6.4a4 4 0 0 1-4-4V6.4a4 4 0 0 1 4-4zm2.8 5.2a2 2 0 0 0 0 4h2.4a2 2 0 0 0 0-4zm0 5.6a2 2 0 0 0 0 4h5.6a2 2 0 0 0 0-4z"/></symbol>
+        <symbol id="icon-calendar" viewBox="0 0 24 24"><path d="M7.6 2.4H10v2.4H7.6z"/><path d="M14 2.4h2.4v2.4H14z"/><path fill-rule="evenodd" d="M4 4.8h16a1.6 1.6 0 0 1 1.6 1.6v13.2a1.6 1.6 0 0 1-1.6 1.6H4a1.6 1.6 0 0 1-1.6-1.6V6.4A1.6 1.6 0 0 1 4 4.8zm.4 5.6v8.4h15.2v-8.4z"/><path d="M6.4 12.4h3.2v3.2H6.4z"/></symbol>
+        <symbol id="icon-chevron-left" viewBox="0 0 24 24"><path d="M15.4 4.6 8 12l7.4 7.4 2.2-2.2L12.4 12l5.2-5.2z"/></symbol>
+        <symbol id="icon-chevron-right" viewBox="0 0 24 24"><path d="M8.6 4.6 6.4 6.8 11.6 12l-5.2 5.2 2.2 2.2L16 12z"/></symbol>
+        <symbol id="icon-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/></symbol>
+        <symbol id="icon-download" viewBox="0 0 24 24"><path d="M10.8 3h2.4v7.6h3.4L12 16.6l-4.6-6h3.4z"/><path d="M4 17.2h2.4v2.4h11.2v-2.4H20v3.2a1.4 1.4 0 0 1-1.4 1.4H5.4A1.4 1.4 0 0 1 4 20.4z"/></symbol>
+        <symbol id="icon-facebook" viewBox="0 0 24 24"><path d="M13.6 21.6v-8.4h2.8l.42-3.3h-3.22V7.8c0-.95.27-1.6 1.64-1.6h1.74V3.26a23 23 0 0 0-2.54-.13c-2.5 0-4.22 1.53-4.22 4.34v2.43H7.4v3.3h2.82v8.4z"/></symbol>
+        <symbol id="icon-fact-check" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4 3.6 5.6v6.2c0 4.6 3.4 8.6 8.4 9.8 5-1.2 8.4-5.2 8.4-9.8V5.6zm-1 13.2-3.6-3.6 1.7-1.7 1.9 1.9 4.5-4.5 1.7 1.7z"/></symbol>
+        <symbol id="icon-hashtag" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8.8 3h2.4l-1 6h3.2l1-6h2.4l-1 6h3.4v2.4h-3.8l-.6 3.2h3.6V17h-4l-1 5h-2.4l1-5h-3.2l-1 5H5.4l1-5H3V14.6h3.8l.6-3.2H3.8V9h4zm.6 8.4-.6 3.2h3.2l.6-3.2z"/></symbol>
+        <symbol id="icon-home" viewBox="0 0 24 24"><path d="M12 3.4 2.8 11.6h2.4v8.4a1 1 0 0 0 1 1h3.3v-5.4h5v5.4h3.3a1 1 0 0 0 1-1v-8.4h2.4z"/></symbol>
+        <symbol id="icon-instagram" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.6 2.4h8.8a5.2 5.2 0 0 1 5.2 5.2v8.8a5.2 5.2 0 0 1-5.2 5.2H7.6a5.2 5.2 0 0 1-5.2-5.2V7.6a5.2 5.2 0 0 1 5.2-5.2zm0 2.4a2.8 2.8 0 0 0-2.8 2.8v8.8a2.8 2.8 0 0 0 2.8 2.8h8.8a2.8 2.8 0 0 0 2.8-2.8V7.6a2.8 2.8 0 0 0-2.8-2.8z"/><path fill-rule="evenodd" d="M12 6.8a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4zm0 2.4a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6z"/><circle cx="17.3" cy="6.7" r="1.3"/></symbol>
+        <symbol id="icon-linkedin" viewBox="0 0 24 24"><path d="M4.8 8.8h3.6v12H4.8z"/><circle cx="6.6" cy="5.4" r="2.1"/><path d="M10.8 8.8h3.45v1.65h.05c.48-.9 1.65-1.85 3.4-1.85 3.63 0 4.3 2.35 4.3 5.4v6.6h-3.6v-5.85c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1v5.95h-3.6z"/></symbol>
+        <symbol id="icon-mail" viewBox="0 0 24 24"><path d="M2.4 7.6v9.2a1.6 1.6 0 0 0 1.6 1.6h16a1.6 1.6 0 0 0 1.6-1.6V7.6L12 14z"/><path d="M21.2 5.4H2.8L12 11.8z"/></symbol>
+        <symbol id="icon-mail-open" viewBox="0 0 24 24"><path d="M2.4 9.8h19.2v9.6A1.6 1.6 0 0 1 20 21H4a1.6 1.6 0 0 1-1.6-1.6z"/><path d="M12 2.6 21.6 9.2h-3.8L12 5.3 6.2 9.2H2.4z"/><path d="m3.9 11.2 8.1 5.4 8.1-5.4 1.5 1.3-9.6 6.4-9.6-6.4z"/></symbol>
+        <symbol id="icon-map-marker" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4a7 7 0 0 0-7 7c0 5.2 7 12.2 7 12.2s7-7 7-12.2a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></symbol>
+        <symbol id="icon-newspaper" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.8 4.4h14.8v15.2H2.8zm2 2v11.2h10.8V6.4z"/><path d="M6 7.6h8.4v1.6H6z"/><path d="M6 10.8h8.4v1.6H6z"/><path d="M6 14h5.2v1.6H6z"/><path d="M18.4 8.4h2.8v9.6a1.4 1.4 0 0 1-2.8 0z"/></symbol>
+        <symbol id="icon-pause" viewBox="0 0 24 24"><rect x="7.4" y="4" width="3.6" height="16" rx="0.9"/><rect x="13" y="4" width="3.6" height="16" rx="0.9"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="M8 4.5v15l12-7.5z"/></symbol>
+        <symbol id="icon-picture" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.4 5.2h19.2v13.6H2.4zm2 2v9.6h15.2V7.2z"/><path d="M5.6 16.4 10 11l2.6 3 2-2.2 4 4.6z"/><circle cx="8" cy="10.4" r="1.5"/></symbol>
+        <symbol id="icon-press-conference" viewBox="0 0 24 24"><circle cx="12" cy="5.2" r="2.6"/><path d="M7.6 12.2a4.4 4.4 0 0 1 8.8 0z"/><circle cx="4.9" cy="9.6" r="2.2"/><path d="M1.8 15.2a3.1 3.1 0 0 1 6.2 0z"/><circle cx="19.1" cy="9.6" r="2.2"/><path d="M16 15.2a3.1 3.1 0 0 1 6.2 0z"/><path d="M6.6 13.6h10.8l2.2 7.8H4.4z"/></symbol>
+        <symbol id="icon-print" viewBox="0 0 24 24"><path d="M6.4 2.8h11.2v4.4H6.4z"/><path d="M4 8.4h16a1.6 1.6 0 0 1 1.6 1.6v5.6a1.6 1.6 0 0 1-1.6 1.6h-1.6v-2.8H6v2.8H4a1.6 1.6 0 0 1-1.6-1.6V10A1.6 1.6 0 0 1 4 8.4z"/><path d="M7.2 15.6h9.6v5.6H7.2z"/></symbol>
+        <symbol id="icon-rss" viewBox="0 0 24 24"><circle cx="4.8" cy="19.2" r="2.4"/><path d="M2.4 11.2v3.2a6.4 6.4 0 0 1 6.4 6.4H12A9.6 9.6 0 0 0 2.4 11.2z"/><path d="M2.4 4.8V8A13.6 13.6 0 0 1 16 21.6h3.2A16.8 16.8 0 0 0 2.4 4.8z"/></symbol>
+        <symbol id="icon-search-plus" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10 2.8a7.2 7.2 0 1 0 0 14.4 7.2 7.2 0 0 0 0-14.4zm0 2.4a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6z"/><path d="M15.3 14.6 21.2 20.5l-1.5 1.5-5.9-5.9z"/><path d="M9.2 6.8h1.6v2.4h2.4v1.6h-2.4v2.4H9.2v-2.4H6.8V9.2h2.4z"/></symbol>
+        <symbol id="icon-share" viewBox="0 0 24 24"><circle cx="18" cy="5.6" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="18.4" r="3"/><path d="M8.3 10.9 15.7 7.2l.9 1.8-7.4 3.7z"/><path d="M9.2 13.1 16.6 16.8l-.9 1.8-7.4-3.7z"/></symbol>
+        <symbol id="icon-twitter" viewBox="0 0 24 24"><path d="M4.2 3h4.3l11.3 18h-4.3z"/><path d="M19.3 3h-2.6L4.2 21h2.6z"/></symbol>
+        <symbol id="icon-university" viewBox="0 0 24 24"><path d="M12 2.4 21.6 7.2v1.6H2.4V7.2z"/><path d="M4.8 10.4h2.4v8H4.8z"/><path d="M9.2 10.4h2.4v8H9.2z"/><path d="M13.4 10.4h2.4v8h-2.4z"/><path d="M17.6 10.4H20v8h-2.4z"/><path d="M3.2 19.8h17.6v1.8H3.2z"/></symbol>
+        <symbol id="icon-volume-up" viewBox="0 0 24 24"><path d="M3.2 9.2h3.3l5-4.2v14l-5-4.2H3.2z"/><path d="M14.6 8.4a5 5 0 0 1 0 7.2l1.6 1.6a7.2 7.2 0 0 0 0-10.4z"/><path d="M17.4 5.6a8.8 8.8 0 0 1 0 12.8l1.5 1.5a10.9 10.9 0 0 0 0-15.8z"/></symbol>
+        <symbol id="icon-whatsapp" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4a9.5 9.5 0 0 0-8.1 14.5L2.4 21.6l4.8-1.4A9.5 9.5 0 1 0 12 2.4zm0 2.2a7.3 7.3 0 1 1-3.8 13.5l-.4-.2-2.6.7.7-2.5-.3-.4A7.3 7.3 0 0 1 12 4.6z"/><path d="M9.4 7.8c-.2-.5-.4-.5-.6-.5h-.5a1 1 0 0 0-.7.3c-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.8 4.3 3.8 2.1.8 2.6.7 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3-1.6-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6 6 0 0 1-1.8-1.1 6.6 6.6 0 0 1-1.2-1.6c-.1-.2 0-.4.1-.5l.4-.5.3-.5v-.5z"/></symbol>
+        <symbol id="icon-youtube" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8zM10.2 15.1V8.9l5.1 3.1z"/></symbol>
+    </defs>
+</svg>
+
+    <form method="post" action="./PressReleasePage.aspx?PRID=2313057&amp;reg=48&amp;lang=2" id="form1">
+<div class="aspNetHidden">
+<input type="hidden" name="sc_HiddenField" id="sc_HiddenField" value="" />
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['form1'];
+if (!theForm) {
+    theForm = document.form1;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZPQet1wIx1Q48y3xJY2k25Y7qxH5RrQ9qQcN-OiTC9guZtri9w2&amp;t=639191042600000000" type="text/javascript"></script>
+
+
+<script src="/ScriptResource.axd?d=x6wALODbMJK5e0eRC_p1LdIxBJXt0U_WW5GWfJqHAqo6frgCmGRfEywglicTersO2OKrFhK1gAIp0Wk2al2YrpdR3uWqH6f4nfjBsCyRUfTUUVmb0&amp;t=ffffffffecf8d3f2" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=P5lTttoqSeZXoYRLQMIScH645UK3RD852IErF2548Wz9Ssv0rLjB4fhVKnHcMpqkaMHpNAGOeWY02Lf4aBYN9-dVBme_SNK5KJwmFQNpMixYDZ7M0&amp;t=ffffffffecf8d3f2" type="text/javascript"></script>
+<script src="/PressReleasePage.aspx?_TSM_HiddenField_=sc_HiddenField&amp;_TSM_CombinedScripts_=%3b%3bAjaxControlToolkit%2c+Version%3d3.5.7.123%2c+Culture%3dneutral%2c+PublicKeyToken%3d28f01b0e84b6d53e%3aen-US%3a5a4df314-b4a2-4da2-a207-9284f1b1e96c%3ade1feab2%3af2c8e708%3a8613aea7%3af9cec9bc%3a3202a5a2%3aab09e3fe%3a87104b7c%3a720a52bf%3a589eaa30%3aa67c2700%3abe6fb298" type="text/javascript"></script>
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="59B53027" />
+	<input type="hidden" name="__VIEWSTATEENCRYPTED" id="__VIEWSTATEENCRYPTED" value="" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="V3SlGTX8U/khOeBXiLeYfwfyiUQEpOtbLTEyBo/X5RzSZToOT2ksLm7Kc0V8SsYuVlb4NA41ElNxqqe73YTig6b+PZXGdYU6fUCGWtNusxJFx3qPPgdfW+hUjm5J3oP7ZY6ifo9EZUiYHnnOQhSDMts/uuGLS8PtE2waa0SI80YWtdI7hlZMtWUUJ6f54NqfA3D4CVjtbA/8KuS0K1nsmwuR95tb/yDj4ZtoVAPZP+I4Vk5l6iofC7OpO2XR+85pMte6U1YR6KwIczydETnBsR4GjYw=" />
+</div>
+        
+        <div id="templateCss"></div>
+        <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('sc', 'form1', ['tupdate12','update12'], [], [], 90, '');
+//]]>
+</script>
+
+        <input type="hidden" name="hfGridHtml" id="hfGridHtml" />
+        <div class="container" style='margin-bottom: 50px;'>
+            <div id="accessories">
+                
+                <div class="pull-right" style="display: flex">
+                    <div id="voll"></div>
+                    <div id="vollDT"></div>
+                    
+
+<span class="print-icons">
+<input type="image" name="Print1$print" id="Print1_print" aria-label="Print" src="images/printer_icon.png" alt="print page button" style="padding: 5px 10px 5px 10px;" />
+</span>
+                </div>
+            </div>
+            <input type="hidden" name="hydpermid" id="hydpermid" value="2313057" />
+            
+
+            <div class="innner-page-main-about-us-content-right-part">
+                <div id="MinistryName" class="MinistryNameSubhead text-center">
+                    Ministry of Social Justice & Empowerment
+                </div>
+                <div id="lg_g"><div class='log_oo'>  <img src='https://static.pib.gov.in/WriteReadData/specificdocs/photo/2026/sep/ph_9768_20260902_10000501.png' alt='azadi ka amrit mahotsav' /> </div></div>
+
+                <div class="text-center event-heading-background">
+                    
+                    <h1 id="Titleh2">
+                        Assistive Devices, Elderline and Trained Caregivers Strengthen Support for Senior Citizens
+                    </h1>
+                    <h3 id="Subtitleh3">
+                        <span id="ltrSubtitle">Over 8.53 Lakh Senior Citizens Benefit from More Than 46.32 Lakh Assistive Devices under Rashtriya Vayoshri Yojana<br/><br/>Elderline Receives More Than 29 Lakh Calls; 35,480 Geriatric Caregivers Trained</span>
+                    </h3>
+                    
+                    
+                </div>
+
+                
+                
+
+                <div id="PrDateTime" class="ReleaseDateSubHeaddateTime text-center pt20">
+                    Posted On:
+                              21 SEP 2026 5:09PM by PIB Delhi
+                </div>
+                
+                <div class='pt20'>
+                </div>
+                <input type="hidden" name="hydphotoUrl" id="hydphotoUrl" />
+                
+
+                <!-- Release content wrapper for client-side zero-reflow word count -->
+                <div id="pibReleaseBody">
+                    <p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The Ministry of Social Justice And Empowerment is promoting greater mobility, independent living and timely assistance for senior citizens under the <strong>Atal Vayo Abhyudaya Yojana (AVYAY)</strong> through the components namely Rashtriya Vayoshri Yojana, Elderline and the Training of Geriatric Caregivers.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The Rashtriya Vayoshri Yojana (RVY), launched in 2017 and implemented through the Artificial Limbs Manufacturing Corporation of India (ALIMCO), provides free assisted-living devices to senior citizens belonging to BPL categories and low-income groups who suffer from age-related disabilities and infirmities.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Assistive devices such as wheelchairs, walking sticks, hearing aids and spectacles are provided free of cost to improve accessibility, mobility and independent living among senior citizens.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">From FY 2017-18 to FY 2025-26, a total of 589 camps were organised under the scheme, benefiting <strong>8,53,728 senior citizens</strong> through the distribution of <strong>46,32,716 </strong>assistive devices.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">In FY 2017-18, 26 camps were organised, benefiting 34,293 senior citizens through the distribution of 1,14,661 devices. In FY 2018-19, 69 camps benefited 64,701 senior citizens with 5,09,113 devices. This was followed by 43 camps covering 44,476 beneficiaries and distributing 2,73,460 devices in FY 2019-20.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">In FY 2020-21, 51 camps benefited 18,177 senior citizens through 1,36,286 devices. During FY 2021-22, 49 camps covered 40,906 beneficiaries and distributed 2,73,589 devices. In FY 2022-23, 40 camps benefited 97,274 senior citizens through the distribution of 6,13,488 devices.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">In FY 2023-24, 83 camps were organised, benefiting 63,331 senior citizens with 3,18,874 devices. During FY 2024-25, 72 camps covered 1,54,172 beneficiaries and distributed 7,50,971 devices. In FY 2025-26, 156 camps benefited 3,36,398 senior citizens through the distribution of 16,42,274 assistive devices.</span></span></p>
+
+<p style="text-align:center"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><img src="https://static.pib.gov.in/WriteReadData/userfiles/image/2026/sep/image001_20260921171103_1d21e8.jpg" style="height:339px; width:602px" /></span></span></p>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>The Elderline - </strong>National Helpline for Senior Citizens (14567) was dedicated to the nation on 1 October 2021. It provides free information, guidance, emotional support and field-intervention services to senior citizens.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Operational in almost all States and Union Territories, Elderline has emerged as an important support mechanism for addressing issues relating to abuse, abandonment, rescue, emotional distress and access to welfare services.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">From FY 2021-22 to FY 2025-26, <strong>₹</strong><strong>162.21 crore</strong> was released to the National Institute of Social Defence for implementation of the initiative. During this period, the helpline received <strong>more than 29 lakh calls</strong>.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The scheme for <strong>Training of Geriatric Caregivers</strong> was launched in FY 2023-24 to address the growing demand for trained caregivers and strengthen professional geriatric care services.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">From FY 2023-24 to FY 2025-26, a total of <strong>35,480 candidates</strong> were trained under the programme. During the same period, <strong>₹</strong><strong>81.34 crore</strong> was released to the National Institute of Social Defence for its implementation.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Through the provision of assistive devices, accessible helpline services and trained caregivers, AVYAY is creating a comprehensive support ecosystem that enables senior citizens to live safer, healthier, more independent and dignified lives.</span></span></p>
+
+<p style="text-align:center">*****</p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>PR-130- TAR/KV/GA/RK</strong></span></span></p>
+
+                </div>
+
+                <div id="reel_pic">
+                </div>
+
+                <br />
+                <span id="ReleaseId">(Release ID: 2313057)</span>
+                <span id="lblViews">Visitor Counter : 731</span>
+                <div>
+                    
+                </div>
+                
+
+                <span id="lblRefPhoto"></span>
+
+                <div class="BackgroundRelease">
+                    
+                </div>
+                <div>
+                    
+                </div>
+                <div class="ReleaseLang">Read this release in: 
+                
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2313187' target="_blank">
+                            Urdu </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2313123' target="_blank">
+                            हिन्दी </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2313083' target="_blank">
+                            Gujarati </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2313175' target="_blank">
+                            Tamil </a>
+                    
+                </div>
+
+                
+                
+
+                <div class="RelTag">
+                    <ul>
+                        
+                    </ul>
+                </div>
+                <div class="clear">
+                </div>
+
+                <!-- DBIM 3.0 Option 4: Separator Line with Left Share Rail & Right Reading Metrics -->
+                <div class="pr-share pr-share--footer" role="region" aria-label="Share and reading details">
+                    <div class="pr-share__left">
+                        <span class="pr-share__label" aria-hidden="true">Share</span>
+                        <ul class="pr-share__list">
+                            <li><a class="pr-share__btn pr-share__btn--facebook"
+                                href="https://www.facebook.com/sharer/sharer.php?u=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2313057"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on Facebook">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-facebook" xlink:href="#icon-facebook"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--twitter"
+                                href="https://twitter.com/intent/tweet?url=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2313057"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on X">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-twitter" xlink:href="#icon-twitter"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--whatsapp"
+                                href="https://api.whatsapp.com/send?text=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2313057"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on WhatsApp">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-whatsapp" xlink:href="#icon-whatsapp"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--linkedin"
+                                href="https://www.linkedin.com/sharing/share-offsite/?url=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2313057"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on LinkedIn">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-linkedin" xlink:href="#icon-linkedin"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--mail"
+                                href="mailto:?subject=Press+release+from+PIB&amp;body=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2313057"
+                                aria-label="Share by email">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-mail" xlink:href="#icon-mail"></use>
+                                </svg>
+                            </a></li>
+                        </ul>
+                    </div>
+                    <div class="pr-reading-meta" id="prReadingMeta" aria-label="Reading statistics">
+                        <span class="pr-reading-meta__item">
+                            <!-- Modern Document / Word Count Icon -->
+                            <svg class="pr-reading-meta__icon" width="18" height="18" viewbox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5" />
+                                <path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" />
+                            </svg>
+                            <span id="prWordCount">-- words</span>
+                        </span>
+
+                        <span class="pr-reading-meta__divider" aria-hidden="true">|</span>
+
+                        <span class="pr-reading-meta__item">
+                            <!-- Modern Precision Clock / Read Time Icon -->
+                            <svg class="pr-reading-meta__icon" width="18" height="18" viewbox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z" />
+                                <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0" />
+                            </svg>
+                            <span id="prReadTime">-- min read</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div id="RelLink" class="RelLink">
+                    <ul>
+                        
+                    </ul>
+                </div>
+                <center>
+                    
+                </center>
+            </div>
+
+            <div id="update12">
+	
+                    
+                    <input type="hidden" name="Hidden" id="Hidden" />
+                    <div id="P_CategoryManagement" class="ModalWindow" style="border-width:0px;height:60%;width:60%;overflow:auto;display: none">
+		
+                        <div>
+                            <input type="image" name="btnClose" id="btnClose" src="images/close_flat_icon.png" />
+                        </div>
+                        <div id="description">
+                        </div>
+                        <div class="text-center">
+                            <h2>
+                                
+                                <br>
+                                
+                            </h2>
+                        </div>
+                        <br />
+                        <div class="clear">
+                        </div>
+                        
+                    
+	</div>
+                
+</div>
+        </div>
+
+        <div id="PdfDiv" style="display: none;">
+            <table width="100%">
+                <tr>
+                    <td style="font-weight: 200; text-align: center">
+                        Ministry of Social Justice & Empowerment
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: center; font-size: 30px;">
+                            Assistive Devices, Elderline and Trained Caregivers Strengthen Support for Senior Citizens
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: center; font-size: 30px;">
+                            Over 8.53 Lakh Senior Citizens Benefit from More Than 46.32 Lakh Assistive Devices under Rashtriya Vayoshri Yojana<div style='height:30px;width:100%;'></div><div style='height:30px;width:100%;'></div>Elderline Receives More Than 29 Lakh Calls; 35,480 Geriatric Caregivers Trained
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="text-align: center; font-size: 14px;">
+                            Posted On:
+                                          21 SEP 2026 5:09PM by PIB Delhi
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: left; font-size: 16px;">
+                            <p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The Ministry of Social Justice And Empowerment is promoting greater mobility, independent living and timely assistance for senior citizens under the <strong>Atal Vayo Abhyudaya Yojana (AVYAY)</strong> through the components namely Rashtriya Vayoshri Yojana, Elderline and the Training of Geriatric Caregivers.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The Rashtriya Vayoshri Yojana (RVY), launched in 2017 and implemented through the Artificial Limbs Manufacturing Corporation of India (ALIMCO), provides free assisted-living devices to senior citizens belonging to BPL categories and low-income groups who suffer from age-related disabilities and infirmities.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Assistive devices such as wheelchairs, walking sticks, hearing aids and spectacles are provided free of cost to improve accessibility, mobility and independent living among senior citizens.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">From FY 2017-18 to FY 2025-26, a total of 589 camps were organised under the scheme, benefiting <strong>8,53,728 senior citizens</strong> through the distribution of <strong>46,32,716 </strong>assistive devices.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">In FY 2017-18, 26 camps were organised, benefiting 34,293 senior citizens through the distribution of 1,14,661 devices. In FY 2018-19, 69 camps benefited 64,701 senior citizens with 5,09,113 devices. This was followed by 43 camps covering 44,476 beneficiaries and distributing 2,73,460 devices in FY 2019-20.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">In FY 2020-21, 51 camps benefited 18,177 senior citizens through 1,36,286 devices. During FY 2021-22, 49 camps covered 40,906 beneficiaries and distributed 2,73,589 devices. In FY 2022-23, 40 camps benefited 97,274 senior citizens through the distribution of 6,13,488 devices.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">In FY 2023-24, 83 camps were organised, benefiting 63,331 senior citizens with 3,18,874 devices. During FY 2024-25, 72 camps covered 1,54,172 beneficiaries and distributed 7,50,971 devices. In FY 2025-26, 156 camps benefited 3,36,398 senior citizens through the distribution of 16,42,274 assistive devices.</span></span></p>
+
+<p style="text-align:center"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><img src="https://static.pib.gov.in/WriteReadData/userfiles/image/2026/sep/image001_20260921171103_1d21e8.jpg" style="height:339px; width:602px" /></span></span></p>
+
+<p style="text-align:justify">&nbsp;</p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>The Elderline - </strong>National Helpline for Senior Citizens (14567) was dedicated to the nation on 1 October 2021. It provides free information, guidance, emotional support and field-intervention services to senior citizens.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Operational in almost all States and Union Territories, Elderline has emerged as an important support mechanism for addressing issues relating to abuse, abandonment, rescue, emotional distress and access to welfare services.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">From FY 2021-22 to FY 2025-26, <strong>₹</strong><strong>162.21 crore</strong> was released to the National Institute of Social Defence for implementation of the initiative. During this period, the helpline received <strong>more than 29 lakh calls</strong>.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">The scheme for <strong>Training of Geriatric Caregivers</strong> was launched in FY 2023-24 to address the growing demand for trained caregivers and strengthen professional geriatric care services.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">From FY 2023-24 to FY 2025-26, a total of <strong>35,480 candidates</strong> were trained under the programme. During the same period, <strong>₹</strong><strong>81.34 crore</strong> was released to the National Institute of Social Defence for its implementation.</span></span></p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">Through the provision of assistive devices, accessible helpline services and trained caregivers, AVYAY is creating a comprehensive support ecosystem that enables senior citizens to live safer, healthier, more independent and dignified lives.</span></span></p>
+
+<p style="text-align:center">*****</p>
+
+<p style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>PR-130- TAR/KV/GA/RK</strong></span></span></p>
+
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 100; text-align: left; font-size: 16px;">
+                            (Release ID: 2313057)
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 200; text-align: center; font-size: 24px;"></td>
+                </tr>
+            </table>
+        </div>
+        <div class="clearfix">
+        </div>
+
+        <div class="section1">
+            <div id="frst_t">
+                <div id="arr_rm"><div class='sticky-social_mb'><ul class='social_mb'><a href='http://www.facebook.com/share.php?u=https://pib.gov.in/PressReleasePage.aspx?PRID=2313057' target='_blank'><li class='fb_b'   ></li></a><a href='https://twitter.com/intent/tweet?url=https://pib.gov.in/PressReleasePage.aspx?PRID=2313057&text=Assistive Devices, Elderline and Trained Caregivers Strengthen Support for Senior Citizens' target='_blank'><li class='twitter_r'  > </li></a><a href='https://api.whatsapp.com/send?text=https://pib.gov.in/PressReleasePage.aspx?PRID=2313057' target='_blank'><li class='whatsapp_r'  ></li></a><a href='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=&su=Assistive Devices, Elderline and Trained Caregivers Strengthen Support for Senior Citizens&body=https://pib.gov.in/PressReleasePage.aspx?PRID=2313057&ui=2&tf=1&pli=1' title='Share by Email' target='_blank'><li class='fa-envelope_r' ></li></a><a href='https://www.linkedin.com/shareArticle?mini=true&url=https://pib.gov.in/PressReleasePage.aspx?PRID=2313057&title=Assistive Devices, Elderline and Trained Caregivers Strengthen Support for Senior Citizens&summary=My%20favorite%20developer%20program&source=LinkedIn' target='_blank'><li class='fa-linkedin_r'  ></li></a></ul></div></div>
+            </div>
+            <div id="second_t">
+                <div id="sndr_rm"><div class='sticky-social'><ul class='social'><a href='http://www.facebook.com/share.php?u=https://pib.gov.in/PressReleasePage.aspx?PRID=2313057' target='_blank'><li class='fb_b'   ></li></a><a href='https://twitter.com/intent/tweet?url=https://pib.gov.in/PressReleasePage.aspx?PRID=2313057&text=Assistive Devices, Elderline and Trained Caregivers Strengthen Support for Senior Citizens' target='_blank'><li class='twitter_r'  > </li></a><a href='https://api.whatsapp.com/send?text=https://pib.gov.in/PressReleasePage.aspx?PRID=2313057' target='_blank'><li class='whatsapp_r'  ></li></a><a href='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=&su=Assistive Devices, Elderline and Trained Caregivers Strengthen Support for Senior Citizens&body=https://pib.gov.in/PressReleasePage.aspx?PRID=2313057&ui=2&tf=1&pli=1' title='Share by Email' target='_blank'><li class='fa-envelope_r' ></li></a><a href='https://www.linkedin.com/shareArticle?mini=true&url=https://pib.gov.in/PressReleasePage.aspx?PRID=2313057&title=Assistive Devices, Elderline and Trained Caregivers Strengthen Support for Senior Citizens&summary=My%20favorite%20developer%20program&source=LinkedIn' target='_blank'><li class='fa-linkedin_r'  ></li></a></ul></div></div>
+            </div>
+        </div>
+        <input type="hidden" name="ltrTitlee" id="ltrTitlee" value="Assistive Devices, Elderline and Trained Caregivers Strengthen Support for Senior Citizens" />
+        <input type="hidden" name="ltrSubtitlee" id="ltrSubtitlee" value="Over 8.53 Lakh Senior Citizens Benefit from More Than 46.32 Lakh Assistive Devices under Rashtriya Vayoshri Yojana&lt;br/>&lt;br/>Elderline Receives More Than 29 Lakh Calls; 35,480 Geriatric Caregivers Trained" />
+        <input type="hidden" name="ltrDescriptionn" id="ltrDescriptionn" value="&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>The Ministry of Social Justice And Empowerment is promoting greater mobility, independent living and timely assistance for senior citizens under the &lt;strong>Atal Vayo Abhyudaya Yojana (AVYAY)&lt;/strong> through the components namely Rashtriya Vayoshri Yojana, Elderline and the Training of Geriatric Caregivers.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>The Rashtriya Vayoshri Yojana (RVY), launched in 2017 and implemented through the Artificial Limbs Manufacturing Corporation of India (ALIMCO), provides free assisted-living devices to senior citizens belonging to BPL categories and low-income groups who suffer from age-related disabilities and infirmities.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Assistive devices such as wheelchairs, walking sticks, hearing aids and spectacles are provided free of cost to improve accessibility, mobility and independent living among senior citizens.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>From FY 2017-18 to FY 2025-26, a total of 589 camps were organised under the scheme, benefiting &lt;strong>8,53,728 senior citizens&lt;/strong> through the distribution of &lt;strong>46,32,716 &lt;/strong>assistive devices.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>In FY 2017-18, 26 camps were organised, benefiting 34,293 senior citizens through the distribution of 1,14,661 devices. In FY 2018-19, 69 camps benefited 64,701 senior citizens with 5,09,113 devices. This was followed by 43 camps covering 44,476 beneficiaries and distributing 2,73,460 devices in FY 2019-20.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>In FY 2020-21, 51 camps benefited 18,177 senior citizens through 1,36,286 devices. During FY 2021-22, 49 camps covered 40,906 beneficiaries and distributed 2,73,589 devices. In FY 2022-23, 40 camps benefited 97,274 senior citizens through the distribution of 6,13,488 devices.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>In FY 2023-24, 83 camps were organised, benefiting 63,331 senior citizens with 3,18,874 devices. During FY 2024-25, 72 camps covered 1,54,172 beneficiaries and distributed 7,50,971 devices. In FY 2025-26, 156 camps benefited 3,36,398 senior citizens through the distribution of 16,42,274 assistive devices.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:center&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;img src=&quot;https://static.pib.gov.in/WriteReadData/userfiles/image/2026/sep/image001_20260921171103_1d21e8.jpg&quot; style=&quot;height:339px; width:602px&quot; />&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&amp;nbsp;&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>The Elderline - &lt;/strong>National Helpline for Senior Citizens (14567) was dedicated to the nation on 1 October 2021. It provides free information, guidance, emotional support and field-intervention services to senior citizens.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Operational in almost all States and Union Territories, Elderline has emerged as an important support mechanism for addressing issues relating to abuse, abandonment, rescue, emotional distress and access to welfare services.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>From FY 2021-22 to FY 2025-26, &lt;strong>₹&lt;/strong>&lt;strong>162.21 crore&lt;/strong> was released to the National Institute of Social Defence for implementation of the initiative. During this period, the helpline received &lt;strong>more than 29 lakh calls&lt;/strong>.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>The scheme for &lt;strong>Training of Geriatric Caregivers&lt;/strong> was launched in FY 2023-24 to address the growing demand for trained caregivers and strengthen professional geriatric care services.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>From FY 2023-24 to FY 2025-26, a total of &lt;strong>35,480 candidates&lt;/strong> were trained under the programme. During the same period, &lt;strong>₹&lt;/strong>&lt;strong>81.34 crore&lt;/strong> was released to the National Institute of Social Defence for its implementation.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>Through the provision of assistive devices, accessible helpline services and trained caregivers, AVYAY is creating a comprehensive support ecosystem that enables senior citizens to live safer, healthier, more independent and dignified lives.&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;text-align:center&quot;>*****&lt;/p>
+
+&lt;p style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>PR-130- TAR/KV/GA/RK&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+" />
+        <script type="text/javascript">
+                  var mPlayer = document.getElementById("background_music");
+                  var mPlayAction = document.getElementById("playbutton");
+                  var isPlaying = false;
+
+                  function playAudio() {
+                        mPlayer.play();
+                        isPlaying = true;
+                        document.getElementById('stopA').style.display = "block";
+                        document.getElementById('playA').style.display = "none";
+                  }
+
+                  function pauseAudio() {
+                        mPlayer.pause();
+                        isPlaying = false;
+                        document.getElementById('playA').style.display = "block";
+                        document.getElementById('stopA').style.display = "none";
+                  }
+        </script>
+        <script type="text/javascript">
+                  var synth = window.speechSynthesis;
+
+                  function CleanHtml(html) {
+                        html = html.replace(/<script[\s\S]*?<\/script>/gi, '');
+                        return html;
+                  }
+                  function stripHtml(html) {
+                        let tmp = document.createElement("DIV");
+                        tmp.innerHTML = CleanHtml(html);
+                        return tmp.textContent || tmp.innerText || "";
+                  }
+        </script>
+        <script type="text/javascript">
+                  $(document).ready(function () {
+                        $("table").each(function () {
+                              if (!$(this).closest(".table-responsive").length) {
+                                    $(this).wrap("<div class='table-responsive'></div>");
+                              }
+                        });
+
+                        var width = $(window).width();
+                        if (width < 768) {
+                              document.getElementById('frst_t').style.display = "block";
+                              document.getElementById('second_t').style.display = "none";
+                        } else if (width < 991) {
+                              document.getElementById('frst_t').style.display = "block";
+                              document.getElementById('second_t').style.display = "none";
+                        } else if (width < 1199) {
+                              document.getElementById('frst_t').style.display = "none";
+                              document.getElementById('second_t').style.display = "block";
+                        } else {
+                              document.getElementById('frst_t').style.display = "none";
+                              document.getElementById('second_t').style.display = "block";
+                        }
+                  });
+        </script>
+        <style type="text/css">
+            @media print {
+                .sticky-social, .sticky-social_mb, .pull-right, #printPDF {
+                    display: none !important;
+                }
+            }
+
+            .f_vl {
+                padding-right: 30px;
+                font-size: 17px;
+                cursor: pointer;
+            }
+
+            .log_oo {
+                display: flex;
+                justify-content: space-between;
+            }
+
+                .log_oo img {
+                    width: 150px;
+                }
+
+            .sticky-social_mb {
+                position: fixed;
+                bottom: 0px;
+                padding: 0px;
+                margin: 0px;
+                width: 100%;
+            }
+
+            .social_mb {
+                list-style: none;
+                display: flex;
+                width: 100%;
+                margin-bottom: -8px;
+            }
+
+                .social_mb a {
+                    padding: 8px 0px;
+                    font-size: 30px;
+                    transition: all 0.8s ease-in-out;
+                    width: 20% !important;
+                    text-align: center;
+                }
+        </style>
+        <style type="text/css">
+            .section1 {
+                position: relative;
+                padding: 10px 0px;
+                width: 100%;
+            }
+
+            .sticky-social {
+                position: fixed;
+                top: 20px;
+                left: 0px;
+                padding: 0px;
+                margin: 0px;
+            }
+
+            .social {
+                list-style: none;
+            }
+
+                .social a li {
+                    padding: 8px 12px;
+                    font-size: 25px;
+                    transition: all 0.8s ease-in-out;
+                }
+
+                    .social a li:hover {
+                        margin-right: -30px;
+                        box-shadow: 2px 5px 10px grey;
+                    }
+
+                        .social a li:hover .fa {
+                            margin-left: 20px;
+                        }
+
+            .fb_b {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .twitter_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .whatsapp_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .fa-envelope_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .fa-linkedin_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+        </style>
+        <style type="text/css">
+            @media only screen and (max-device-width: 767px) {
+                p span img {
+                    max-width: 90% !important;
+                    height: auto !important;
+                }
+
+                p img {
+                    max-width: 90% !important;
+                    height: auto !important;
+                }
+
+                h2 {
+                    font-size: var(--dbim-h2, 20px);
+                    font-weight: 600 !important;
+                }
+
+                h3 {
+                    font-size: var(--dbim-h3, 16px);
+                    font-weight: 600 !important;
+                }
+            }
+        </style>
+        <style type="text/css">
+            .film-roll-badge {
+                position: absolute;
+                top: 82%;
+                right: 20px;
+                width: 230px;
+                height: 70px;
+                background: repeating-linear-gradient( to right, var(--dbim-green-key, #0F5757) 0px, var(--dbim-green-key, #0F5757) 18px, var(--dbim-text, #150202) 18px, var(--dbim-text, #150202) 36px );
+                border-top: 8px solid var(--dbim-green-key, #0F5757);
+                border-bottom: 8px solid var(--dbim-green-key, #0F5757);
+                border-radius: 8px;
+                overflow: hidden;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+                animation: moveFilm 8s linear infinite;
+                z-index: 10;
+            }
+
+                .film-roll-badge::before,
+                .film-roll-badge::after {
+                    content: "";
+                    position: absolute;
+                    width: 100%;
+                    height: 10px;
+                    background: repeating-linear-gradient( to right, var(--dbim-green-key, #0F5757) 0px, var(--dbim-green-key, #0F5757) 10px, #fff 10px, #fff 20px );
+                    left: 0;
+                    z-index: 2;
+                }
+
+                .film-roll-badge::before {
+                    top: -4px;
+                }
+
+                .film-roll-badge::after {
+                    bottom: -4px;
+                }
+
+            .film-roll-inner {
+                position: relative;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                animation: flicker 2s infinite ease-in-out;
+            }
+
+            .countdown-text {
+                font-size: 1.3rem;
+                font-weight: 700;
+                color: #fff;
+                text-shadow: 0 0 6px rgba(255, 255, 255, 0.4), 0 0 10px #000;
+                white-space: nowrap;
+            }
+
+            @keyframes moveFilm {
+                0% {
+                    background-position: 0 0;
+                }
+
+                100% {
+                    background-position: 120px 0;
+                }
+            }
+
+            @keyframes flicker {
+                0%, 100% {
+                    opacity: 1;
+                }
+
+                50% {
+                    opacity: 0.9;
+                }
+
+                25% {
+                    opacity: 0.95;
+                }
+
+                75% {
+                    opacity: 0.85;
+                }
+            }
+
+            @media (max-width: 1500px) {
+                .film-roll-badge {
+                    top: 68%;
+                    right: 18px;
+                    height: 65px;
+                    font-size: 0.85rem;
+                }
+
+                .press-section {
+                    margin-top: 35px;
+                }
+            }
+
+            @media (max-width: 992px) {
+                .film-roll-badge {
+                    top: 52%;
+                    right: 10px;
+                    width: 200px;
+                    height: 60px;
+                }
+            }
+
+            @media (max-width: 768px) {
+                .film-roll-badge {
+                    top: 56%;
+                    right: 10px;
+                    width: 124px;
+                    height: 55px;
+                }
+
+                .countdown-text {
+                    font-size: 0.9rem;
+                }
+            }
+
+            @media (max-width: 576px) {
+                .film-roll-badge {
+                    top: 59%;
+                    right: 5px;
+                    height: 50px;
+                }
+
+                .countdown-text {
+                    font-size: 0.85rem;
+                }
+            }
+        </style>
+        <script type="text/javascript">
+                  const festivalStart = new Date("2025-11-20T00:00:00").getTime();
+                  const festivalEnd = new Date("2025-11-28T23:59:59").getTime();
+                  const countdownElement = document.getElementById("countdown");
+
+                  if (countdownElement) {
+                        const interval = setInterval(() => {
+                              const now = new Date().getTime();
+
+                              if (now < festivalStart) {
+                                    const diff = festivalStart - now;
+                                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                                    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+                                    countdownElement.innerHTML = `${days} Day${days !== 1 ? 's' : ''} ${hours} Hour${hours !== 1 ? 's' : ''} to go`;
+                              } else if (now >= festivalStart && now <= festivalEnd) {
+                                    const dayNumber = Math.floor((now - festivalStart) / (1000 * 60 * 60 * 24)) + 1;
+                                    countdownElement.innerHTML = `56th IFFI - Day ${dayNumber}`;
+                              } else {
+                                    countdownElement.innerHTML = `✨ IFFI closes but never ends…`;
+                                    const elements = document.querySelectorAll('.film-roll-badge');
+                                    elements.forEach(el => el.style.width = "350px");
+                                    clearInterval(interval);
+                              }
+                        }, 1000);
+                  }
+        </script>
+        <script type="text/javascript">
+                  const miffStart = new Date("2026-06-15T00:00:00").getTime();
+                  const miffEnd = new Date("2026-06-15T23:59:59").getTime();
+                  const miffElement = document.getElementById("miff");
+
+                  if (miffElement) {
+                        const miffInterval = setInterval(() => {
+                              const now = new Date().getTime();
+
+                              if (now < miffStart) {
+                                    const diff = miffStart - now;
+                                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                                    miffElement.innerHTML = `${days} Day${days === 1 ? '' : 's'} to MIFF ...`;
+                              } else if (now >= miffStart && now <= miffEnd) {
+                                    const dayNumber = Math.floor((now - miffStart) / (1000 * 60 * 60 * 24)) + 1;
+                                    miffElement.innerHTML = `19th MIFF - Day ${dayNumber}`;
+                              } else {
+                                    miffElement.innerHTML = `✨ MIFF concludes, cinema lives on...`;
+                                    document.querySelectorAll('.film-roll-badge').forEach(el => el.style.width = "350px");
+                                    clearInterval(miffInterval);
+                              }
+                        }, 1000);
+                  }
+        </script>
+    
+
+<script type="text/javascript">
+//<![CDATA[
+(function() {var fn = function() {$get("sc_HiddenField").value = '';Sys.Application.remove_init(fn);};Sys.Application.add_init(fn);})();Sys.Application.add_init(function() {
+    $create(Sys.Extended.UI.ModalPopupBehavior, {"BackgroundCssClass":"modalBackground","PopupControlID":"P_CategoryManagement","dynamicServicePath":"/PressReleasePage.aspx","id":"mpe"}, null, null, $get("Hidden"));
+});
+//]]>
+</script>
+<input type="hidden" name="__ncforminfo" value="z-ua0fy908Hxtpc0haN-VybxF2rbtkgAwD12mdYqjKHYeu3b7e3meGGNi8sqdi7m5tEpwPut2kxJ0pX0V8yHKBI9HR7OBZZohyOI4J3dzT69OLpQXcNSmA=="/></form>
+    
+
+<script type="application/json" id="pibConsentConfig">{"ga4Id":"G-Q414Y0X6EE,G-QJJ6LZ8LHV","policyUrl":"/CookiePolicy.aspx","text":{"bannerLabel":"Cookie consent","title":"Cookies on this website","body":"We use essential cookies to make this website work. We also set analytics cookies when you arrive, so we can see how the site is used and improve it - you can switch these off below or at any time from the Cookie Policy page. Cookies from embedded social media content are set only if you allow them.","policyLink":"Read our Cookie Policy","accept":"Accept all","reject":"Reject optional","customize":"Customise","prefsTitle":"Cookie preferences","prefsIntro":"Choose which cookies this website may set. Essential cookies cannot be switched off because the site does not work without them. Analytics cookies are on unless you turn them off. Social media cookies stay off until you allow them. You can change these choices at any time from the Cookie Policy page.","essentialName":"Essential cookies","essentialDesc":"Needed for the site to function. These remember your session, your language and region, your text size and colour theme, and verify the security check on forms. They are always on.","analyticsName":"Analytics cookies","analyticsDesc":"Help us understand how visitors use the site - which pages are read and how long people stay - so it can be improved. The information is collected in a form that does not directly identify you. These are on when you arrive; switching them off here stops them and deletes the ones already set.","socialName":"Social media cookies","socialDesc":"Set by content embedded from X, Facebook and YouTube, such as timelines and videos. These platforms may use them to track you across websites. They stay off until you allow them.","save":"Save preferences","cancel":"Cancel"}}</script>
+<script type="text/javascript" src='/js/consent.js?v=10'></script>
+
+<script type="text/javascript" src='/js/consent-embeds.js?v=10'></script>
+
+
+    <!-- Minimal O(N) Time and O(1) Auxiliary Space Word Count & Read Time Calculation -->
+    <script type="text/javascript">
+            (function () {
+                  function calculateReadingStats() {
+                        var bodyEl = document.getElementById("pibReleaseBody");
+                        if (!bodyEl) return;
+
+                        // textContent extracts text without triggering expensive layout/reflow computations
+                        var text = bodyEl.textContent || "";
+                        var words = 0;
+                        var inWord = false;
+
+                        // O(N) single pass character code scan: achieves O(1) space with zero array allocations
+                        for (var i = 0, len = text.length; i < len; i++) {
+                              var code = text.charCodeAt(i);
+                              // Delimits on ASCII whitespace, control characters, tabs, newlines, and non-breaking spaces (160)
+                              if (code <= 32 || code === 160) {
+                                    inWord = false;
+                              } else if (!inWord) {
+                                    inWord = true;
+                                    words++;
+                              }
+                        }
+
+                        // Standard 250 WPM reading speed (e.g., 612 words yields 2 min read)
+                        var minutes = Math.max(1, Math.round(words / 250));
+
+                        var elWords = document.getElementById("prWordCount");
+                        var elTime = document.getElementById("prReadTime");
+
+                        if (elWords) elWords.textContent = words + (words === 1 ? " word" : " words");
+                        if (elTime) elTime.textContent = minutes + " min read";
+                  }
+
+                  if (document.readyState === "loading") {
+                        document.addEventListener("DOMContentLoaded", calculateReadingStats);
+                  } else {
+                        calculateReadingStats();
+                  }
+            })();
+    </script>
+
+    <script type="text/javascript">
+(function () {
+    try {
+        if (window.self === window.top) { return; }
+    } catch (e) { return; }
+    var s = document.createElement("style");
+    s.textContent = ".sticky-social, .sticky-social_mb { display: none !important; }";
+    (document.head || document.documentElement).appendChild(s);
+}());
+    </script>
+</body>
+</html>

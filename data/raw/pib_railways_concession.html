@@ -1,0 +1,1219 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head id="Head1"><title>
+	Press Release Page | Press Information Bureau
+</title><link href="css/style.css?v=1" rel="stylesheet" type="text/css" /><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><link rel="alternate stylesheet" href="css/change.css?v=1" media="screen" title="change" /><link rel="alternate stylesheet" href="css/green.css?v=1" media="screen" title="green" /><link rel="alternate stylesheet" href="css/yellow.css" media="screen" title="yellow" /><link rel="stylesheet" type="text/css" href="css/prtint.css" media="print" /><link rel="stylesheet" href="css/style3.1.css" type="text/css" /><link id="pibA11yCss" rel="stylesheet" href="/css/accessibility.css?v=7" type="text/css" />
+    <script type="text/javascript">
+        (function (d) {
+            var t = "";
+            try {
+                t = window.localStorage.getItem("pibStyle") || "";
+            } catch (e) {
+                t = "";
+            }
+            if (t === "orange") {
+                t = "yellow";
+            }
+            var c = t === "change" ? " pib-hc"
+                : t === "green" ? " pib-theme-green"
+                : t === "yellow" ? " pib-theme-yellow" : "";
+            d.documentElement.className += c + " pib-a11y-content";
+        }(document));
+    </script>
+
+    <script src="js/jquery.min.js" type="text/javascript"></script>
+    <script type="text/javascript" src="/js/accessibility.js?v=7"></script>
+
+    <script type="text/javascript">
+            $(document).ready(function () {
+                  function getParameterByName(name) {
+                        var url = window.location.href;
+                        name = name.replace(/[\[\]]/g, '\\$&');
+                        var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+                              results = regex.exec(url);
+                        if (!results) return null;
+                        if (!results[2]) return '';
+                        return decodeURIComponent(results[2].replace(/\+/g, ' '));
+                  }
+                  let prid = parseInt(getParameterByName('PRID'), 10);
+
+                  if (!isNaN(prid) && prid > 0) {
+                        $.ajax({
+                              type: "POST",
+                              url: "AjaxMethod.aspx/UpdatePRHitCount",
+                              async: false,
+                              data: JSON.stringify({ 'PermId': prid }),
+                              contentType: "application/json; charset=utf-8",
+                              dataType: "json",
+                              success: function (response) {
+                                    console.log(response);
+                              },
+                              error: function (error) {
+                                    console.log("Error in AJAX request", error);
+                              }
+                        });
+                  } else {
+                        console.log("Invalid parameters:", prid);
+                  }
+            });
+    </script>
+    <style type="text/css">
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #000;
+            color: #fff;
+            padding: 20px;
+        }
+
+        full-width {
+            width: 100%;
+        }
+
+        .logo-left, .logo-center, .countdown {
+            display: flex;
+            align-items: center;
+        }
+
+            .logo-left img, .logo-center img {
+                height: 70px;
+            }
+
+        .countdown {
+            text-align: center;
+            background-color: var(--dbim-text, #150202);
+            border-radius: 10px;
+            padding: 10px;
+            border: 2px solid grey;
+        }
+
+        .firstnumber {
+            color: #000000;
+            position: absolute;
+            top: 50px;
+            right: 90px;
+            font-size: 30px;
+        }
+
+        .secondnumber {
+            position: absolute;
+            color: #000000;
+            right: 45px;
+            top: 50px;
+            font-size: 30px;
+        }
+
+        .countdown .days {
+            font-size: 35px;
+            color: gold;
+        }
+
+        .countdown p {
+            margin: 0;
+        }
+
+        .countdown .text {
+            font-size: 16px;
+        }
+
+        a {
+            word-break: break-all;
+        }
+
+        iframe, img {
+            max-width: 100%;
+        }
+        .innner-page-main-about-us-content-right-part ul > li, .content-area ul > li {
+  /*list-style: none !important;*/
+}
+        /* === DBIM 3.0 Option 4 Separator Line & Reading Meta Styling === */
+        .pr-share--footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-top: 1px solid var(--dbim-border, #d1d5db);
+            padding-top: 16px;
+            margin-top: 24px;
+        }
+
+        .pr-share__left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .pr-reading-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            color: var(--dbim-text-secondary, #475569);
+            font-weight: 500;
+            white-space: nowrap;
+            margin-left: auto;
+        }
+
+        .pr-reading-meta__item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pr-reading-meta__divider {
+            color: var(--dbim-border, #cbd5e1);
+            font-weight: 300;
+        }
+
+        .pib-hc .pr-reading-meta,
+        .pib-hc .pr-reading-meta svg {
+            color: currentColor !important;
+        }
+
+        @media (max-width: 680px) {
+            .pr-share--footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .pr-reading-meta {
+                margin-left: 0;
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+
+        @media(max-width:1199px) {
+            .firstnumber {
+                top: 40px;
+                right: 72px;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 35px;
+                top: 40px;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:990px) {
+            .firstnumber {
+                top: 25px;
+                right: 54px;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 25px;
+                top: 25px;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:768px) {
+            .countdown, .days {
+                font-size: 12px !important;
+            }
+
+            .firstnumber {
+                top: 25%;
+                right: 8%;
+                font-size: 30px;
+            }
+
+            .secondnumber {
+                right: 4.5%;
+                top: 25%;
+                font-size: 30px;
+            }
+        }
+
+        @media(max-width:475px) {
+            .countdown, .days {
+                font-size: 10px !important;
+                top: 20%;
+            }
+
+            .bannerimgdiv {
+                padding: 0 !important;
+            }
+
+            .bannerimg {
+                width: 108% !important;
+            }
+        }
+    </style>
+    <script type="text/javascript">
+$(function () {
+    $("[id*=printPDF]").click(function () {
+        $("[id*=hfGridHtml]").val($("#PdfDiv").html());
+    });
+});
+$(function () {
+    $("[id*=printPDFEvent]").click(function () {
+        $("[id*=hfGridHtml]").val($("#PdfDiv").html());
+    });
+});
+</script>
+
+    <link id="pibConsentCss" href="/css/consent.css?v=8" rel="stylesheet" type="text/css" /><link id="pibFontsCss" href="/css/fonts-noto.css?v=6" rel="stylesheet" type="text/css" /><link id="pibDbimCss" href="/css/dbim.css?v=1120" rel="stylesheet" type="text/css" /><meta property="og:title" content="Railways Does not Consider Fares as a Trade Secret; Any Changes in Passenger Fare Rationalisation, Revisions, etc. Undertaken From Time to Time are Widely Published: Shri Ashwini Vaishnaw" /><meta property="og:url" content="https://pib.gov.in/PressReleasePage.aspx?PRID=2238430" /><meta property="og:description" content="Ministry of Railway does not consider ticket fare as a “trade secret”. The information related to fares for all categories of Passenger Services is a widely published information available in the publ" /><meta property="og:image" content="https://static.pib.gov.in/WriteReadData/specificdocs/photo/2026/sep/ph_9780_20260902_18024501.png" /><meta property="og:type" content="article" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://static.pib.gov.in/WriteReadData/specificdocs/photo/2026/sep/ph_9780_20260902_18024501.png" />
+                                <script>!function(e){var n="https://s.go-mpulse.net/boomerang/";if("False"=="True")e.BOOMR_config=e.BOOMR_config||{},e.BOOMR_config.PageParams=e.BOOMR_config.PageParams||{},e.BOOMR_config.PageParams.pci=!0,n="https://s2.go-mpulse.net/boomerang/";if(window.BOOMR_API_key="C4E7H-KSCMC-422L4-W3EM5-U36MF",function(){function e(){if(!i){var e=document.createElement("script");e.id="boomr-scr-as",e.src=window.BOOMR.url,e.async=!0,o.parentNode.appendChild(e),i=!0}}function t(e){i=!0;var n,t,a,r,d=document,O=window;if(window.BOOMR.snippetMethod=e?"if":"i",t=function(e,n){var t=d.createElement("script");t.id=n||"boomr-if-as",t.src=window.BOOMR.url,BOOMR_lstart=(new Date).getTime(),e=e||d.body,e.appendChild(t)},!window.addEventListener&&window.attachEvent&&navigator.userAgent.match(/MSIE [67]\./))return window.BOOMR.snippetMethod="s",void t(o.parentNode,"boomr-async");a=document.createElement("IFRAME"),a.src="about:blank",a.title="",a.role="presentation",a.loading="eager",r=(a.frameElement||a).style,r.width=0,r.height=0,r.border=0,r.display="none",o.parentNode.appendChild(a);try{O=a.contentWindow,d=O.document.open()}catch(_){n=document.domain,a.src="javascript:var d=document.open();d.domain='"+n+"';void(0);",O=a.contentWindow,d=O.document.open()}if(n)d._boomrl=function(){this.domain=n,t()},d.write("<bo"+"dy onload='document._boomrl();'>");else if(O._boomrl=function(){t()},O.addEventListener)O.addEventListener("load",O._boomrl,!1);else if(O.attachEvent)O.attachEvent("onload",O._boomrl);d.close()}function a(e){window.BOOMR_onload=e&&e.timeStamp||(new Date).getTime()}if(!window.BOOMR||!window.BOOMR.version&&!window.BOOMR.snippetExecuted){window.BOOMR=window.BOOMR||{},window.BOOMR.snippetStart=(new Date).getTime(),window.BOOMR.snippetExecuted=!0,window.BOOMR.snippetVersion=12,window.BOOMR.url=n+"C4E7H-KSCMC-422L4-W3EM5-U36MF";var o=document.currentScript||document.getElementsByTagName("script")[0],i=!1,r=document.createElement("link");if(r.relList&&"function"==typeof r.relList.supports&&r.relList.supports("preload")&&"as"in r)window.BOOMR.snippetMethod="p",r.href=window.BOOMR.url,r.rel="preload",r.as="script",r.addEventListener("load",e),r.addEventListener("error",function(){t(!0)}),setTimeout(function(){if(!i)t(!0)},3e3),BOOMR_lstart=(new Date).getTime(),o.parentNode.appendChild(r);else t(!1);if(window.addEventListener)window.addEventListener("load",a,!1);else if(window.attachEvent)window.attachEvent("onload",a)}}(),"".length>0)if(e&&"performance"in e&&e.performance&&"function"==typeof e.performance.setResourceTimingBufferSize)e.performance.setResourceTimingBufferSize();!function(){if(BOOMR=e.BOOMR||{},BOOMR.plugins=BOOMR.plugins||{},!BOOMR.plugins.AK){var n=""=="true"?1:0,t="",a="m6wmxraxh5kfa2yht6sa-f-5a73b41ca-clientnsv4-s.akamaihd.net",o="false"=="true"?2:1,i={"ak.v":"41","ak.cp":"1825201","ak.ai":parseInt("1215205",10),"ak.ol":"0","ak.cr":19,"ak.ipv":4,"ak.proto":"http/1.1","ak.rid":"1605a6a6","ak.r":43829,"ak.a2":n,"ak.m":"dscb","ak.n":"ff","ak.cport":28228,"ak.gh":"23.63.84.76","ak.quicv":"","ak.tlsv":"tls1.3","ak.0rtt":"","ak.0rtt.ed":"","ak.csrc":"-","ak.acc":"bbr","ak.t":"1795661732","ak.ak":"hOBiQwZUYzCg5VSAfCLimQ==Dt96Lkcf8kLknV4bfkLEyGcgCJ0DWtDoIMtZ+1dWBkJC+B3Uc/5z2EkLhka5GP6Y5Z41PpiuEOaZONs6I2ILfu0IafRuKkZhgK4ZK3OV/3uGXU8XuTtHxEjEBDzKqeFW26SxrK3TPD4mBb5jxod/oITFSJRMEZBQfCljN8nJVjMrSaPfKYxre6V5ZCCsZ5pMQNJ5oFuHNvrHjpv77H6k2QxOOAuq6yHRIHyRsAg9Vext3z42Ue86vBKMiw21HgGKW8Adq/NYRGPpM4wO75O5F0qdYf4PqRnVdr51reLriDMKocKrC+qfrIEYPMrLlkD22YDGXyuNNYFePMOHawqB5djo5l/dAv0yyVjiWqqiI4nh2zyTpeiiPGRUkvhrJOcfYJoNI8rh6dKYE3ChBIpE/B+luBus9bvvqEfJamP4rWQ=","ak.pv":"9","ak.dpoabenc":"","ak.tf":o};if(""!==t)i["ak.ruds"]=t;var r={i:!1,av:function(n){var t="http.initiator";if(n&&(!n[t]||"spa_hard"===n[t]))i["ak.feo"]=void 0!==e.aFeoApplied?1:0,BOOMR.addVar(i)},rv:function(){var e=["ak.cport","ak.cr","ak.csrc","ak.gh","ak.ipv","ak.m","ak.n","ak.ol","ak.proto","ak.quicv","ak.tlsv","ak.0rtt","ak.0rtt.ed","ak.r","ak.acc","ak.t","ak.tf"];BOOMR.removeVar(e)}};BOOMR.plugins.AK={akVars:i,akDNSPreFetchDomain:a,init:function(){if(!r.i){var e=BOOMR.subscribe;e("before_beacon",r.av,null,null),e("onbeacon",r.rv,null,null),r.i=!0}return this},is_complete:function(){return!0}}}}()}(window);</script></head>
+<body>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"
+     style="position:absolute;width:0;height:0;overflow:hidden" id="dbim-icon-sprite">
+    <defs>
+        <symbol id="icon-angle-double-left" viewBox="0 0 24 24"><path d="M11.6 4.6 4.2 12l7.4 7.4 2.2-2.2L8.6 12l5.2-5.2z"/><path d="M19 4.6 11.6 12 19 19.4l2.2-2.2L16 12l5.2-5.2z"/></symbol>
+        <symbol id="icon-angle-double-right" viewBox="0 0 24 24"><path d="M12.4 4.6 10.2 6.8 15.4 12l-5.2 5.2 2.2 2.2L19.8 12z"/><path d="M5 4.6 2.8 6.8 8 12l-5.2 5.2L5 19.4 12.4 12z"/></symbol>
+        <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="M20.8 10.6H9.6v2.8h11.2z"/><path d="M10.8 5.6 3.2 12l7.6 6.4z"/></symbol>
+        <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M3.2 10.6h11.2v2.8H3.2z"/><path d="M13.2 5.6 20.8 12l-7.6 6.4z"/></symbol>
+        <symbol id="icon-blogger" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6.4 2.4h11.2a4 4 0 0 1 4 4v11.2a4 4 0 0 1-4 4H6.4a4 4 0 0 1-4-4V6.4a4 4 0 0 1 4-4zm2.8 5.2a2 2 0 0 0 0 4h2.4a2 2 0 0 0 0-4zm0 5.6a2 2 0 0 0 0 4h5.6a2 2 0 0 0 0-4z"/></symbol>
+        <symbol id="icon-calendar" viewBox="0 0 24 24"><path d="M7.6 2.4H10v2.4H7.6z"/><path d="M14 2.4h2.4v2.4H14z"/><path fill-rule="evenodd" d="M4 4.8h16a1.6 1.6 0 0 1 1.6 1.6v13.2a1.6 1.6 0 0 1-1.6 1.6H4a1.6 1.6 0 0 1-1.6-1.6V6.4A1.6 1.6 0 0 1 4 4.8zm.4 5.6v8.4h15.2v-8.4z"/><path d="M6.4 12.4h3.2v3.2H6.4z"/></symbol>
+        <symbol id="icon-chevron-left" viewBox="0 0 24 24"><path d="M15.4 4.6 8 12l7.4 7.4 2.2-2.2L12.4 12l5.2-5.2z"/></symbol>
+        <symbol id="icon-chevron-right" viewBox="0 0 24 24"><path d="M8.6 4.6 6.4 6.8 11.6 12l-5.2 5.2 2.2 2.2L16 12z"/></symbol>
+        <symbol id="icon-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/></symbol>
+        <symbol id="icon-download" viewBox="0 0 24 24"><path d="M10.8 3h2.4v7.6h3.4L12 16.6l-4.6-6h3.4z"/><path d="M4 17.2h2.4v2.4h11.2v-2.4H20v3.2a1.4 1.4 0 0 1-1.4 1.4H5.4A1.4 1.4 0 0 1 4 20.4z"/></symbol>
+        <symbol id="icon-facebook" viewBox="0 0 24 24"><path d="M13.6 21.6v-8.4h2.8l.42-3.3h-3.22V7.8c0-.95.27-1.6 1.64-1.6h1.74V3.26a23 23 0 0 0-2.54-.13c-2.5 0-4.22 1.53-4.22 4.34v2.43H7.4v3.3h2.82v8.4z"/></symbol>
+        <symbol id="icon-fact-check" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4 3.6 5.6v6.2c0 4.6 3.4 8.6 8.4 9.8 5-1.2 8.4-5.2 8.4-9.8V5.6zm-1 13.2-3.6-3.6 1.7-1.7 1.9 1.9 4.5-4.5 1.7 1.7z"/></symbol>
+        <symbol id="icon-hashtag" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8.8 3h2.4l-1 6h3.2l1-6h2.4l-1 6h3.4v2.4h-3.8l-.6 3.2h3.6V17h-4l-1 5h-2.4l1-5h-3.2l-1 5H5.4l1-5H3V14.6h3.8l.6-3.2H3.8V9h4zm.6 8.4-.6 3.2h3.2l.6-3.2z"/></symbol>
+        <symbol id="icon-home" viewBox="0 0 24 24"><path d="M12 3.4 2.8 11.6h2.4v8.4a1 1 0 0 0 1 1h3.3v-5.4h5v5.4h3.3a1 1 0 0 0 1-1v-8.4h2.4z"/></symbol>
+        <symbol id="icon-instagram" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.6 2.4h8.8a5.2 5.2 0 0 1 5.2 5.2v8.8a5.2 5.2 0 0 1-5.2 5.2H7.6a5.2 5.2 0 0 1-5.2-5.2V7.6a5.2 5.2 0 0 1 5.2-5.2zm0 2.4a2.8 2.8 0 0 0-2.8 2.8v8.8a2.8 2.8 0 0 0 2.8 2.8h8.8a2.8 2.8 0 0 0 2.8-2.8V7.6a2.8 2.8 0 0 0-2.8-2.8z"/><path fill-rule="evenodd" d="M12 6.8a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4zm0 2.4a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6z"/><circle cx="17.3" cy="6.7" r="1.3"/></symbol>
+        <symbol id="icon-linkedin" viewBox="0 0 24 24"><path d="M4.8 8.8h3.6v12H4.8z"/><circle cx="6.6" cy="5.4" r="2.1"/><path d="M10.8 8.8h3.45v1.65h.05c.48-.9 1.65-1.85 3.4-1.85 3.63 0 4.3 2.35 4.3 5.4v6.6h-3.6v-5.85c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1v5.95h-3.6z"/></symbol>
+        <symbol id="icon-mail" viewBox="0 0 24 24"><path d="M2.4 7.6v9.2a1.6 1.6 0 0 0 1.6 1.6h16a1.6 1.6 0 0 0 1.6-1.6V7.6L12 14z"/><path d="M21.2 5.4H2.8L12 11.8z"/></symbol>
+        <symbol id="icon-mail-open" viewBox="0 0 24 24"><path d="M2.4 9.8h19.2v9.6A1.6 1.6 0 0 1 20 21H4a1.6 1.6 0 0 1-1.6-1.6z"/><path d="M12 2.6 21.6 9.2h-3.8L12 5.3 6.2 9.2H2.4z"/><path d="m3.9 11.2 8.1 5.4 8.1-5.4 1.5 1.3-9.6 6.4-9.6-6.4z"/></symbol>
+        <symbol id="icon-map-marker" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4a7 7 0 0 0-7 7c0 5.2 7 12.2 7 12.2s7-7 7-12.2a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></symbol>
+        <symbol id="icon-newspaper" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.8 4.4h14.8v15.2H2.8zm2 2v11.2h10.8V6.4z"/><path d="M6 7.6h8.4v1.6H6z"/><path d="M6 10.8h8.4v1.6H6z"/><path d="M6 14h5.2v1.6H6z"/><path d="M18.4 8.4h2.8v9.6a1.4 1.4 0 0 1-2.8 0z"/></symbol>
+        <symbol id="icon-pause" viewBox="0 0 24 24"><rect x="7.4" y="4" width="3.6" height="16" rx="0.9"/><rect x="13" y="4" width="3.6" height="16" rx="0.9"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="M8 4.5v15l12-7.5z"/></symbol>
+        <symbol id="icon-picture" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2.4 5.2h19.2v13.6H2.4zm2 2v9.6h15.2V7.2z"/><path d="M5.6 16.4 10 11l2.6 3 2-2.2 4 4.6z"/><circle cx="8" cy="10.4" r="1.5"/></symbol>
+        <symbol id="icon-press-conference" viewBox="0 0 24 24"><circle cx="12" cy="5.2" r="2.6"/><path d="M7.6 12.2a4.4 4.4 0 0 1 8.8 0z"/><circle cx="4.9" cy="9.6" r="2.2"/><path d="M1.8 15.2a3.1 3.1 0 0 1 6.2 0z"/><circle cx="19.1" cy="9.6" r="2.2"/><path d="M16 15.2a3.1 3.1 0 0 1 6.2 0z"/><path d="M6.6 13.6h10.8l2.2 7.8H4.4z"/></symbol>
+        <symbol id="icon-print" viewBox="0 0 24 24"><path d="M6.4 2.8h11.2v4.4H6.4z"/><path d="M4 8.4h16a1.6 1.6 0 0 1 1.6 1.6v5.6a1.6 1.6 0 0 1-1.6 1.6h-1.6v-2.8H6v2.8H4a1.6 1.6 0 0 1-1.6-1.6V10A1.6 1.6 0 0 1 4 8.4z"/><path d="M7.2 15.6h9.6v5.6H7.2z"/></symbol>
+        <symbol id="icon-rss" viewBox="0 0 24 24"><circle cx="4.8" cy="19.2" r="2.4"/><path d="M2.4 11.2v3.2a6.4 6.4 0 0 1 6.4 6.4H12A9.6 9.6 0 0 0 2.4 11.2z"/><path d="M2.4 4.8V8A13.6 13.6 0 0 1 16 21.6h3.2A16.8 16.8 0 0 0 2.4 4.8z"/></symbol>
+        <symbol id="icon-search-plus" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10 2.8a7.2 7.2 0 1 0 0 14.4 7.2 7.2 0 0 0 0-14.4zm0 2.4a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6z"/><path d="M15.3 14.6 21.2 20.5l-1.5 1.5-5.9-5.9z"/><path d="M9.2 6.8h1.6v2.4h2.4v1.6h-2.4v2.4H9.2v-2.4H6.8V9.2h2.4z"/></symbol>
+        <symbol id="icon-share" viewBox="0 0 24 24"><circle cx="18" cy="5.6" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="18.4" r="3"/><path d="M8.3 10.9 15.7 7.2l.9 1.8-7.4 3.7z"/><path d="M9.2 13.1 16.6 16.8l-.9 1.8-7.4-3.7z"/></symbol>
+        <symbol id="icon-twitter" viewBox="0 0 24 24"><path d="M4.2 3h4.3l11.3 18h-4.3z"/><path d="M19.3 3h-2.6L4.2 21h2.6z"/></symbol>
+        <symbol id="icon-university" viewBox="0 0 24 24"><path d="M12 2.4 21.6 7.2v1.6H2.4V7.2z"/><path d="M4.8 10.4h2.4v8H4.8z"/><path d="M9.2 10.4h2.4v8H9.2z"/><path d="M13.4 10.4h2.4v8h-2.4z"/><path d="M17.6 10.4H20v8h-2.4z"/><path d="M3.2 19.8h17.6v1.8H3.2z"/></symbol>
+        <symbol id="icon-volume-up" viewBox="0 0 24 24"><path d="M3.2 9.2h3.3l5-4.2v14l-5-4.2H3.2z"/><path d="M14.6 8.4a5 5 0 0 1 0 7.2l1.6 1.6a7.2 7.2 0 0 0 0-10.4z"/><path d="M17.4 5.6a8.8 8.8 0 0 1 0 12.8l1.5 1.5a10.9 10.9 0 0 0 0-15.8z"/></symbol>
+        <symbol id="icon-whatsapp" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.4a9.5 9.5 0 0 0-8.1 14.5L2.4 21.6l4.8-1.4A9.5 9.5 0 1 0 12 2.4zm0 2.2a7.3 7.3 0 1 1-3.8 13.5l-.4-.2-2.6.7.7-2.5-.3-.4A7.3 7.3 0 0 1 12 4.6z"/><path d="M9.4 7.8c-.2-.5-.4-.5-.6-.5h-.5a1 1 0 0 0-.7.3c-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.8 4.3 3.8 2.1.8 2.6.7 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3-1.6-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6 6 0 0 1-1.8-1.1 6.6 6.6 0 0 1-1.2-1.6c-.1-.2 0-.4.1-.5l.4-.5.3-.5v-.5z"/></symbol>
+        <symbol id="icon-youtube" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8zM10.2 15.1V8.9l5.1 3.1z"/></symbol>
+    </defs>
+</svg>
+
+    <form method="post" action="./PressReleasePage.aspx?PRID=2238430&amp;reg=3&amp;lang=2" id="form1">
+<div class="aspNetHidden">
+<input type="hidden" name="sc_HiddenField" id="sc_HiddenField" value="" />
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['form1'];
+if (!theForm) {
+    theForm = document.form1;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZPQet1wIx1Q48y3xJY2k25Y7qxH5RrQ9qQcN-OiTC9guZtri9w2&amp;t=639191042600000000" type="text/javascript"></script>
+
+
+<script src="/ScriptResource.axd?d=x6wALODbMJK5e0eRC_p1LdIxBJXt0U_WW5GWfJqHAqo6frgCmGRfEywglicTersO2OKrFhK1gAIp0Wk2al2YrpdR3uWqH6f4nfjBsCyRUfTUUVmb0&amp;t=ffffffffecf8d3f2" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=P5lTttoqSeZXoYRLQMIScH645UK3RD852IErF2548Wz9Ssv0rLjB4fhVKnHcMpqkaMHpNAGOeWY02Lf4aBYN9-dVBme_SNK5KJwmFQNpMixYDZ7M0&amp;t=ffffffffecf8d3f2" type="text/javascript"></script>
+<script src="/PressReleasePage.aspx?_TSM_HiddenField_=sc_HiddenField&amp;_TSM_CombinedScripts_=%3b%3bAjaxControlToolkit%2c+Version%3d3.5.7.123%2c+Culture%3dneutral%2c+PublicKeyToken%3d28f01b0e84b6d53e%3aen-US%3a5a4df314-b4a2-4da2-a207-9284f1b1e96c%3ade1feab2%3af2c8e708%3a8613aea7%3af9cec9bc%3a3202a5a2%3aab09e3fe%3a87104b7c%3a720a52bf%3a589eaa30%3aa67c2700%3abe6fb298" type="text/javascript"></script>
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="59B53027" />
+	<input type="hidden" name="__VIEWSTATEENCRYPTED" id="__VIEWSTATEENCRYPTED" value="" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="aty6xNGpDA6tuURbeBYgkmzsoNHotnm1+KG2kC+GUP37zF/UUZVWrLDy0IdF0es+qKDy1gIEeOmxs+1EbtTyZtM7QvQez12/JHEVEylra5wmA7xyj6O64Zb3u2YA/vmUC39eZkVxwcV172EeiUw2S99hqbhoQjczS+crmMxzi8vphMajOJhV4f1YjpZ1P1S75+kAWh+f8E/gwKYTJqAPjuxMnc9ITHk8rZM3eqIFtNXDlh0l/k30J4uCcsl2DEsDGPYIdAewJBIS0TKHXnQ1V2deb7w=" />
+</div>
+        
+        <div id="templateCss"></div>
+        <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('sc', 'form1', ['tupdate12','update12'], [], [], 90, '');
+//]]>
+</script>
+
+        <input type="hidden" name="hfGridHtml" id="hfGridHtml" />
+        <div class="container" style='margin-bottom: 50px;'>
+            <div id="accessories">
+                
+                <div class="pull-right" style="display: flex">
+                    <div id="voll"></div>
+                    <div id="vollDT"></div>
+                    
+
+<span class="print-icons">
+<input type="image" name="Print1$print" id="Print1_print" aria-label="Print" src="images/printer_icon.png" alt="print page button" style="padding: 5px 10px 5px 10px;" />
+</span>
+                </div>
+            </div>
+            <input type="hidden" name="hydpermid" id="hydpermid" value="2238430" />
+            
+
+            <div class="innner-page-main-about-us-content-right-part">
+                <div id="MinistryName" class="MinistryNameSubhead text-center">
+                    Ministry of Railways
+                </div>
+                <div id="lg_g"><div class='log_oo'>  <img src='https://static.pib.gov.in/WriteReadData/specificdocs/photo/2026/sep/ph_9768_20260902_10000501.png' alt='azadi ka amrit mahotsav' /> </div></div>
+
+                <div class="text-center event-heading-background">
+                    
+                    <h1 id="Titleh2">
+                        Railways Does not Consider Fares as a Trade Secret; Any Changes in Passenger Fare Rationalisation, Revisions, etc. Undertaken From Time to Time are Widely Published: Shri Ashwini Vaishnaw
+                    </h1>
+                    <h3 id="Subtitleh3">
+                        <span id="ltrSubtitle"><br/>Fare of Vande Bharat Sleeper Ranges Between ₹2.40 to ₹3.80 Per PKM, Much Lower Than Similar Services In China, Japan And France Where It Ranges From ₹7.00 To ₹20.00 Per PKM<br/><br/>Indian Railways Gave Subsidy of Rs. 60,239 Crore on Passenger Tickets in 2024–25, Amounting to Concession Of 43% on an Average to Every Person Travelling on Railways<br/><br/>Railways Provides Priority Lower Berths And Dedicated Quotas For Senior Citizens, Persons With Disabilities, Female Passengers Above 45 Years, And Pregnant Women Across Sleeper, 3AC/2AC, And Reserved Seating Classes</span>
+                    </h3>
+                    
+                    
+                </div>
+
+                
+                
+
+                <div id="PrDateTime" class="ReleaseDateSubHeaddateTime text-center pt20">
+                    Posted On:
+                              11 MAR 2026 6:22PM by PIB Delhi
+                </div>
+                
+                <div class='pt20'>
+                </div>
+                <input type="hidden" name="hydphotoUrl" id="hydphotoUrl" />
+                
+
+                <!-- Release content wrapper for client-side zero-reflow word count -->
+                <div id="pibReleaseBody">
+                    <p style="margin-left:7.1pt; margin-right:10.1pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">Ministry of Railway does not consider ticket fare as a &ldquo;trade secret&rdquo;. The information related to fares for all categories of Passenger Services is a widely published information available in the public domain.</span></span></span></p>
+
+<p style="margin-left:7.1pt; margin-right:10.1pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">Indian Railways gave subsidy of Rs. 60,239 crore on passenger tickets in 2024-25. This amounts to concession of 43% on an average, to every person, travelling on Railways. In other words, if the cost of providing service is Rs. 100, then the price of ticket is Rs. 57 only. This subsidy is continuing for all passengers. Further, concessions beyond this subsidy amount are continuing for many categories like 4 categories of Persons with Disabilities (Divyangjans), 11 categories of patients and 8 categories of students.</span></span></span></p>
+
+<p style="margin-left:7.1pt; margin-right:10.1pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">To ensure utmost transparency, details of various components of passenger fares (Base fare, Reservation charge, Superfast charge, GST, etc.) are displayed on passenger tickets, published as fare tables in physical and digital form, available / displayed on computerized ticketing systems (Passenger Reservation System, Unreserved Ticketing System), mobile applications (RailOne), etc.</span></span></span></p>
+
+<p style="margin-left:7.1pt; margin-right:10.1pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">Further, information related to any change in the passenger fares rationalisation, revisions, etc., undertaken from time to time is also widely published. Indian Railways as a public owned enterprise is fully accountable to the people and to the Parliament for delivery of services in a financially sustainable manner. Passenger fares are determined taking into consideration cost of service, competition from other modes of transportation, affordability, etc.</span></span></span></p>
+
+<p style="margin-left:7.1pt; margin-right:10.1pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">Indian Railways continuously strive to provide various facilities for the convenience of passengers including Senior Citizens and Persons with Disabilities. Some of the facilities extended to Senior Citizens and Persons with Disabilities are as under:</span></span></span></p>
+
+<p style="margin-left:7.1pt; margin-right:10.1pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">i. Allotment of lower berths to Persons with Disabilities (PwDs), senior citizens, female passengers of 45 years and above automatically, even if no choice is given, subject to availability.</span></span></span></p>
+
+<p style="margin-left:7.1pt; margin-right:10.1pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">ii.&nbsp; Earmarking of a combined quota of six to seven lower berths per coach in Sleeper class, four to five lower berths per coach each in Air Conditioned 3 tier (3AC) and three to four lower berths per coach in Air Conditioned 2 tier (2AC) classes (depending on the number of coaches of that class in the train) for senior citizens, female passengers 45 years of age and above and pregnant women.</span></span></span></p>
+
+<p style="margin-left:7.1pt; margin-right:10.1pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">iii. Earmarking of reservation quota for Person with Disabilities and their attendants in mail/express trains including Rajdhani/Shatabdi type trains as under:-</span></span></span></p>
+
+<ul style="margin-left:40px">
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">Four berths in sleeper class (including two lower &amp; two middle berths)</span></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">Four berths in 3AC/3E (including two lower &amp; two middle berths)</span></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">Four seats in reserved second sitting (2S)/air conditioned Chair Car (CC) having more than two coaches of that class available in the train.</span></span></span></li>
+</ul>
+
+<p style="margin-left:7.1pt; margin-right:10.1pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">iv.&nbsp; Allotment of lower berths falling vacant in the train to senior citizens, Persons with Disabilities or pregnant women (who have been allotted middle/upper berth) on priority. </span></span></span></p>
+
+<p style="margin-left:7.1pt; margin-right:10.1pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">The first Vande Bharat Sleeper service viz. 27575/27576 Howrah- Kamakhya Vande Bharat Sleeper Express has been introduced w.e.f. 22.01.2026. The proliferation of new train services, including Vande Bharat sleeper services, is an on-going process, depends on various factors which include-</span></span></span></p>
+
+<ul style="margin-left:40px">
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">Capacity of that section</span></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">Availability of path</span></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">Availability of required rolling stock</span></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">Availability of matching infrastructure for rolling stock</span></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">Maintenance requirement of railway tracks and other assets.</span></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">Occupancy and the traffic requirement of the section</span></span></span></li>
+</ul>
+
+<p style="margin-left:7.1pt; margin-right:10.1pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">To improve travel experience of the passengers, Vande Bharat Sleeper have been provided with modern coaches having advanced safety features and passenger amenities like Jerk-Free semi permanent couplers, KAVACH, higher acceleration, improved fire safety standards, sealed gangways, CCTVs in all coaches, emergency talk-back unit centralized coach monitoring system, etc.</span></span></span></p>
+
+<p style="margin-left:7.1pt; margin-right:10.1pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">The fare structure of Vande Bharat Sleeper train are based on per passenger- per kilometer rate, i.e for 3<sup>rd</sup> Air-conditioned Class (3AC) is&nbsp; ₹2.40 excluding GST. The indicative fares for a distance of 1000 km excluding GST are ₹2400 for 3 AC.</span></span></span></p>
+
+<p style="margin-left:7.1pt; margin-right:10.1pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">Vande Bharat Sleeper train is a different category of passenger service with an all inclusive fare and this train has no provision of RAC tickets. Passengers in waiting list get confirmation when confirmed passengers cancel tickets. Therefore services are accessible to passengers.</span></span></span></p>
+
+<p style="margin-left:7.1pt; margin-right:10.1pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">Railways always strive to provide affordable services to all strata of society. Accordingly, it operates different categories of train services to cater to the travel needs of various categories of society which include trains with lower fare to give benefit to underprivileged section of the society and also trains with enhanced facilities.</span></span></span></p>
+
+<p style="margin-left:7.1pt; margin-right:10.1pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">The fares of Indian Railways are among the lowest in comparison to other countries in the world. The fare of Vande Bharat Sleeper ranges between ₹2.40 to ₹3.80 per PKM which is much lower than the fares of similar segment of services in countries like China, Japan and France, where it ranges from ₹7.00 to ₹20.00 per PKM. </span></span></span></p>
+
+<p style="margin-left:7.1pt; margin-right:10.1pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">This information was provided by the Union Minister for Railways, Information &amp; Broadcasting and Electronics &amp; Information Technology, Shri Ashwini Vaishnaw, in a reply to questions in Lok Sabha today.</span></span></span></p>
+
+<p style="margin-left:7.1pt; margin-right:10.1pt; text-align:center"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">*****</span></span></p>
+
+<p style="margin-left:7.1pt; margin-right:10.1pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>Dharmendra Tewari/ Ritu Raj</strong></span></span></p>
+
+                </div>
+
+                <div id="reel_pic">
+                </div>
+
+                <br />
+                <span id="ReleaseId">(Release ID: 2238430)</span>
+                <span id="lblViews">Visitor Counter : 2924</span>
+                <div>
+                    
+                </div>
+                
+
+                <span id="lblRefPhoto"></span>
+
+                <div class="BackgroundRelease">
+                    
+                </div>
+                <div>
+                    
+                </div>
+                <div class="ReleaseLang">Read this release in: 
+                
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2238579' target="_blank">
+                            Urdu </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2238668' target="_blank">
+                            हिन्दी </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2238612' target="_blank">
+                            Gujarati </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2238657' target="_blank">
+                            Odia </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2238761' target="_blank">
+                            Telugu </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2238661' target="_blank">
+                            Kannada </a>
+                    
+                        ,
+                    
+                        <a href='https://pib.gov.in/PressReleasePage.aspx?PRID=2238666' target="_blank">
+                            Malayalam </a>
+                    
+                </div>
+
+                
+                
+
+                <div class="RelTag">
+                    <ul>
+                        
+                    </ul>
+                </div>
+                <div class="clear">
+                </div>
+
+                <!-- DBIM 3.0 Option 4: Separator Line with Left Share Rail & Right Reading Metrics -->
+                <div class="pr-share pr-share--footer" role="region" aria-label="Share and reading details">
+                    <div class="pr-share__left">
+                        <span class="pr-share__label" aria-hidden="true">Share</span>
+                        <ul class="pr-share__list">
+                            <li><a class="pr-share__btn pr-share__btn--facebook"
+                                href="https://www.facebook.com/sharer/sharer.php?u=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2238430"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on Facebook">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-facebook" xlink:href="#icon-facebook"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--twitter"
+                                href="https://twitter.com/intent/tweet?url=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2238430"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on X">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-twitter" xlink:href="#icon-twitter"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--whatsapp"
+                                href="https://api.whatsapp.com/send?text=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2238430"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on WhatsApp">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-whatsapp" xlink:href="#icon-whatsapp"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--linkedin"
+                                href="https://www.linkedin.com/sharing/share-offsite/?url=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2238430"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="Share on LinkedIn">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-linkedin" xlink:href="#icon-linkedin"></use>
+                                </svg>
+                            </a></li>
+                            <li><a class="pr-share__btn pr-share__btn--mail"
+                                href="mailto:?subject=Press+release+from+PIB&amp;body=https%3a%2f%2fpib.gov.in%2fPressReleasePage.aspx%3fPRID%3d2238430"
+                                aria-label="Share by email">
+                                <svg class="dbim-icon dbim-icon-24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <use href="#icon-mail" xlink:href="#icon-mail"></use>
+                                </svg>
+                            </a></li>
+                        </ul>
+                    </div>
+                    <div class="pr-reading-meta" id="prReadingMeta" aria-label="Reading statistics">
+                        <span class="pr-reading-meta__item">
+                            <!-- Modern Document / Word Count Icon -->
+                            <svg class="pr-reading-meta__icon" width="18" height="18" viewbox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5" />
+                                <path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" />
+                            </svg>
+                            <span id="prWordCount">-- words</span>
+                        </span>
+
+                        <span class="pr-reading-meta__divider" aria-hidden="true">|</span>
+
+                        <span class="pr-reading-meta__item">
+                            <!-- Modern Precision Clock / Read Time Icon -->
+                            <svg class="pr-reading-meta__icon" width="18" height="18" viewbox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z" />
+                                <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0" />
+                            </svg>
+                            <span id="prReadTime">-- min read</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div id="RelLink" class="RelLink">
+                    <ul>
+                        
+                    </ul>
+                </div>
+                <center>
+                    
+                </center>
+            </div>
+
+            <div id="update12">
+	
+                    
+                    <input type="hidden" name="Hidden" id="Hidden" />
+                    <div id="P_CategoryManagement" class="ModalWindow" style="border-width:0px;height:60%;width:60%;overflow:auto;display: none">
+		
+                        <div>
+                            <input type="image" name="btnClose" id="btnClose" src="images/close_flat_icon.png" />
+                        </div>
+                        <div id="description">
+                        </div>
+                        <div class="text-center">
+                            <h2>
+                                
+                                <br>
+                                
+                            </h2>
+                        </div>
+                        <br />
+                        <div class="clear">
+                        </div>
+                        
+                    
+	</div>
+                
+</div>
+        </div>
+
+        <div id="PdfDiv" style="display: none;">
+            <table width="100%">
+                <tr>
+                    <td style="font-weight: 200; text-align: center">
+                        Ministry of Railways
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: center; font-size: 30px;">
+                            Railways Does not Consider Fares as a Trade Secret; Any Changes in Passenger Fare Rationalisation, Revisions, etc. Undertaken From Time to Time are Widely Published: Shri Ashwini Vaishnaw
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: center; font-size: 30px;">
+                            <div style='height:30px;width:100%;'></div>Fare of Vande Bharat Sleeper Ranges Between ₹2.40 to ₹3.80 Per PKM, Much Lower Than Similar Services In China, Japan And France Where It Ranges From ₹7.00 To ₹20.00 Per PKM<div style='height:30px;width:100%;'></div><div style='height:30px;width:100%;'></div>Indian Railways Gave Subsidy of Rs. 60,239 Crore on Passenger Tickets in 2024–25, Amounting to Concession Of 43% on an Average to Every Person Travelling on Railways<div style='height:30px;width:100%;'></div><div style='height:30px;width:100%;'></div>Railways Provides Priority Lower Berths And Dedicated Quotas For Senior Citizens, Persons With Disabilities, Female Passengers Above 45 Years, And Pregnant Women Across Sleeper, 3AC/2AC, And Reserved Seating Classes
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="text-align: center; font-size: 14px;">
+                            Posted On:
+                                          11 MAR 2026 6:22PM by PIB Delhi
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 200; text-align: left; font-size: 16px;">
+                            <p style="margin-left:7.1pt; margin-right:10.1pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">Ministry of Railway does not consider ticket fare as a &ldquo;trade secret&rdquo;. The information related to fares for all categories of Passenger Services is a widely published information available in the public domain.</span></span></span></p>
+
+<p style="margin-left:7.1pt; margin-right:10.1pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">Indian Railways gave subsidy of Rs. 60,239 crore on passenger tickets in 2024-25. This amounts to concession of 43% on an average, to every person, travelling on Railways. In other words, if the cost of providing service is Rs. 100, then the price of ticket is Rs. 57 only. This subsidy is continuing for all passengers. Further, concessions beyond this subsidy amount are continuing for many categories like 4 categories of Persons with Disabilities (Divyangjans), 11 categories of patients and 8 categories of students.</span></span></span></p>
+
+<p style="margin-left:7.1pt; margin-right:10.1pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">To ensure utmost transparency, details of various components of passenger fares (Base fare, Reservation charge, Superfast charge, GST, etc.) are displayed on passenger tickets, published as fare tables in physical and digital form, available / displayed on computerized ticketing systems (Passenger Reservation System, Unreserved Ticketing System), mobile applications (RailOne), etc.</span></span></span></p>
+
+<p style="margin-left:7.1pt; margin-right:10.1pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">Further, information related to any change in the passenger fares rationalisation, revisions, etc., undertaken from time to time is also widely published. Indian Railways as a public owned enterprise is fully accountable to the people and to the Parliament for delivery of services in a financially sustainable manner. Passenger fares are determined taking into consideration cost of service, competition from other modes of transportation, affordability, etc.</span></span></span></p>
+
+<p style="margin-left:7.1pt; margin-right:10.1pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">Indian Railways continuously strive to provide various facilities for the convenience of passengers including Senior Citizens and Persons with Disabilities. Some of the facilities extended to Senior Citizens and Persons with Disabilities are as under:</span></span></span></p>
+
+<p style="margin-left:7.1pt; margin-right:10.1pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">i. Allotment of lower berths to Persons with Disabilities (PwDs), senior citizens, female passengers of 45 years and above automatically, even if no choice is given, subject to availability.</span></span></span></p>
+
+<p style="margin-left:7.1pt; margin-right:10.1pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">ii.&nbsp; Earmarking of a combined quota of six to seven lower berths per coach in Sleeper class, four to five lower berths per coach each in Air Conditioned 3 tier (3AC) and three to four lower berths per coach in Air Conditioned 2 tier (2AC) classes (depending on the number of coaches of that class in the train) for senior citizens, female passengers 45 years of age and above and pregnant women.</span></span></span></p>
+
+<p style="margin-left:7.1pt; margin-right:10.1pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">iii. Earmarking of reservation quota for Person with Disabilities and their attendants in mail/express trains including Rajdhani/Shatabdi type trains as under:-</span></span></span></p>
+
+<ul style="margin-left:40px">
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">Four berths in sleeper class (including two lower &amp; two middle berths)</span></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">Four berths in 3AC/3E (including two lower &amp; two middle berths)</span></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">Four seats in reserved second sitting (2S)/air conditioned Chair Car (CC) having more than two coaches of that class available in the train.</span></span></span></li>
+</ul>
+
+<p style="margin-left:7.1pt; margin-right:10.1pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">iv.&nbsp; Allotment of lower berths falling vacant in the train to senior citizens, Persons with Disabilities or pregnant women (who have been allotted middle/upper berth) on priority. </span></span></span></p>
+
+<p style="margin-left:7.1pt; margin-right:10.1pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">The first Vande Bharat Sleeper service viz. 27575/27576 Howrah- Kamakhya Vande Bharat Sleeper Express has been introduced w.e.f. 22.01.2026. The proliferation of new train services, including Vande Bharat sleeper services, is an on-going process, depends on various factors which include-</span></span></span></p>
+
+<ul style="margin-left:40px">
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">Capacity of that section</span></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">Availability of path</span></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">Availability of required rolling stock</span></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">Availability of matching infrastructure for rolling stock</span></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">Maintenance requirement of railway tracks and other assets.</span></span></span></li>
+	<li style="text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">Occupancy and the traffic requirement of the section</span></span></span></li>
+</ul>
+
+<p style="margin-left:7.1pt; margin-right:10.1pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">To improve travel experience of the passengers, Vande Bharat Sleeper have been provided with modern coaches having advanced safety features and passenger amenities like Jerk-Free semi permanent couplers, KAVACH, higher acceleration, improved fire safety standards, sealed gangways, CCTVs in all coaches, emergency talk-back unit centralized coach monitoring system, etc.</span></span></span></p>
+
+<p style="margin-left:7.1pt; margin-right:10.1pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">The fare structure of Vande Bharat Sleeper train are based on per passenger- per kilometer rate, i.e for 3<sup>rd</sup> Air-conditioned Class (3AC) is&nbsp; ₹2.40 excluding GST. The indicative fares for a distance of 1000 km excluding GST are ₹2400 for 3 AC.</span></span></span></p>
+
+<p style="margin-left:7.1pt; margin-right:10.1pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">Vande Bharat Sleeper train is a different category of passenger service with an all inclusive fare and this train has no provision of RAC tickets. Passengers in waiting list get confirmation when confirmed passengers cancel tickets. Therefore services are accessible to passengers.</span></span></span></p>
+
+<p style="margin-left:7.1pt; margin-right:10.1pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">Railways always strive to provide affordable services to all strata of society. Accordingly, it operates different categories of train services to cater to the travel needs of various categories of society which include trains with lower fare to give benefit to underprivileged section of the society and also trains with enhanced facilities.</span></span></span></p>
+
+<p style="margin-left:7.1pt; margin-right:10.1pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">The fares of Indian Railways are among the lowest in comparison to other countries in the world. The fare of Vande Bharat Sleeper ranges between ₹2.40 to ₹3.80 per PKM which is much lower than the fares of similar segment of services in countries like China, Japan and France, where it ranges from ₹7.00 to ₹20.00 per PKM. </span></span></span></p>
+
+<p style="margin-left:7.1pt; margin-right:10.1pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><span style="background-color:white">This information was provided by the Union Minister for Railways, Information &amp; Broadcasting and Electronics &amp; Information Technology, Shri Ashwini Vaishnaw, in a reply to questions in Lok Sabha today.</span></span></span></p>
+
+<p style="margin-left:7.1pt; margin-right:10.1pt; text-align:center"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px">*****</span></span></p>
+
+<p style="margin-left:7.1pt; margin-right:10.1pt; text-align:justify"><span style="font-family:Times New Roman,Times,serif"><span style="font-size:16px"><strong>Dharmendra Tewari/ Ritu Raj</strong></span></span></p>
+
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                        <div style="font-weight: 100; text-align: left; font-size: 16px;">
+                            (Release ID: 2238430)
+                        </div>
+                        <div style="height: 30px; width: 100%;">
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 200; text-align: center; font-size: 24px;"></td>
+                </tr>
+            </table>
+        </div>
+        <div class="clearfix">
+        </div>
+
+        <div class="section1">
+            <div id="frst_t">
+                <div id="arr_rm"><div class='sticky-social_mb'><ul class='social_mb'><a href='http://www.facebook.com/share.php?u=https://pib.gov.in/PressReleasePage.aspx?PRID=2238430' target='_blank'><li class='fb_b'   ></li></a><a href='https://twitter.com/intent/tweet?url=https://pib.gov.in/PressReleasePage.aspx?PRID=2238430&text=Railways Does not Consider Fares as a Trade Secret; Any Changes in Passenger Fare Rationalisation, Revisions, etc. Undertaken From Time to Time are Widely Published: Shri Ashwini Vaishnaw' target='_blank'><li class='twitter_r'  > </li></a><a href='https://api.whatsapp.com/send?text=https://pib.gov.in/PressReleasePage.aspx?PRID=2238430' target='_blank'><li class='whatsapp_r'  ></li></a><a href='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=&su=Railways Does not Consider Fares as a Trade Secret; Any Changes in Passenger Fare Rationalisation, Revisions, etc. Undertaken From Time to Time are Widely Published: Shri Ashwini Vaishnaw&body=https://pib.gov.in/PressReleasePage.aspx?PRID=2238430&ui=2&tf=1&pli=1' title='Share by Email' target='_blank'><li class='fa-envelope_r' ></li></a><a href='https://www.linkedin.com/shareArticle?mini=true&url=https://pib.gov.in/PressReleasePage.aspx?PRID=2238430&title=Railways Does not Consider Fares as a Trade Secret; Any Changes in Passenger Fare Rationalisation, Revisions, etc. Undertaken From Time to Time are Widely Published: Shri Ashwini Vaishnaw&summary=My%20favorite%20developer%20program&source=LinkedIn' target='_blank'><li class='fa-linkedin_r'  ></li></a></ul></div></div>
+            </div>
+            <div id="second_t">
+                <div id="sndr_rm"><div class='sticky-social'><ul class='social'><a href='http://www.facebook.com/share.php?u=https://pib.gov.in/PressReleasePage.aspx?PRID=2238430' target='_blank'><li class='fb_b'   ></li></a><a href='https://twitter.com/intent/tweet?url=https://pib.gov.in/PressReleasePage.aspx?PRID=2238430&text=Railways Does not Consider Fares as a Trade Secret; Any Changes in Passenger Fare Rationalisation, Revisions, etc. Undertaken From Time to Time are Widely Published: Shri Ashwini Vaishnaw' target='_blank'><li class='twitter_r'  > </li></a><a href='https://api.whatsapp.com/send?text=https://pib.gov.in/PressReleasePage.aspx?PRID=2238430' target='_blank'><li class='whatsapp_r'  ></li></a><a href='https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=&su=Railways Does not Consider Fares as a Trade Secret; Any Changes in Passenger Fare Rationalisation, Revisions, etc. Undertaken From Time to Time are Widely Published: Shri Ashwini Vaishnaw&body=https://pib.gov.in/PressReleasePage.aspx?PRID=2238430&ui=2&tf=1&pli=1' title='Share by Email' target='_blank'><li class='fa-envelope_r' ></li></a><a href='https://www.linkedin.com/shareArticle?mini=true&url=https://pib.gov.in/PressReleasePage.aspx?PRID=2238430&title=Railways Does not Consider Fares as a Trade Secret; Any Changes in Passenger Fare Rationalisation, Revisions, etc. Undertaken From Time to Time are Widely Published: Shri Ashwini Vaishnaw&summary=My%20favorite%20developer%20program&source=LinkedIn' target='_blank'><li class='fa-linkedin_r'  ></li></a></ul></div></div>
+            </div>
+        </div>
+        <input type="hidden" name="ltrTitlee" id="ltrTitlee" value="Railways Does not Consider Fares as a Trade Secret; Any Changes in Passenger Fare Rationalisation, Revisions, etc. Undertaken From Time to Time are Widely Published: Shri Ashwini Vaishnaw" />
+        <input type="hidden" name="ltrSubtitlee" id="ltrSubtitlee" value="&lt;br/>Fare of Vande Bharat Sleeper Ranges Between ₹2.40 to ₹3.80 Per PKM, Much Lower Than Similar Services In China, Japan And France Where It Ranges From ₹7.00 To ₹20.00 Per PKM&lt;br/>&lt;br/>Indian Railways Gave Subsidy of Rs. 60,239 Crore on Passenger Tickets in 2024–25, Amounting to Concession Of 43% on an Average to Every Person Travelling on Railways&lt;br/>&lt;br/>Railways Provides Priority Lower Berths And Dedicated Quotas For Senior Citizens, Persons With Disabilities, Female Passengers Above 45 Years, And Pregnant Women Across Sleeper, 3AC/2AC, And Reserved Seating Classes" />
+        <input type="hidden" name="ltrDescriptionn" id="ltrDescriptionn" value="&lt;p style=&quot;margin-left:7.1pt; margin-right:10.1pt; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;background-color:white&quot;>Ministry of Railway does not consider ticket fare as a &amp;ldquo;trade secret&amp;rdquo;. The information related to fares for all categories of Passenger Services is a widely published information available in the public domain.&lt;/span>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:7.1pt; margin-right:10.1pt; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;background-color:white&quot;>Indian Railways gave subsidy of Rs. 60,239 crore on passenger tickets in 2024-25. This amounts to concession of 43% on an average, to every person, travelling on Railways. In other words, if the cost of providing service is Rs. 100, then the price of ticket is Rs. 57 only. This subsidy is continuing for all passengers. Further, concessions beyond this subsidy amount are continuing for many categories like 4 categories of Persons with Disabilities (Divyangjans), 11 categories of patients and 8 categories of students.&lt;/span>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:7.1pt; margin-right:10.1pt; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;background-color:white&quot;>To ensure utmost transparency, details of various components of passenger fares (Base fare, Reservation charge, Superfast charge, GST, etc.) are displayed on passenger tickets, published as fare tables in physical and digital form, available / displayed on computerized ticketing systems (Passenger Reservation System, Unreserved Ticketing System), mobile applications (RailOne), etc.&lt;/span>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:7.1pt; margin-right:10.1pt; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;background-color:white&quot;>Further, information related to any change in the passenger fares rationalisation, revisions, etc., undertaken from time to time is also widely published. Indian Railways as a public owned enterprise is fully accountable to the people and to the Parliament for delivery of services in a financially sustainable manner. Passenger fares are determined taking into consideration cost of service, competition from other modes of transportation, affordability, etc.&lt;/span>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:7.1pt; margin-right:10.1pt; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;background-color:white&quot;>Indian Railways continuously strive to provide various facilities for the convenience of passengers including Senior Citizens and Persons with Disabilities. Some of the facilities extended to Senior Citizens and Persons with Disabilities are as under:&lt;/span>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:7.1pt; margin-right:10.1pt; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;background-color:white&quot;>i. Allotment of lower berths to Persons with Disabilities (PwDs), senior citizens, female passengers of 45 years and above automatically, even if no choice is given, subject to availability.&lt;/span>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:7.1pt; margin-right:10.1pt; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;background-color:white&quot;>ii.&amp;nbsp; Earmarking of a combined quota of six to seven lower berths per coach in Sleeper class, four to five lower berths per coach each in Air Conditioned 3 tier (3AC) and three to four lower berths per coach in Air Conditioned 2 tier (2AC) classes (depending on the number of coaches of that class in the train) for senior citizens, female passengers 45 years of age and above and pregnant women.&lt;/span>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:7.1pt; margin-right:10.1pt; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;background-color:white&quot;>iii. Earmarking of reservation quota for Person with Disabilities and their attendants in mail/express trains including Rajdhani/Shatabdi type trains as under:-&lt;/span>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;ul style=&quot;margin-left:40px&quot;>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;background-color:white&quot;>Four berths in sleeper class (including two lower &amp;amp; two middle berths)&lt;/span>&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;background-color:white&quot;>Four berths in 3AC/3E (including two lower &amp;amp; two middle berths)&lt;/span>&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;background-color:white&quot;>Four seats in reserved second sitting (2S)/air conditioned Chair Car (CC) having more than two coaches of that class available in the train.&lt;/span>&lt;/span>&lt;/span>&lt;/li>
+&lt;/ul>
+
+&lt;p style=&quot;margin-left:7.1pt; margin-right:10.1pt; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;background-color:white&quot;>iv.&amp;nbsp; Allotment of lower berths falling vacant in the train to senior citizens, Persons with Disabilities or pregnant women (who have been allotted middle/upper berth) on priority. &lt;/span>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:7.1pt; margin-right:10.1pt; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;background-color:white&quot;>The first Vande Bharat Sleeper service viz. 27575/27576 Howrah- Kamakhya Vande Bharat Sleeper Express has been introduced w.e.f. 22.01.2026. The proliferation of new train services, including Vande Bharat sleeper services, is an on-going process, depends on various factors which include-&lt;/span>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;ul style=&quot;margin-left:40px&quot;>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;background-color:white&quot;>Capacity of that section&lt;/span>&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;background-color:white&quot;>Availability of path&lt;/span>&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;background-color:white&quot;>Availability of required rolling stock&lt;/span>&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;background-color:white&quot;>Availability of matching infrastructure for rolling stock&lt;/span>&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;background-color:white&quot;>Maintenance requirement of railway tracks and other assets.&lt;/span>&lt;/span>&lt;/span>&lt;/li>
+	&lt;li style=&quot;text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;background-color:white&quot;>Occupancy and the traffic requirement of the section&lt;/span>&lt;/span>&lt;/span>&lt;/li>
+&lt;/ul>
+
+&lt;p style=&quot;margin-left:7.1pt; margin-right:10.1pt; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;background-color:white&quot;>To improve travel experience of the passengers, Vande Bharat Sleeper have been provided with modern coaches having advanced safety features and passenger amenities like Jerk-Free semi permanent couplers, KAVACH, higher acceleration, improved fire safety standards, sealed gangways, CCTVs in all coaches, emergency talk-back unit centralized coach monitoring system, etc.&lt;/span>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:7.1pt; margin-right:10.1pt; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;background-color:white&quot;>The fare structure of Vande Bharat Sleeper train are based on per passenger- per kilometer rate, i.e for 3rd Air-conditioned Class (3AC) is&amp;nbsp; ₹2.40 excluding GST. The indicative fares for a distance of 1000 km excluding GST are ₹2400 for 3 AC.&lt;/span>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:7.1pt; margin-right:10.1pt; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;background-color:white&quot;>Vande Bharat Sleeper train is a different category of passenger service with an all inclusive fare and this train has no provision of RAC tickets. Passengers in waiting list get confirmation when confirmed passengers cancel tickets. Therefore services are accessible to passengers.&lt;/span>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:7.1pt; margin-right:10.1pt; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;background-color:white&quot;>Railways always strive to provide affordable services to all strata of society. Accordingly, it operates different categories of train services to cater to the travel needs of various categories of society which include trains with lower fare to give benefit to underprivileged section of the society and also trains with enhanced facilities.&lt;/span>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:7.1pt; margin-right:10.1pt; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;background-color:white&quot;>The fares of Indian Railways are among the lowest in comparison to other countries in the world. The fare of Vande Bharat Sleeper ranges between ₹2.40 to ₹3.80 per PKM which is much lower than the fares of similar segment of services in countries like China, Japan and France, where it ranges from ₹7.00 to ₹20.00 per PKM. &lt;/span>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:7.1pt; margin-right:10.1pt; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;span style=&quot;background-color:white&quot;>This information was provided by the Union Minister for Railways, Information &amp;amp; Broadcasting and Electronics &amp;amp; Information Technology, Shri Ashwini Vaishnaw, in a reply to questions in Lok Sabha today.&lt;/span>&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:7.1pt; margin-right:10.1pt; text-align:center&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>*****&lt;/span>&lt;/span>&lt;/p>
+
+&lt;p style=&quot;margin-left:7.1pt; margin-right:10.1pt; text-align:justify&quot;>&lt;span style=&quot;font-family:Times New Roman,Times,serif&quot;>&lt;span style=&quot;font-size:16px&quot;>&lt;strong>Dharmendra Tewari/ Ritu Raj&lt;/strong>&lt;/span>&lt;/span>&lt;/p>
+" />
+        <script type="text/javascript">
+                  var mPlayer = document.getElementById("background_music");
+                  var mPlayAction = document.getElementById("playbutton");
+                  var isPlaying = false;
+
+                  function playAudio() {
+                        mPlayer.play();
+                        isPlaying = true;
+                        document.getElementById('stopA').style.display = "block";
+                        document.getElementById('playA').style.display = "none";
+                  }
+
+                  function pauseAudio() {
+                        mPlayer.pause();
+                        isPlaying = false;
+                        document.getElementById('playA').style.display = "block";
+                        document.getElementById('stopA').style.display = "none";
+                  }
+        </script>
+        <script type="text/javascript">
+                  var synth = window.speechSynthesis;
+
+                  function CleanHtml(html) {
+                        html = html.replace(/<script[\s\S]*?<\/script>/gi, '');
+                        return html;
+                  }
+                  function stripHtml(html) {
+                        let tmp = document.createElement("DIV");
+                        tmp.innerHTML = CleanHtml(html);
+                        return tmp.textContent || tmp.innerText || "";
+                  }
+        </script>
+        <script type="text/javascript">
+                  $(document).ready(function () {
+                        $("table").each(function () {
+                              if (!$(this).closest(".table-responsive").length) {
+                                    $(this).wrap("<div class='table-responsive'></div>");
+                              }
+                        });
+
+                        var width = $(window).width();
+                        if (width < 768) {
+                              document.getElementById('frst_t').style.display = "block";
+                              document.getElementById('second_t').style.display = "none";
+                        } else if (width < 991) {
+                              document.getElementById('frst_t').style.display = "block";
+                              document.getElementById('second_t').style.display = "none";
+                        } else if (width < 1199) {
+                              document.getElementById('frst_t').style.display = "none";
+                              document.getElementById('second_t').style.display = "block";
+                        } else {
+                              document.getElementById('frst_t').style.display = "none";
+                              document.getElementById('second_t').style.display = "block";
+                        }
+                  });
+        </script>
+        <style type="text/css">
+            @media print {
+                .sticky-social, .sticky-social_mb, .pull-right, #printPDF {
+                    display: none !important;
+                }
+            }
+
+            .f_vl {
+                padding-right: 30px;
+                font-size: 17px;
+                cursor: pointer;
+            }
+
+            .log_oo {
+                display: flex;
+                justify-content: space-between;
+            }
+
+                .log_oo img {
+                    width: 150px;
+                }
+
+            .sticky-social_mb {
+                position: fixed;
+                bottom: 0px;
+                padding: 0px;
+                margin: 0px;
+                width: 100%;
+            }
+
+            .social_mb {
+                list-style: none;
+                display: flex;
+                width: 100%;
+                margin-bottom: -8px;
+            }
+
+                .social_mb a {
+                    padding: 8px 0px;
+                    font-size: 30px;
+                    transition: all 0.8s ease-in-out;
+                    width: 20% !important;
+                    text-align: center;
+                }
+        </style>
+        <style type="text/css">
+            .section1 {
+                position: relative;
+                padding: 10px 0px;
+                width: 100%;
+            }
+
+            .sticky-social {
+                position: fixed;
+                top: 20px;
+                left: 0px;
+                padding: 0px;
+                margin: 0px;
+            }
+
+            .social {
+                list-style: none;
+            }
+
+                .social a li {
+                    padding: 8px 12px;
+                    font-size: 25px;
+                    transition: all 0.8s ease-in-out;
+                }
+
+                    .social a li:hover {
+                        margin-right: -30px;
+                        box-shadow: 2px 5px 10px grey;
+                    }
+
+                        .social a li:hover .fa {
+                            margin-left: 20px;
+                        }
+
+            .fb_b {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .twitter_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .whatsapp_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .fa-envelope_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+
+            .fa-linkedin_r {
+                background-color: var(--dbim-key, #0F5757);
+            }
+        </style>
+        <style type="text/css">
+            @media only screen and (max-device-width: 767px) {
+                p span img {
+                    max-width: 90% !important;
+                    height: auto !important;
+                }
+
+                p img {
+                    max-width: 90% !important;
+                    height: auto !important;
+                }
+
+                h2 {
+                    font-size: var(--dbim-h2, 20px);
+                    font-weight: 600 !important;
+                }
+
+                h3 {
+                    font-size: var(--dbim-h3, 16px);
+                    font-weight: 600 !important;
+                }
+            }
+        </style>
+        <style type="text/css">
+            .film-roll-badge {
+                position: absolute;
+                top: 82%;
+                right: 20px;
+                width: 230px;
+                height: 70px;
+                background: repeating-linear-gradient( to right, var(--dbim-green-key, #0F5757) 0px, var(--dbim-green-key, #0F5757) 18px, var(--dbim-text, #150202) 18px, var(--dbim-text, #150202) 36px );
+                border-top: 8px solid var(--dbim-green-key, #0F5757);
+                border-bottom: 8px solid var(--dbim-green-key, #0F5757);
+                border-radius: 8px;
+                overflow: hidden;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+                animation: moveFilm 8s linear infinite;
+                z-index: 10;
+            }
+
+                .film-roll-badge::before,
+                .film-roll-badge::after {
+                    content: "";
+                    position: absolute;
+                    width: 100%;
+                    height: 10px;
+                    background: repeating-linear-gradient( to right, var(--dbim-green-key, #0F5757) 0px, var(--dbim-green-key, #0F5757) 10px, #fff 10px, #fff 20px );
+                    left: 0;
+                    z-index: 2;
+                }
+
+                .film-roll-badge::before {
+                    top: -4px;
+                }
+
+                .film-roll-badge::after {
+                    bottom: -4px;
+                }
+
+            .film-roll-inner {
+                position: relative;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                animation: flicker 2s infinite ease-in-out;
+            }
+
+            .countdown-text {
+                font-size: 1.3rem;
+                font-weight: 700;
+                color: #fff;
+                text-shadow: 0 0 6px rgba(255, 255, 255, 0.4), 0 0 10px #000;
+                white-space: nowrap;
+            }
+
+            @keyframes moveFilm {
+                0% {
+                    background-position: 0 0;
+                }
+
+                100% {
+                    background-position: 120px 0;
+                }
+            }
+
+            @keyframes flicker {
+                0%, 100% {
+                    opacity: 1;
+                }
+
+                50% {
+                    opacity: 0.9;
+                }
+
+                25% {
+                    opacity: 0.95;
+                }
+
+                75% {
+                    opacity: 0.85;
+                }
+            }
+
+            @media (max-width: 1500px) {
+                .film-roll-badge {
+                    top: 68%;
+                    right: 18px;
+                    height: 65px;
+                    font-size: 0.85rem;
+                }
+
+                .press-section {
+                    margin-top: 35px;
+                }
+            }
+
+            @media (max-width: 992px) {
+                .film-roll-badge {
+                    top: 52%;
+                    right: 10px;
+                    width: 200px;
+                    height: 60px;
+                }
+            }
+
+            @media (max-width: 768px) {
+                .film-roll-badge {
+                    top: 56%;
+                    right: 10px;
+                    width: 124px;
+                    height: 55px;
+                }
+
+                .countdown-text {
+                    font-size: 0.9rem;
+                }
+            }
+
+            @media (max-width: 576px) {
+                .film-roll-badge {
+                    top: 59%;
+                    right: 5px;
+                    height: 50px;
+                }
+
+                .countdown-text {
+                    font-size: 0.85rem;
+                }
+            }
+        </style>
+        <script type="text/javascript">
+                  const festivalStart = new Date("2025-11-20T00:00:00").getTime();
+                  const festivalEnd = new Date("2025-11-28T23:59:59").getTime();
+                  const countdownElement = document.getElementById("countdown");
+
+                  if (countdownElement) {
+                        const interval = setInterval(() => {
+                              const now = new Date().getTime();
+
+                              if (now < festivalStart) {
+                                    const diff = festivalStart - now;
+                                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                                    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+                                    countdownElement.innerHTML = `${days} Day${days !== 1 ? 's' : ''} ${hours} Hour${hours !== 1 ? 's' : ''} to go`;
+                              } else if (now >= festivalStart && now <= festivalEnd) {
+                                    const dayNumber = Math.floor((now - festivalStart) / (1000 * 60 * 60 * 24)) + 1;
+                                    countdownElement.innerHTML = `56th IFFI - Day ${dayNumber}`;
+                              } else {
+                                    countdownElement.innerHTML = `✨ IFFI closes but never ends…`;
+                                    const elements = document.querySelectorAll('.film-roll-badge');
+                                    elements.forEach(el => el.style.width = "350px");
+                                    clearInterval(interval);
+                              }
+                        }, 1000);
+                  }
+        </script>
+        <script type="text/javascript">
+                  const miffStart = new Date("2026-06-15T00:00:00").getTime();
+                  const miffEnd = new Date("2026-06-15T23:59:59").getTime();
+                  const miffElement = document.getElementById("miff");
+
+                  if (miffElement) {
+                        const miffInterval = setInterval(() => {
+                              const now = new Date().getTime();
+
+                              if (now < miffStart) {
+                                    const diff = miffStart - now;
+                                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                                    miffElement.innerHTML = `${days} Day${days === 1 ? '' : 's'} to MIFF ...`;
+                              } else if (now >= miffStart && now <= miffEnd) {
+                                    const dayNumber = Math.floor((now - miffStart) / (1000 * 60 * 60 * 24)) + 1;
+                                    miffElement.innerHTML = `19th MIFF - Day ${dayNumber}`;
+                              } else {
+                                    miffElement.innerHTML = `✨ MIFF concludes, cinema lives on...`;
+                                    document.querySelectorAll('.film-roll-badge').forEach(el => el.style.width = "350px");
+                                    clearInterval(miffInterval);
+                              }
+                        }, 1000);
+                  }
+        </script>
+    
+
+<script type="text/javascript">
+//<![CDATA[
+(function() {var fn = function() {$get("sc_HiddenField").value = '';Sys.Application.remove_init(fn);};Sys.Application.add_init(fn);})();Sys.Application.add_init(function() {
+    $create(Sys.Extended.UI.ModalPopupBehavior, {"BackgroundCssClass":"modalBackground","PopupControlID":"P_CategoryManagement","dynamicServicePath":"/PressReleasePage.aspx","id":"mpe"}, null, null, $get("Hidden"));
+});
+//]]>
+</script>
+<input type="hidden" name="__ncforminfo" value="JDfALi5qe8-ZI8K_lX8sGQntw_vMio3h23qtn361_yinuDYo6bFBqqy_hwF82qkLQleT8ucRicFcbQLiLFiz0C0RBrLItPjeG7iFsqPZcCkACGkxW0xdiQ=="/></form>
+    
+
+<script type="application/json" id="pibConsentConfig">{"ga4Id":"G-Q414Y0X6EE,G-QJJ6LZ8LHV","policyUrl":"/CookiePolicy.aspx","text":{"bannerLabel":"Cookie consent","title":"Cookies on this website","body":"We use essential cookies to make this website work. We also set analytics cookies when you arrive, so we can see how the site is used and improve it - you can switch these off below or at any time from the Cookie Policy page. Cookies from embedded social media content are set only if you allow them.","policyLink":"Read our Cookie Policy","accept":"Accept all","reject":"Reject optional","customize":"Customise","prefsTitle":"Cookie preferences","prefsIntro":"Choose which cookies this website may set. Essential cookies cannot be switched off because the site does not work without them. Analytics cookies are on unless you turn them off. Social media cookies stay off until you allow them. You can change these choices at any time from the Cookie Policy page.","essentialName":"Essential cookies","essentialDesc":"Needed for the site to function. These remember your session, your language and region, your text size and colour theme, and verify the security check on forms. They are always on.","analyticsName":"Analytics cookies","analyticsDesc":"Help us understand how visitors use the site - which pages are read and how long people stay - so it can be improved. The information is collected in a form that does not directly identify you. These are on when you arrive; switching them off here stops them and deletes the ones already set.","socialName":"Social media cookies","socialDesc":"Set by content embedded from X, Facebook and YouTube, such as timelines and videos. These platforms may use them to track you across websites. They stay off until you allow them.","save":"Save preferences","cancel":"Cancel"}}</script>
+<script type="text/javascript" src='/js/consent.js?v=10'></script>
+
+<script type="text/javascript" src='/js/consent-embeds.js?v=10'></script>
+
+
+    <!-- Minimal O(N) Time and O(1) Auxiliary Space Word Count & Read Time Calculation -->
+    <script type="text/javascript">
+            (function () {
+                  function calculateReadingStats() {
+                        var bodyEl = document.getElementById("pibReleaseBody");
+                        if (!bodyEl) return;
+
+                        // textContent extracts text without triggering expensive layout/reflow computations
+                        var text = bodyEl.textContent || "";
+                        var words = 0;
+                        var inWord = false;
+
+                        // O(N) single pass character code scan: achieves O(1) space with zero array allocations
+                        for (var i = 0, len = text.length; i < len; i++) {
+                              var code = text.charCodeAt(i);
+                              // Delimits on ASCII whitespace, control characters, tabs, newlines, and non-breaking spaces (160)
+                              if (code <= 32 || code === 160) {
+                                    inWord = false;
+                              } else if (!inWord) {
+                                    inWord = true;
+                                    words++;
+                              }
+                        }
+
+                        // Standard 250 WPM reading speed (e.g., 612 words yields 2 min read)
+                        var minutes = Math.max(1, Math.round(words / 250));
+
+                        var elWords = document.getElementById("prWordCount");
+                        var elTime = document.getElementById("prReadTime");
+
+                        if (elWords) elWords.textContent = words + (words === 1 ? " word" : " words");
+                        if (elTime) elTime.textContent = minutes + " min read";
+                  }
+
+                  if (document.readyState === "loading") {
+                        document.addEventListener("DOMContentLoaded", calculateReadingStats);
+                  } else {
+                        calculateReadingStats();
+                  }
+            })();
+    </script>
+
+    <script type="text/javascript">
+(function () {
+    try {
+        if (window.self === window.top) { return; }
+    } catch (e) { return; }
+    var s = document.createElement("style");
+    s.textContent = ".sticky-social, .sticky-social_mb { display: none !important; }";
+    (document.head || document.documentElement).appendChild(s);
+}());
+    </script>
+</body>
+</html>
